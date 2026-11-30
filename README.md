@@ -77,7 +77,7 @@ This command will run the following subcommands:
 - **init_go_module** - This initializes the Go module if it doesn't exist.
 - **tidy_go_dependencies** - This tidies up the Go module dependencies.
 
-Commit the result and open a PR. Once it's merged, `release.yml` publishes the new version.
+Once all of these steps have successfully run, you'll be ready to merge the change to main and publish a new release.
 
 ## Configuration of Server URL
 
