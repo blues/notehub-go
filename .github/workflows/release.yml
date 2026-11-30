@@ -1,0 +1,54 @@
+name: Release
+
+# Tags the next patch version when the SDK's code changes on main, so Go users and
+# Dependabot see each spec update as a new module version.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "**.go"
+      - "!test/**"
+      - "go.mod"
+      - "go.sum"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# One at a time, so two merges in quick succession can't take the same version
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Tag and release
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Create the next patch release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          if [ -n "$(git tag --points-at "$GITHUB_SHA" --list 'v*')" ]; then
+            echo "$GITHUB_SHA is already released."
+            exit 0
+          fi
+          latest=$(git tag --list 'v*' --sort=-v:refname | head -n 1)
+          if ! [[ "$latest" =~ ^v([0-9]+)\.([0-9]+)\.([0-9]+)$ ]]; then
+            echo "::error::The latest tag, '$latest', isn't vMAJOR.MINOR.PATCH."
+            exit 1
+          fi
+          next="v${BASH_REMATCH[1]}.${BASH_REMATCH[2]}.$((BASH_REMATCH[3] + 1))"
+          gh release create "$next" --target "$GITHUB_SHA" --title "$next" --generate-notes
+          echo "Released $next" >> "$GITHUB_STEP_SUMMARY"
