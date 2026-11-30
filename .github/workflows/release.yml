@@ -1,0 +1,81 @@
+name: Release
+
+# Tags the next patch version when the SDK's code changes on main, so Go users see each
+# spec update as a new module version, and asks note-cli to move to it.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "**.go"
+      - "!test/**"
+      - "go.mod"
+      - "go.sum"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# One at a time, so two merges in quick succession can't take the same version
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Tag and release
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    # Holds the key that starts note-cli's bump. The environment admits main only, so a
+    # workflow on any other branch can't read it.
+    environment: note-cli-dispatch
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Create the next patch release
+        id: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          if [ -n "$(git tag --points-at "$GITHUB_SHA" --list 'v*')" ]; then
+            echo "$GITHUB_SHA is already released."
+            exit 0
+          fi
+          latest=$(git tag --list 'v*' --sort=-v:refname | head -n 1)
+          if ! [[ "$latest" =~ ^v([0-9]+)\.([0-9]+)\.([0-9]+)$ ]]; then
+            echo "::error::The latest tag, '$latest', isn't vMAJOR.MINOR.PATCH."
+            exit 1
+          fi
+          next="v${BASH_REMATCH[1]}.${BASH_REMATCH[2]}.$((BASH_REMATCH[3] + 1))"
+          gh release create "$next" --target "$GITHUB_SHA" --title "$next" --generate-notes
+          echo "version=$next" >> "$GITHUB_OUTPUT"
+          echo "Released $next" >> "$GITHUB_STEP_SUMMARY"
+
+      # Actions: write on note-cli only, which starts a workflow but can't push code or
+      # publish a release. Skipped until the app is set up; note-cli's daily run catches up.
+      - name: Generate note-cli token
+        id: note-cli-token
+        if: steps.release.outputs.version != '' && vars.NOTE_CLI_DISPATCH_CLIENT_ID != ''
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ vars.NOTE_CLI_DISPATCH_CLIENT_ID }}
+          private-key: ${{ secrets.NOTE_CLI_DISPATCH_PRIVATE_KEY }}
+          owner: blues
+          repositories: note-cli
+          permission-actions: write
+
+      - name: Ask note-cli to use the new version
+        if: steps.note-cli-token.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ steps.note-cli-token.outputs.token }}
+          VERSION: ${{ steps.release.outputs.version }}
+        run: |
+          gh workflow run bump-notehub-go.yml --repo blues/note-cli --ref master -f version="$VERSION"
+          echo "Asked note-cli to move to $VERSION" >> "$GITHUB_STEP_SUMMARY"
