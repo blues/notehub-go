@@ -41,6 +41,39 @@ To use a proxy, set the environment variable `HTTP_PROXY`:
 os.Setenv("HTTP_PROXY", "http://proxy_name:proxy_port")
 ```
 
+## Using with AI coding agents
+
+[AGENTS.md](AGENTS.md) tells AI coding agents how to use this SDK: setup,
+authentication, the common calls, and mistakes to avoid. Agents don't read a
+dependency's instruction files on their own, so add this line to your project's
+`AGENTS.md`:
+
+    Before writing code that uses the Notehub API, follow @<module directory>/AGENTS.md
+
+`<module directory>` is where Go keeps the module in its module cache, such as
+`/Users/you/go/pkg/mod/github.com/blues/notehub-go@v0.0.10`. The path contains
+the module version, so it changes when you upgrade. Run this command in your
+project to print the current directory:
+
+    go list -m -f '{{.Dir}}' github.com/blues/notehub-go
+
+The cache is outside your project, so Claude Code asks once for approval to
+read the file. If you vendor your dependencies, the file is also at
+`vendor/github.com/blues/notehub-go/AGENTS.md`, inside your project.
+
+Put a backslash before each space in the path: an unescaped space ends the
+path, and Claude Code skips a path it can't find without saying so.
+
+Claude Code loads the file when the session starts. Codex, Cursor and GitHub
+Copilot see the line as an instruction to read the file. If your project also
+has a `CLAUDE.md`, Claude Code reads it instead of `AGENTS.md`, so make sure it
+contains the line `@AGENTS.md`.
+
+To work with a project's devices and events from your agent, connect the
+[Notehub MCP](https://dev.blues.io/tools-and-sdks/generative-ai-tools/notehub-mcp/).
+For Blues docs, also connect the
+[Blues Expert MCP](https://dev.blues.io/tools-and-sdks/generative-ai-tools/blues-expert-mcp/).
+
 ## Updating the Auto-Generated notehub-go Package
 
 When the openapi.yaml file is updated in the original Notehub repo which this library supports, the updated file is copied over into a new feature branch in this repo through the magic of GitHub Actions.
