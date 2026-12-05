@@ -76,11 +76,17 @@ For Blues docs, also connect the
 
 ## Updating the Auto-Generated notehub-go Package
 
-When the openapi.yaml file is updated in the original Notehub repo which this library supports, the updated file is copied over into a new feature branch in this repo through the magic of GitHub Actions.
+This happens without anyone's help:
 
-When this occurs, it's time to regenerate the notehub-go Go package based on the newly updated openapi.yaml.
+1. When `notehub/api/notehub_public_apis.yaml` changes on `master` in blues/hub, a workflow there copies it to `openapi.yaml` on the `feat-openapi-update` branch here.
+2. `open-pr.yml` opens a PR from that branch.
+3. CI regenerates the SDK. When that changes anything, it commits the result to the branch and runs again.
+4. When the regenerated SDK builds and vets with nothing left to commit, the **Merge spec update** job squash-merges the PR. It merges only when the PR changes nothing but `openapi.yaml` and the files the generator writes (listed in `.openapi-generator/FILES`). The blues-hub-automation app bypasses the review rule on `main` to do this.
+5. `release.yml` tags the next patch version (`v0.0.N`) and publishes a GitHub release.
 
-To regenerate the notehub-go package:
+A PR that changes anything else, such as the workflows, `scripts.sh` or the generator config, isn't merged: the job summary lists the files, and it waits for a review.
+
+To regenerate the package by hand, for instance after changing the generator config:
 
 1. Git clone the repo from GitHub.
 

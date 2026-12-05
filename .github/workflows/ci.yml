@@ -142,3 +142,73 @@ jobs:
           git commit -m "$REGEN_COMMIT_MESSAGE"
           git push --force-with-lease="refs/heads/${HEAD_REF}:${HEAD_SHA}" \
             "https://x-access-token:${PUSH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:refs/heads/${HEAD_REF}"
+
+  # Merges the spec-update PR without a review, once Verify SDK has regenerated, built
+  # and vetted its exact head and found nothing left to push. The app bypasses the
+  # review rule on main, so the PR may change only openapi.yaml and what the generator
+  # writes from it; anything else, such as the workflows, scripts.sh or the generator
+  # config, waits for a human.
+  merge-spec-update:
+    name: Merge spec update
+    needs: verify-sdk
+    if: >-
+      github.event_name == 'pull_request' &&
+      github.event.pull_request.head.ref == 'feat-openapi-update' &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.pull_request.user.login == 'blues-hub-automation[bot]' &&
+      needs.verify-sdk.outputs.needs-push != 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions: {}
+
+    steps:
+      # No fallback to GITHUB_TOKEN: it can't bypass the review rule
+      - name: Generate app token
+        id: app-token
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ vars.BLUES_HUB_AUTOMATION_CLIENT_ID }}
+          private-key: ${{ secrets.BLUES_HUB_AUTOMATION_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+
+      - name: Merge if only the spec and generated files changed
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+          GH_REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          # The generator lists what it writes in .openapi-generator/FILES. Verify SDK
+          # found no diff after regenerating at this head, so the list is genuine.
+          allowed="$RUNNER_TEMP/allowed.txt"
+          gh api "repos/$GH_REPO/contents/.openapi-generator/FILES?ref=$HEAD_SHA" \
+            -H "Accept: application/vnd.github.raw+json" > "$allowed"
+          printf '%s\n' openapi.yaml openapi_filtered.yaml go.mod \
+            .openapi-generator/FILES .openapi-generator/VERSION >> "$allowed"
+
+          # Regeneration adds and changes files but never removes or renames one
+          held=$(gh api --paginate "repos/$GH_REPO/pulls/$PR/files" --jq '.[] | "\(.status) \(.filename)"' |
+            while read -r change file; do
+              if [ "$change" = removed ] || [ "$change" = renamed ] || ! grep -qxF "$file" "$allowed"; then
+                echo "$file"
+              fi
+            done)
+          if [ -n "$held" ]; then
+            {
+              echo "Not merged: this PR changes files the generator doesn't write, so it needs a review."
+              echo
+              while IFS= read -r file; do echo "- \`$file\`"; done <<< "$held"
+            } >> "$GITHUB_STEP_SUMMARY"
+            echo "::warning::Not merged: the PR changes files the generator doesn't write. See the job summary."
+            exit 0
+          fi
+
+          if [ "$(gh pr view "$PR" --json isDraft --jq .isDraft)" = "true" ]; then
+            gh pr ready "$PR"
+          fi
+          # sha makes GitHub refuse the merge if the branch moved after this run began
+          title=$(gh pr view "$PR" --json title --jq .title)
+          gh api -X PUT "repos/$GH_REPO/pulls/$PR/merge" \
+            -f sha="$HEAD_SHA" -f merge_method=squash -f commit_title="$title (#$PR)"
