@@ -104,7 +104,9 @@ This command will run the following subcommands:
 - **init_go_module** - This initializes the Go module if it doesn't exist.
 - **tidy_go_dependencies** - This tidies up the Go module dependencies.
 
-Once all of these steps have successfully run, you'll be ready to merge the change to main and publish a new release.
+Commit the result and open a PR. Once it's merged, `release.yml` tags the next patch version (`v0.0.N`), publishes a GitHub release, and starts note-cli's `bump-notehub-go.yml`, which opens a PR there to use the new version. To release `main` by hand, run the **Release** workflow.
+
+Starting note-cli's workflow needs a GitHub App with only **Actions: write**, installed on blues/note-cli alone. Its client ID (`NOTE_CLI_DISPATCH_CLIENT_ID`, a variable) and private key (`NOTE_CLI_DISPATCH_PRIVATE_KEY`, a secret) live in the `note-cli-dispatch` environment, whose deployment branches are `main` only. Without them the release still happens, and note-cli's daily run picks it up.
 
 ## Configuration of Server URL
 
