@@ -4972,8 +4972,8 @@ Start or cancel a host or Notecard firmware update on every device matching the 
 With no filters, that is every device in the project. `update` sets each device's `_fw` or
 `_fwc` variable to `filename`.
 
-Requires the Owner or Developer role. `update` returns 404 if the file isn't found, and can
-return 400 if a matching device already has an update in progress.
+Requires the Owner or Developer role. `update` returns 404 if the file isn't found, and 400
+if any matching device already has an update in progress.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param projectOrProductUID

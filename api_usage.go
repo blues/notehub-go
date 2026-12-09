@@ -479,8 +479,9 @@ func (r ApiGetEventsUsageRequest) Execute() (*UsageEventsResponse, *http.Respons
 GetEventsUsage Get event usage
 
 Count a project's events per day, week or month, by device, fleet or the whole project,
-optionally per notefile. Summaries lag; with `period=day` and no `endDate`, the latest day is
-filled in from recent events unless `skipRecentData` is true.
+optionally per notefile. Returns only UTC days, weeks (from Monday) or months starting at or
+after `startDate` and by `endDate`. Summaries lag; with `period=day` and no `endDate`, the
+latest day is filled in from recent events unless `skipRecentData` is true.
 
 Returns 400 if `startDate` is after `endDate`.
 
@@ -715,8 +716,9 @@ func (r ApiGetRouteLogsUsageRequest) Execute() (*GetRouteLogsUsage200Response, *
 GetRouteLogsUsage Get route log usage
 
 Count a project's attempts to send events to routes per day, week or month, by route or for the
-whole project. If there are more data points than `limit`, the rest are dropped and `truncated`
-is true.
+whole project. Returns only UTC days, weeks (from Monday) or months starting at or after
+`startDate` and by `endDate`. If there are more data points than `limit`, the rest are dropped
+and `truncated` is true.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param projectOrProductUID
@@ -927,7 +929,9 @@ func (r ApiGetSessionsUsageRequest) Execute() (*GetSessionsUsage200Response, *ht
 GetSessionsUsage Get session usage
 
 Count a project's device sessions per day, week or month, by device, fleet or the whole project.
-If there are more data points than `limit`, the rest are dropped and `truncated` is true.
+Returns only UTC days, weeks (from Monday) or months starting at or after `startDate` and by
+`endDate`. If there are more data points than `limit`, the rest are dropped and `truncated` is
+true.
 
 Returns 400 if `startDate` is after `endDate`.
 
