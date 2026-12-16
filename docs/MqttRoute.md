@@ -2,23 +2,23 @@
 
 ## Properties
 
-| Name                | Type                                                               | Description | Notes      |
-| ------------------- | ------------------------------------------------------------------ | ----------- | ---------- |
-| **Broker**          | Pointer to **string**                                              |             | [optional] |
-| **Certificate**     | Pointer to **string**                                              |             | [optional] |
-| **CertificateName** | Pointer to **string**                                              |             | [optional] |
-| **ClientId**        | Pointer to **string**                                              |             | [optional] |
-| **Filter**          | Pointer to [**Filter**](Filter.md)                                 |             | [optional] |
-| **Fleets**          | Pointer to **[]string**                                            |             | [optional] |
-| **Key**             | Pointer to **string**                                              |             | [optional] |
-| **Password**        | Pointer to **string**                                              |             | [optional] |
-| **Port**            | Pointer to **string**                                              |             | [optional] |
-| **PrivateKeyName**  | Pointer to **string**                                              |             | [optional] |
-| **ThrottleMs**      | Pointer to **int32**                                               |             | [optional] |
-| **Timeout**         | Pointer to **int32**                                               |             | [optional] |
-| **Topic**           | Pointer to **string**                                              |             | [optional] |
-| **Transform**       | Pointer to [**RouteTransformSettings**](RouteTransformSettings.md) |             | [optional] |
-| **Username**        | Pointer to **string**                                              |             | [optional] |
+| Name                | Type                                                               | Description                                                                                                                                                                              | Notes      |
+| ------------------- | ------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- |
+| **Broker**          | Pointer to **string**                                              | Broker URL with scheme &#x60;mqtt&#x60;, &#x60;mqtts&#x60;, &#x60;tcp&#x60;, &#x60;ssl&#x60;, &#x60;ws&#x60; or &#x60;wss&#x60;, e.g. &#x60;mqtts://broker.example.com&#x60;. Required.  | [optional] |
+| **Certificate**     | Pointer to **string**                                              | PEM client certificate for TLS client authentication, used only with &#x60;key&#x60;. Returned as &#x60;(omitted)&#x60;; send &#x60;(omitted)&#x60; to keep the stored value.            | [optional] |
+| **CertificateName** | Pointer to **string**                                              | Label for the certificate, such as its file name. Display only.                                                                                                                          | [optional] |
+| **ClientId**        | Pointer to **string**                                              | MQTT client ID for the broker connection; omit for a per-route default. Must be unique among MQTT routes on the same broker and port.                                                    | [optional] |
+| **Filter**          | Pointer to [**Filter**](Filter.md)                                 |                                                                                                                                                                                          | [optional] |
+| **Fleets**          | Pointer to **[]string**                                            | FleetUIDs to send events from. Omit for all fleets; on create, &#x60;[]&#x60; sends none. Unknown UIDs are dropped.                                                                      | [optional] |
+| **Key**             | Pointer to **string**                                              | PEM private key for &#x60;certificate&#x60;. Returned as &#x60;(omitted)&#x60;; send &#x60;(omitted)&#x60; to keep the stored value.                                                     | [optional] |
+| **Password**        | Pointer to **string**                                              | Password for authenticating with the broker. Returned as &#x60;(omitted)&#x60;; send &#x60;(omitted)&#x60; to keep the stored value.                                                     | [optional] |
+| **Port**            | Pointer to **string**                                              | Broker port, e.g. &#x60;8883&#x60;. Required.                                                                                                                                            | [optional] |
+| **PrivateKeyName**  | Pointer to **string**                                              | Label for the private key, such as its file name. Display only.                                                                                                                          | [optional] |
+| **ThrottleMs**      | Pointer to **int32**                                               | Minimum milliseconds between deliveries on this route; extra events wait their turn. &#x60;0&#x60; or omitted means no limit.                                                            | [optional] |
+| **Timeout**         | Pointer to **int32**                                               | Seconds to wait when connecting to the broker or for it to acknowledge a publish. &#x60;0&#x60; or omitted uses 15.                                                                      | [optional] |
+| **Topic**           | Pointer to **string**                                              | Topic each event is published to; placeholders such as &#x60;[device]&#x60; are filled in. Omitted uses &#x60;device/[device]&#x60;. &#x60;#&#x60; and &#x60;+&#x60; aren&#39;t allowed. | [optional] |
+| **Transform**       | Pointer to [**RouteTransformSettings**](RouteTransformSettings.md) |                                                                                                                                                                                          | [optional] |
+| **Username**        | Pointer to **string**                                              | Username for authenticating with the broker.                                                                                                                                             | [optional] |
 
 ## Methods
 

@@ -5,13 +5,13 @@
 | Name          | Type                            | Description                                                                               | Notes      |
 | ------------- | ------------------------------- | ----------------------------------------------------------------------------------------- | ---------- |
 | **Content**   | Pointer to **string**           | Exact Markdown when includeContent&#x3D;true; present even when empty. Otherwise omitted. | [optional] |
-| **CreatedAt** | **time.Time**                   |                                                                                           |
+| **CreatedAt** | **time.Time**                   | When the skill was created.                                                               |
 | **Kinds**     | **[]string**                    | Effective stored kinds, independent of document front matter.                             |
 | **Links**     | [**SkillLinks**](SkillLinks.md) |                                                                                           |
-| **Name**      | **string**                      |                                                                                           |
+| **Name**      | **string**                      | Skill name, a relative &#x60;.md&#x60; path such as &#x60;references/devices.md&#x60;.    |
 | **Revision**  | **string**                      | Opaque concurrency token; ETag is this value wrapped in double quotes.                    |
 | **SizeBytes** | **int64**                       | UTF-8 content byte count.                                                                 |
-| **UpdatedAt** | **time.Time**                   |                                                                                           |
+| **UpdatedAt** | **time.Time**                   | When the skill was last changed.                                                          |
 
 ## Methods
 

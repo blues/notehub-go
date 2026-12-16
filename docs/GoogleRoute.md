@@ -2,15 +2,15 @@
 
 ## Properties
 
-| Name           | Type                                                               | Description | Notes      |
-| -------------- | ------------------------------------------------------------------ | ----------- | ---------- |
-| **Filter**     | Pointer to [**Filter**](Filter.md)                                 |             | [optional] |
-| **Fleets**     | Pointer to **[]string**                                            |             | [optional] |
-| **ThrottleMs** | Pointer to **int32**                                               |             | [optional] |
-| **Timeout**    | Pointer to **int32**                                               |             | [optional] |
-| **Token**      | Pointer to **string**                                              |             | [optional] |
-| **Transform**  | Pointer to [**RouteTransformSettings**](RouteTransformSettings.md) |             | [optional] |
-| **Url**        | Pointer to **string**                                              |             | [optional] |
+| Name           | Type                                                               | Description                                                                                                                                                       | Notes      |
+| -------------- | ------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- |
+| **Filter**     | Pointer to [**Filter**](Filter.md)                                 |                                                                                                                                                                   | [optional] |
+| **Fleets**     | Pointer to **[]string**                                            | FleetUIDs to send events from. Omit for all fleets; on create, &#x60;[]&#x60; sends none. Unknown UIDs are dropped.                                               | [optional] |
+| **ThrottleMs** | Pointer to **int32**                                               | Minimum milliseconds between deliveries on this route; extra events wait their turn. &#x60;0&#x60; or omitted means no limit.                                     | [optional] |
+| **Timeout**    | Pointer to **int32**                                               | Seconds to wait for the destination to respond. &#x60;0&#x60; or omitted uses 15.                                                                                 | [optional] |
+| **Token**      | Pointer to **string**                                              | Bearer token sent in the &#x60;Authorization&#x60; header; omit for none. Returned as &#x60;(omitted)&#x60;; send &#x60;(omitted)&#x60; to keep the stored value. | [optional] |
+| **Transform**  | Pointer to [**RouteTransformSettings**](RouteTransformSettings.md) |                                                                                                                                                                   | [optional] |
+| **Url**        | Pointer to **string**                                              | Google Cloud Function trigger URL that events are POSTed to. Required.                                                                                            | [optional] |
 
 ## Methods
 

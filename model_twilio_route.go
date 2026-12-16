@@ -20,15 +20,23 @@ var _ MappedNullable = &TwilioRoute{}
 
 // TwilioRoute struct for TwilioRoute
 type TwilioRoute struct {
-	AccountSid *string  `json:"account_sid,omitempty"`
-	AuthToken  *string  `json:"auth_token,omitempty"`
-	Filter     *Filter  `json:"filter,omitempty"`
-	Fleets     []string `json:"fleets,omitempty"`
-	From       *string  `json:"from,omitempty"`
-	Message    *string  `json:"message,omitempty"`
-	ThrottleMs *int32   `json:"throttle_ms,omitempty"`
-	Timeout    *int32   `json:"timeout,omitempty"`
-	To         *string  `json:"to,omitempty"`
+	// Twilio Account SID. Required.
+	AccountSid *string `json:"account_sid,omitempty"`
+	// Twilio auth token. Required. Returned as `(omitted)`; send `(omitted)` to keep the stored value.
+	AuthToken *string `json:"auth_token,omitempty"`
+	Filter    *Filter `json:"filter,omitempty"`
+	// FleetUIDs to send events from. Omit for all fleets; on create, `[]` sends none. Unknown UIDs are dropped.
+	Fleets []string `json:"fleets,omitempty"`
+	// Sending number in E.164 format, e.g. `+15551234567`, or a placeholder filled in per event. Required; must differ from `to`.
+	From *string `json:"from,omitempty"`
+	// SMS text; placeholders such as `[.body.temp]` are filled in per event. A delivery fails if the text is empty.
+	Message *string `json:"message,omitempty"`
+	// Minimum milliseconds between deliveries on this route; extra events wait their turn. `0` or omitted means no limit.
+	ThrottleMs *int32 `json:"throttle_ms,omitempty"`
+	// Seconds to wait for the destination to respond. `0` or omitted uses 15.
+	Timeout *int32 `json:"timeout,omitempty"`
+	// Recipient number in E.164 format, e.g. `+15551234567`, or a placeholder such as `[$phone]` filled in per event. Required.
+	To *string `json:"to,omitempty"`
 }
 
 // NewTwilioRoute instantiates a new TwilioRoute object

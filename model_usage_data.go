@@ -24,14 +24,18 @@ var _ MappedNullable = &UsageData{}
 type UsageData struct {
 	// Total billable bytes (only for packet-based protocols)
 	BillableBytesTotal *int64 `json:"billable_bytes_total,omitempty"`
-	DownlinkBytes      *int64 `json:"downlink_bytes,omitempty"`
+	// Bytes the devices received in the period.
+	DownlinkBytes *int64 `json:"downlink_bytes,omitempty"`
 	// Billable downlink bytes (only for packet-based protocols)
 	DownlinkBytesBillable *int64 `json:"downlink_bytes_billable,omitempty"`
 	// Downlink packets (only for packet-based protocols)
-	DownlinkPackets *int64    `json:"downlink_packets,omitempty"`
-	Period          time.Time `json:"period"`
-	TotalBytes      int64     `json:"total_bytes"`
-	UplinkBytes     *int64    `json:"uplink_bytes,omitempty"`
+	DownlinkPackets *int64 `json:"downlink_packets,omitempty"`
+	// Start of the period this data point covers.
+	Period time.Time `json:"period"`
+	// Bytes sent and received in the period.
+	TotalBytes int64 `json:"total_bytes"`
+	// Bytes the devices sent in the period.
+	UplinkBytes *int64 `json:"uplink_bytes,omitempty"`
 	// Billable uplink bytes (only for packet-based protocols)
 	UplinkBytesBillable *int64 `json:"uplink_bytes_billable,omitempty"`
 	// Uplink packets (only for packet-based protocols)

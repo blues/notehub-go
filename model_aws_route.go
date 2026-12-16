@@ -20,22 +20,34 @@ var _ MappedNullable = &AwsRoute{}
 
 // AwsRoute struct for AwsRoute
 type AwsRoute struct {
-	AccessKeyId            *string            `json:"access_key_id,omitempty"`
-	AccessKeySecret        *string            `json:"access_key_secret,omitempty"`
-	Channel                *string            `json:"channel,omitempty"`
-	DisableHttpHeaders     *bool              `json:"disable_http_headers,omitempty"`
-	Filter                 *Filter            `json:"filter,omitempty"`
-	Fleets                 []string           `json:"fleets,omitempty"`
-	HttpHeaders            *map[string]string `json:"http_headers,omitempty"`
-	MessageDeduplicationId *string            `json:"message_deduplication_id,omitempty"`
-	MessageGroupId         *string            `json:"message_group_id,omitempty"`
-	Region                 *string            `json:"region,omitempty"`
-	// IAM Role ARN for role-based authentication via STS AssumeRole
-	RoleArn    *string                 `json:"role_arn,omitempty"`
-	ThrottleMs *int32                  `json:"throttle_ms,omitempty"`
-	Timeout    *int32                  `json:"timeout,omitempty"`
-	Transform  *RouteTransformSettings `json:"transform,omitempty"`
-	Url        *string                 `json:"url,omitempty"`
+	// AWS access key ID. Required for `*-with-access-key` and `aws-iot-analytics`.
+	AccessKeyId *string `json:"access_key_id,omitempty"`
+	// AWS secret access key for `access_key_id`. Required with it. Returned as `(omitted)`; send `(omitted)` to keep the stored value.
+	AccessKeySecret *string `json:"access_key_secret,omitempty"`
+	// AWS IoT Analytics channel name; placeholders are filled in per event. Required for `aws-iot-analytics`.
+	Channel *string `json:"channel,omitempty"`
+	// Has no effect for this route type.
+	DisableHttpHeaders *bool   `json:"disable_http_headers,omitempty"`
+	Filter             *Filter `json:"filter,omitempty"`
+	// FleetUIDs to send events from. Omit for all fleets; on create, `[]` sends none. Unknown UIDs are dropped.
+	Fleets []string `json:"fleets,omitempty"`
+	// Has no effect for this route type.
+	HttpHeaders *map[string]string `json:"http_headers,omitempty"`
+	// SQS FIFO message deduplication ID; placeholders are filled in per event. Optional.
+	MessageDeduplicationId *string `json:"message_deduplication_id,omitempty"`
+	// SQS FIFO message group ID; placeholders such as `[device]` are filled in per event. Required for `aws-sqs-fifo` types.
+	MessageGroupId *string `json:"message_group_id,omitempty"`
+	// AWS region used to sign requests, e.g. `us-east-1`. Required for `*-with-access-key`, `aws-sqs-with-role` and `aws-iot-analytics`.
+	Region *string `json:"region,omitempty"`
+	// ARN of the IAM role Notehub assumes to send to SQS; trust the account and external ID from `GetAWSRoleConfig`. Required for `aws-sqs-with-role`.
+	RoleArn *string `json:"role_arn,omitempty"`
+	// Minimum milliseconds between deliveries on this route; extra events wait their turn. `0` or omitted means no limit.
+	ThrottleMs *int32 `json:"throttle_ms,omitempty"`
+	// Seconds to wait for the destination to respond. `0` or omitted uses 15.
+	Timeout   *int32                  `json:"timeout,omitempty"`
+	Transform *RouteTransformSettings `json:"transform,omitempty"`
+	// Lambda or API Gateway URL, or SQS queue URL. Required, except for `aws-iot-analytics`, which ignores it.
+	Url *string `json:"url,omitempty"`
 }
 
 // NewAwsRoute instantiates a new AwsRoute object

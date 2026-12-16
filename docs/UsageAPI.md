@@ -29,7 +29,7 @@ import (
 )
 
 func main() {
-	projectOrProductUID := "app:2606f411-dea6-44a0-9743-1130f57d77d8" // string |
+	projectOrProductUID := "app:2606f411-dea6-44a0-9743-1130f57d77d8" // string | ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
 	period := "period_example" // string | The length of time each data point covers.
 	startDate := int64(1628631763) // int64 | Start date for filtering results, specified as a Unix timestamp (optional)
 	endDate := int64(1657894210) // int64 | End date for filtering results, specified as a Unix timestamp (optional)
@@ -49,10 +49,10 @@ func main() {
 
 ### Path Parameters
 
-| Name                    | Type                | Description                                                                 | Notes |
-| ----------------------- | ------------------- | --------------------------------------------------------------------------- | ----- |
-| **ctx**                 | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc. |
-| **projectOrProductUID** | **string**          |                                                                             |
+| Name                    | Type                | Description                                                                                                     | Notes |
+| ----------------------- | ------------------- | --------------------------------------------------------------------------------------------------------------- | ----- |
+| **ctx**                 | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.                                     |
+| **projectOrProductUID** | **string**          | ProjectUID, e.g. &#x60;app:2606f411-dea6-44a0-9743-1130f57d77d8&#x60;, or one of the project&#39;s ProductUIDs. |
 
 ### Other Parameters
 
@@ -102,11 +102,11 @@ import (
 )
 
 func main() {
-	projectOrProductUID := "app:2606f411-dea6-44a0-9743-1130f57d77d8" // string |
+	projectOrProductUID := "app:2606f411-dea6-44a0-9743-1130f57d77d8" // string | ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
 	period := "period_example" // string | The length of time each data point covers.
 	startDate := int64(1628631763) // int64 | Start date for filtering results, specified as a Unix timestamp (optional)
 	endDate := int64(1657894210) // int64 | End date for filtering results, specified as a Unix timestamp (optional)
-	deviceUID := []string{"Inner_example"} // []string | A DeviceUID. (optional)
+	deviceUID := []string{"Inner_example"} // []string | DeviceUIDs to filter by. Device and DFU calls match substrings, any case. (optional)
 	fleetUID := []string{"Inner_example"} // []string | Filter by FleetUID (optional)
 	limit := int32(56) // int32 | The most data points to return. If there are more, `truncated` is true. (optional) (default to 200000)
 	aggregate := "aggregate_example" // string | How to group the counts, such as per device or one total for the project. (optional) (default to "device")
@@ -125,10 +125,10 @@ func main() {
 
 ### Path Parameters
 
-| Name                    | Type                | Description                                                                 | Notes |
-| ----------------------- | ------------------- | --------------------------------------------------------------------------- | ----- |
-| **ctx**                 | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc. |
-| **projectOrProductUID** | **string**          |                                                                             |
+| Name                    | Type                | Description                                                                                                     | Notes |
+| ----------------------- | ------------------- | --------------------------------------------------------------------------------------------------------------- | ----- |
+| **ctx**                 | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.                                     |
+| **projectOrProductUID** | **string**          | ProjectUID, e.g. &#x60;app:2606f411-dea6-44a0-9743-1130f57d77d8&#x60;, or one of the project&#39;s ProductUIDs. |
 
 ### Other Parameters
 
@@ -140,7 +140,7 @@ Other parameters are passed through a pointer to a apiGetDataUsageRequest struct
 **period** | **string** | The length of time each data point covers. |
 **startDate** | **int64** | Start date for filtering results, specified as a Unix timestamp |
 **endDate** | **int64** | End date for filtering results, specified as a Unix timestamp |
-**deviceUID** | **[]string** | A DeviceUID. |
+**deviceUID** | **[]string** | DeviceUIDs to filter by. Device and DFU calls match substrings, any case. |
 **fleetUID** | **[]string** | Filter by FleetUID |
 **limit** | **int32** | The most data points to return. If there are more, &#x60;truncated&#x60; is true. | [default to 200000]
 **aggregate** | **string** | How to group the counts, such as per device or one total for the project. | [default to &quot;device&quot;]
@@ -181,11 +181,11 @@ import (
 )
 
 func main() {
-	projectOrProductUID := "app:2606f411-dea6-44a0-9743-1130f57d77d8" // string |
+	projectOrProductUID := "app:2606f411-dea6-44a0-9743-1130f57d77d8" // string | ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
 	period := "period_example" // string | The length of time each data point covers.
 	startDate := int64(1628631763) // int64 | Start date for filtering results, specified as a Unix timestamp (optional)
 	endDate := int64(1657894210) // int64 | End date for filtering results, specified as a Unix timestamp (optional)
-	deviceUID := []string{"Inner_example"} // []string | A DeviceUID. (optional)
+	deviceUID := []string{"Inner_example"} // []string | DeviceUIDs to filter by. Device and DFU calls match substrings, any case. (optional)
 	fleetUID := []string{"Inner_example"} // []string | Filter by FleetUID (optional)
 	limit := int32(56) // int32 | The most data points to return. If there are more, `truncated` is true. (optional) (default to 200000)
 	aggregate := "aggregate_example" // string | How to group the counts, such as per device or one total for the project. (optional) (default to "device")
@@ -207,10 +207,10 @@ func main() {
 
 ### Path Parameters
 
-| Name                    | Type                | Description                                                                 | Notes |
-| ----------------------- | ------------------- | --------------------------------------------------------------------------- | ----- |
-| **ctx**                 | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc. |
-| **projectOrProductUID** | **string**          |                                                                             |
+| Name                    | Type                | Description                                                                                                     | Notes |
+| ----------------------- | ------------------- | --------------------------------------------------------------------------------------------------------------- | ----- |
+| **ctx**                 | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.                                     |
+| **projectOrProductUID** | **string**          | ProjectUID, e.g. &#x60;app:2606f411-dea6-44a0-9743-1130f57d77d8&#x60;, or one of the project&#39;s ProductUIDs. |
 
 ### Other Parameters
 
@@ -222,7 +222,7 @@ Other parameters are passed through a pointer to a apiGetEventsUsageRequest stru
 **period** | **string** | The length of time each data point covers. |
 **startDate** | **int64** | Start date for filtering results, specified as a Unix timestamp |
 **endDate** | **int64** | End date for filtering results, specified as a Unix timestamp |
-**deviceUID** | **[]string** | A DeviceUID. |
+**deviceUID** | **[]string** | DeviceUIDs to filter by. Device and DFU calls match substrings, any case. |
 **fleetUID** | **[]string** | Filter by FleetUID |
 **limit** | **int32** | The most data points to return. If there are more, &#x60;truncated&#x60; is true. | [default to 200000]
 **aggregate** | **string** | How to group the counts, such as per device or one total for the project. | [default to &quot;device&quot;]
@@ -266,7 +266,7 @@ import (
 )
 
 func main() {
-	projectOrProductUID := "app:2606f411-dea6-44a0-9743-1130f57d77d8" // string |
+	projectOrProductUID := "app:2606f411-dea6-44a0-9743-1130f57d77d8" // string | ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
 	period := "period_example" // string | The length of time each data point covers.
 	startDate := int64(1628631763) // int64 | Start date for filtering results, specified as a Unix timestamp (optional)
 	endDate := int64(1657894210) // int64 | End date for filtering results, specified as a Unix timestamp (optional)
@@ -289,10 +289,10 @@ func main() {
 
 ### Path Parameters
 
-| Name                    | Type                | Description                                                                 | Notes |
-| ----------------------- | ------------------- | --------------------------------------------------------------------------- | ----- |
-| **ctx**                 | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc. |
-| **projectOrProductUID** | **string**          |                                                                             |
+| Name                    | Type                | Description                                                                                                     | Notes |
+| ----------------------- | ------------------- | --------------------------------------------------------------------------------------------------------------- | ----- |
+| **ctx**                 | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.                                     |
+| **projectOrProductUID** | **string**          | ProjectUID, e.g. &#x60;app:2606f411-dea6-44a0-9743-1130f57d77d8&#x60;, or one of the project&#39;s ProductUIDs. |
 
 ### Other Parameters
 
@@ -345,11 +345,11 @@ import (
 )
 
 func main() {
-	projectOrProductUID := "app:2606f411-dea6-44a0-9743-1130f57d77d8" // string |
+	projectOrProductUID := "app:2606f411-dea6-44a0-9743-1130f57d77d8" // string | ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
 	period := "period_example" // string | The length of time each data point covers.
 	startDate := int64(1628631763) // int64 | Start date for filtering results, specified as a Unix timestamp (optional)
 	endDate := int64(1657894210) // int64 | End date for filtering results, specified as a Unix timestamp (optional)
-	deviceUID := []string{"Inner_example"} // []string | A DeviceUID. (optional)
+	deviceUID := []string{"Inner_example"} // []string | DeviceUIDs to filter by. Device and DFU calls match substrings, any case. (optional)
 	fleetUID := []string{"Inner_example"} // []string | Filter by FleetUID (optional)
 	limit := int32(56) // int32 | The most data points to return. If there are more, `truncated` is true. (optional) (default to 200000)
 	aggregate := "aggregate_example" // string | How to group the counts, such as per device or one total for the project. (optional) (default to "device")
@@ -369,10 +369,10 @@ func main() {
 
 ### Path Parameters
 
-| Name                    | Type                | Description                                                                 | Notes |
-| ----------------------- | ------------------- | --------------------------------------------------------------------------- | ----- |
-| **ctx**                 | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc. |
-| **projectOrProductUID** | **string**          |                                                                             |
+| Name                    | Type                | Description                                                                                                     | Notes |
+| ----------------------- | ------------------- | --------------------------------------------------------------------------------------------------------------- | ----- |
+| **ctx**                 | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.                                     |
+| **projectOrProductUID** | **string**          | ProjectUID, e.g. &#x60;app:2606f411-dea6-44a0-9743-1130f57d77d8&#x60;, or one of the project&#39;s ProductUIDs. |
 
 ### Other Parameters
 
@@ -384,7 +384,7 @@ Other parameters are passed through a pointer to a apiGetSessionsUsageRequest st
 **period** | **string** | The length of time each data point covers. |
 **startDate** | **int64** | Start date for filtering results, specified as a Unix timestamp |
 **endDate** | **int64** | End date for filtering results, specified as a Unix timestamp |
-**deviceUID** | **[]string** | A DeviceUID. |
+**deviceUID** | **[]string** | DeviceUIDs to filter by. Device and DFU calls match substrings, any case. |
 **fleetUID** | **[]string** | Filter by FleetUID |
 **limit** | **int32** | The most data points to return. If there are more, &#x60;truncated&#x60; is true. | [default to 200000]
 **aggregate** | **string** | How to group the counts, such as per device or one total for the project. | [default to &quot;device&quot;]

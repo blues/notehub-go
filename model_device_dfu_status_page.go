@@ -20,8 +20,10 @@ var _ MappedNullable = &DeviceDfuStatusPage{}
 
 // DeviceDfuStatusPage struct for DeviceDfuStatusPage
 type DeviceDfuStatusPage struct {
+	// One entry per device.
 	Devices []DeviceDfuStatus `json:"devices,omitempty"`
-	HasMore *bool             `json:"has_more,omitempty"`
+	// True if there are more pages.
+	HasMore *bool `json:"has_more,omitempty"`
 	// Pass this value (epoch microseconds, optionally `.N`) as a cursor parameter to start a search from where the last search left off. Returned even when there are no more results, so it can be used to poll for changes.
 	NextCursor           *string `json:"next_cursor,omitempty"`
 	AdditionalProperties map[string]interface{}

@@ -40,7 +40,8 @@ type DFUState struct {
 	Retry *int64 `json:"retry,omitempty"`
 	// Status message
 	Status *string `json:"status,omitempty"`
-	Type   *string `json:"type,omitempty"`
+	// Which firmware this is. - `card`: the Notecard's firmware - `user`: the host's firmware
+	Type *string `json:"type,omitempty"`
 	// Last updated timestamp
 	Updated *int64 `json:"updated,omitempty"`
 	// Last known version, which is generally a JSON object contained within the firmware image

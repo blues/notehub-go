@@ -5,7 +5,7 @@
 | Name                         | Type                             | Description                                                                                                                                                                                                                                                          | Notes      |
 | ---------------------------- | -------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- |
 | **EnvironmentVariableNotes** | Pointer to **map[string]string** | Optional per-variable annotations, keyed by variable name. Setting a key to an empty string removes its note. A 400 error is returned for any key that does not already exist as a stored variable and is not included in environment_variables in the same request. | [optional] |
-| **EnvironmentVariables**     | **map[string]string**            |                                                                                                                                                                                                                                                                      |
+| **EnvironmentVariables**     | **map[string]string**            | Variable names and their values.                                                                                                                                                                                                                                     |
 
 ## Methods
 

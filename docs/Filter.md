@@ -2,11 +2,11 @@
 
 ## Properties
 
-| Name                | Type                    | Description                                                                     | Notes      |
-| ------------------- | ----------------------- | ------------------------------------------------------------------------------- | ---------- |
-| **Files**           | Pointer to **[]string** | List of notefile names or patterns to filter on.                                | [optional] |
-| **SystemNotefiles** | Pointer to **bool**     | Whether system notefiles should be included.                                    | [optional] |
-| **Type**            | Pointer to **string**   | Type of filter to apply (corresponds to &#x60;hublib.NotefileFilterType&#x60;). | [optional] |
+| Name                | Type                    | Description                                                                                                                                                                                                                                                                                                                                 | Notes      |
+| ------------------- | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- |
+| **Files**           | Pointer to **[]string** | Notefile names to include or exclude, e.g. &#x60;sensors.qo&#x60;. Names must match exactly; wildcards aren&#39;t supported.                                                                                                                                                                                                                | [optional] |
+| **SystemNotefiles** | Pointer to **bool**     | If true, system notefiles such as &#x60;_session.qo&#x60;, &#x60;_health.qo&#x60; and &#x60;_log.qo&#x60; are also included or excluded, per &#x60;type&#x60;.                                                                                                                                                                              | [optional] |
+| **Type**            | Pointer to **string**   | How &#x60;files&#x60; is applied. Omitted means &#x60;all&#x60;, even if &#x60;files&#x60; is set. - &#x60;all&#x60;: every notefile; &#x60;files&#x60; and &#x60;system_notefiles&#x60; are ignored - &#x60;include&#x60;: only the notefiles in &#x60;files&#x60; - &#x60;exclude&#x60;: every notefile except those in &#x60;files&#x60; | [optional] |
 
 ## Methods
 

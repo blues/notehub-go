@@ -4,7 +4,7 @@
 
 | Name          | Type                                        | Description                                                                                                | Notes      |
 | ------------- | ------------------------------------------- | ---------------------------------------------------------------------------------------------------------- | ---------- |
-| **Data**      | [**[]UsageEventsData**](UsageEventsData.md) |                                                                                                            |
+| **Data**      | [**[]UsageEventsData**](UsageEventsData.md) | One data point per period and group.                                                                       |
 | **Truncated** | Pointer to **bool**                         | True if there were more data points than &#x60;limit&#x60;; only the first &#x60;limit&#x60; are returned. | [optional] |
 
 ## Methods

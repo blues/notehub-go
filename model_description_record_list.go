@@ -21,6 +21,7 @@ var _ MappedNullable = &DescriptionRecordList{}
 
 // DescriptionRecordList struct for DescriptionRecordList
 type DescriptionRecordList struct {
+	// Metadata for each description record, sorted by name.
 	Descriptions         []DescriptionRecord `json:"descriptions"`
 	AdditionalProperties map[string]interface{}
 }

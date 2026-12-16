@@ -2,18 +2,18 @@
 
 ## Properties
 
-| Name                   | Type                 | Description         | Notes      |
-| ---------------------- | -------------------- | ------------------- | ---------- |
-| **BytesRcvd**          | Pointer to **int64** |                     | [optional] |
-| **BytesRcvdSecondary** | Pointer to **int64** |                     | [optional] |
-| **BytesSent**          | Pointer to **int64** |                     | [optional] |
-| **BytesSentSecondary** | Pointer to **int64** |                     | [optional] |
-| **Duration**           | Pointer to **int64** | Duration in seconds | [optional] |
-| **NotesRcvd**          | Pointer to **int64** |                     | [optional] |
-| **NotesSent**          | Pointer to **int64** |                     | [optional] |
-| **SessionsTcp**        | Pointer to **int64** |                     | [optional] |
-| **SessionsTls**        | Pointer to **int64** |                     | [optional] |
-| **Since**              | Pointer to **int64** | Unix timestamp      | [optional] |
+| Name                   | Type                 | Description                            | Notes      |
+| ---------------------- | -------------------- | -------------------------------------- | ---------- |
+| **BytesRcvd**          | Pointer to **int64** | Bytes the Notecard received.           | [optional] |
+| **BytesRcvdSecondary** | Pointer to **int64** |                                        | [optional] |
+| **BytesSent**          | Pointer to **int64** | Bytes the Notecard sent.               | [optional] |
+| **BytesSentSecondary** | Pointer to **int64** |                                        | [optional] |
+| **Duration**           | Pointer to **int64** | Duration in seconds                    | [optional] |
+| **NotesRcvd**          | Pointer to **int64** | Number of notes the Notecard received. | [optional] |
+| **NotesSent**          | Pointer to **int64** | Number of notes the Notecard sent.     | [optional] |
+| **SessionsTcp**        | Pointer to **int64** | Number of TCP sessions.                | [optional] |
+| **SessionsTls**        | Pointer to **int64** | Number of TLS sessions.                | [optional] |
+| **Since**              | Pointer to **int64** | Unix timestamp                         | [optional] |
 
 ## Methods
 

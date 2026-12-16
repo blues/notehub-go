@@ -71,7 +71,7 @@ requests billed against the project's plan are counted.
 Returns 400 if `startDate` is after `endDate`.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param projectOrProductUID
+	@param projectOrProductUID ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
 	@return ApiGetApiUsageRequest
 */
 func (a *UsageAPIService) GetApiUsage(ctx context.Context, projectOrProductUID string) ApiGetApiUsageRequest {
@@ -215,7 +215,7 @@ func (r ApiGetDataUsageRequest) EndDate(endDate int64) ApiGetDataUsageRequest {
 	return r
 }
 
-// A DeviceUID.
+// DeviceUIDs to filter by. Device and DFU calls match substrings, any case.
 func (r ApiGetDataUsageRequest) DeviceUID(deviceUID []string) ApiGetDataUsageRequest {
 	r.deviceUID = &deviceUID
 	return r
@@ -253,7 +253,7 @@ week or month, by device, fleet or the whole project. If there are more data poi
 Returns 400 for an unknown device, or if `endDate` is before `startDate`.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param projectOrProductUID
+	@param projectOrProductUID ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
 	@return ApiGetDataUsageRequest
 */
 func (a *UsageAPIService) GetDataUsage(ctx context.Context, projectOrProductUID string) ApiGetDataUsageRequest {
@@ -429,7 +429,7 @@ func (r ApiGetEventsUsageRequest) EndDate(endDate int64) ApiGetEventsUsageReques
 	return r
 }
 
-// A DeviceUID.
+// DeviceUIDs to filter by. Device and DFU calls match substrings, any case.
 func (r ApiGetEventsUsageRequest) DeviceUID(deviceUID []string) ApiGetEventsUsageRequest {
 	r.deviceUID = &deviceUID
 	return r
@@ -486,7 +486,7 @@ latest day is filled in from recent events unless `skipRecentData` is true.
 Returns 400 if `startDate` is after `endDate`.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param projectOrProductUID
+	@param projectOrProductUID ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
 	@return ApiGetEventsUsageRequest
 */
 func (a *UsageAPIService) GetEventsUsage(ctx context.Context, projectOrProductUID string) ApiGetEventsUsageRequest {
@@ -721,7 +721,7 @@ whole project. Returns only UTC days, weeks (from Monday) or months starting at 
 and `truncated` is true.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param projectOrProductUID
+	@param projectOrProductUID ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
 	@return ApiGetRouteLogsUsageRequest
 */
 func (a *UsageAPIService) GetRouteLogsUsage(ctx context.Context, projectOrProductUID string) ApiGetRouteLogsUsageRequest {
@@ -891,7 +891,7 @@ func (r ApiGetSessionsUsageRequest) EndDate(endDate int64) ApiGetSessionsUsageRe
 	return r
 }
 
-// A DeviceUID.
+// DeviceUIDs to filter by. Device and DFU calls match substrings, any case.
 func (r ApiGetSessionsUsageRequest) DeviceUID(deviceUID []string) ApiGetSessionsUsageRequest {
 	r.deviceUID = &deviceUID
 	return r
@@ -936,7 +936,7 @@ true.
 Returns 400 if `startDate` is after `endDate`.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param projectOrProductUID
+	@param projectOrProductUID ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
 	@return ApiGetSessionsUsageRequest
 */
 func (a *UsageAPIService) GetSessionsUsage(ctx context.Context, projectOrProductUID string) ApiGetSessionsUsageRequest {

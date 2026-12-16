@@ -2,13 +2,13 @@
 
 ## Properties
 
-| Name            | Type                                  | Description                                                  | Notes |
-| --------------- | ------------------------------------- | ------------------------------------------------------------ | ----- |
-| **Complete**    | **bool**                              | Always true for a successful response; no silent truncation. |
-| **ProjectUid**  | **string**                            |                                                              |
-| **SetRevision** | **string**                            |                                                              |
-| **Skills**      | [**[]SkillSummary**](SkillSummary.md) |                                                              |
-| **Total**       | **int64**                             |                                                              |
+| Name            | Type                                  | Description                                                              | Notes |
+| --------------- | ------------------------------------- | ------------------------------------------------------------------------ | ----- |
+| **Complete**    | **bool**                              | Always true for a successful response; no silent truncation.             |
+| **ProjectUid**  | **string**                            | ProjectUID of the project the skills were read for.                      |
+| **SetRevision** | **string**                            | Opaque token for this set of skills; it changes when any skill changes.  |
+| **Skills**      | [**[]SkillSummary**](SkillSummary.md) | The skills, with content only when &#x60;includeContent&#x3D;true&#x60;. |
+| **Total**       | **int64**                             | Number of skills.                                                        |
 
 ## Methods
 

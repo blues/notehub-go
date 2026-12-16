@@ -22,11 +22,14 @@ var _ MappedNullable = &Error{}
 // Error struct for Error
 type Error struct {
 	// The HTTP error code associated with the error.
-	Code    int32                  `json:"code"`
-	Debug   *string                `json:"debug,omitempty"`
+	Code int32 `json:"code"`
+	// Extra information to help debug the error.
+	Debug *string `json:"debug,omitempty"`
+	// More detail about the error, such as the `transaction_id` to quote to support.
 	Details map[string]interface{} `json:"details,omitempty"`
 	// Human readable error message.
-	Err     string  `json:"err"`
+	Err string `json:"err"`
+	// The request path that caused the error.
 	Request *string `json:"request,omitempty"`
 	// Machine readable representation of the HTTP error code.
 	Status               string `json:"status"`

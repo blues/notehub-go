@@ -21,9 +21,11 @@ var _ MappedNullable = &BillingAccount{}
 
 // BillingAccount struct for BillingAccount
 type BillingAccount struct {
-	Name                 string             `json:"name"`
-	Role                 BillingAccountRole `json:"role"`
-	Uid                  string             `json:"uid"`
+	// Organization name.
+	Name string             `json:"name"`
+	Role BillingAccountRole `json:"role"`
+	// Organization UID.
+	Uid                  string `json:"uid"`
 	AdditionalProperties map[string]interface{}
 }
 

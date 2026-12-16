@@ -29,7 +29,7 @@ import (
 )
 
 func main() {
-	projectOrProductUID := "app:2606f411-dea6-44a0-9743-1130f57d77d8" // string |
+	projectOrProductUID := "app:2606f411-dea6-44a0-9743-1130f57d77d8" // string | ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
 	createMonitor := *openapiclient.NewCreateMonitor() // CreateMonitor | Body or payload of monitor to be created
 
 	configuration := openapiclient.NewConfiguration()
@@ -46,10 +46,10 @@ func main() {
 
 ### Path Parameters
 
-| Name                    | Type                | Description                                                                 | Notes |
-| ----------------------- | ------------------- | --------------------------------------------------------------------------- | ----- |
-| **ctx**                 | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc. |
-| **projectOrProductUID** | **string**          |                                                                             |
+| Name                    | Type                | Description                                                                                                     | Notes |
+| ----------------------- | ------------------- | --------------------------------------------------------------------------------------------------------------- | ----- |
+| **ctx**                 | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.                                     |
+| **projectOrProductUID** | **string**          | ProjectUID, e.g. &#x60;app:2606f411-dea6-44a0-9743-1130f57d77d8&#x60;, or one of the project&#39;s ProductUIDs. |
 
 ### Other Parameters
 
@@ -96,7 +96,7 @@ import (
 )
 
 func main() {
-	projectOrProductUID := "app:2606f411-dea6-44a0-9743-1130f57d77d8" // string |
+	projectOrProductUID := "app:2606f411-dea6-44a0-9743-1130f57d77d8" // string | ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
 	monitorUID := "monitor:8bAdf00d-000f-51c-af-01d5eaf00dbad" // string | MonitorUID, `monitor:` followed by a UUID. List with `GetMonitors`.
 
 	configuration := openapiclient.NewConfiguration()
@@ -113,11 +113,11 @@ func main() {
 
 ### Path Parameters
 
-| Name                    | Type                | Description                                                                             | Notes |
-| ----------------------- | ------------------- | --------------------------------------------------------------------------------------- | ----- |
-| **ctx**                 | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.             |
-| **projectOrProductUID** | **string**          |                                                                                         |
-| **monitorUID**          | **string**          | MonitorUID, &#x60;monitor:&#x60; followed by a UUID. List with &#x60;GetMonitors&#x60;. |
+| Name                    | Type                | Description                                                                                                     | Notes |
+| ----------------------- | ------------------- | --------------------------------------------------------------------------------------------------------------- | ----- |
+| **ctx**                 | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.                                     |
+| **projectOrProductUID** | **string**          | ProjectUID, e.g. &#x60;app:2606f411-dea6-44a0-9743-1130f57d77d8&#x60;, or one of the project&#39;s ProductUIDs. |
+| **monitorUID**          | **string**          | MonitorUID, &#x60;monitor:&#x60; followed by a UUID. List with &#x60;GetMonitors&#x60;.                         |
 
 ### Other Parameters
 
@@ -162,7 +162,7 @@ import (
 )
 
 func main() {
-	projectOrProductUID := "app:2606f411-dea6-44a0-9743-1130f57d77d8" // string |
+	projectOrProductUID := "app:2606f411-dea6-44a0-9743-1130f57d77d8" // string | ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
 	monitorUID := "monitor:8bAdf00d-000f-51c-af-01d5eaf00dbad" // string | MonitorUID, `monitor:` followed by a UUID. List with `GetMonitors`.
 
 	configuration := openapiclient.NewConfiguration()
@@ -179,11 +179,11 @@ func main() {
 
 ### Path Parameters
 
-| Name                    | Type                | Description                                                                             | Notes |
-| ----------------------- | ------------------- | --------------------------------------------------------------------------------------- | ----- |
-| **ctx**                 | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.             |
-| **projectOrProductUID** | **string**          |                                                                                         |
-| **monitorUID**          | **string**          | MonitorUID, &#x60;monitor:&#x60; followed by a UUID. List with &#x60;GetMonitors&#x60;. |
+| Name                    | Type                | Description                                                                                                     | Notes |
+| ----------------------- | ------------------- | --------------------------------------------------------------------------------------------------------------- | ----- |
+| **ctx**                 | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.                                     |
+| **projectOrProductUID** | **string**          | ProjectUID, e.g. &#x60;app:2606f411-dea6-44a0-9743-1130f57d77d8&#x60;, or one of the project&#39;s ProductUIDs. |
+| **monitorUID**          | **string**          | MonitorUID, &#x60;monitor:&#x60; followed by a UUID. List with &#x60;GetMonitors&#x60;.                         |
 
 ### Other Parameters
 
@@ -228,7 +228,7 @@ import (
 )
 
 func main() {
-	projectOrProductUID := "app:2606f411-dea6-44a0-9743-1130f57d77d8" // string |
+	projectOrProductUID := "app:2606f411-dea6-44a0-9743-1130f57d77d8" // string | ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -244,10 +244,10 @@ func main() {
 
 ### Path Parameters
 
-| Name                    | Type                | Description                                                                 | Notes |
-| ----------------------- | ------------------- | --------------------------------------------------------------------------- | ----- |
-| **ctx**                 | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc. |
-| **projectOrProductUID** | **string**          |                                                                             |
+| Name                    | Type                | Description                                                                                                     | Notes |
+| ----------------------- | ------------------- | --------------------------------------------------------------------------------------------------------------- | ----- |
+| **ctx**                 | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.                                     |
+| **projectOrProductUID** | **string**          | ProjectUID, e.g. &#x60;app:2606f411-dea6-44a0-9743-1130f57d77d8&#x60;, or one of the project&#39;s ProductUIDs. |
 
 ### Other Parameters
 
@@ -292,7 +292,7 @@ import (
 )
 
 func main() {
-	projectOrProductUID := "app:2606f411-dea6-44a0-9743-1130f57d77d8" // string |
+	projectOrProductUID := "app:2606f411-dea6-44a0-9743-1130f57d77d8" // string | ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
 	monitorUID := "monitor:8bAdf00d-000f-51c-af-01d5eaf00dbad" // string | MonitorUID, `monitor:` followed by a UUID. List with `GetMonitors`.
 	monitor := *openapiclient.NewMonitor() // Monitor | Body or payload of monitor to be created
 
@@ -310,11 +310,11 @@ func main() {
 
 ### Path Parameters
 
-| Name                    | Type                | Description                                                                             | Notes |
-| ----------------------- | ------------------- | --------------------------------------------------------------------------------------- | ----- |
-| **ctx**                 | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.             |
-| **projectOrProductUID** | **string**          |                                                                                         |
-| **monitorUID**          | **string**          | MonitorUID, &#x60;monitor:&#x60; followed by a UUID. List with &#x60;GetMonitors&#x60;. |
+| Name                    | Type                | Description                                                                                                     | Notes |
+| ----------------------- | ------------------- | --------------------------------------------------------------------------------------------------------------- | ----- |
+| **ctx**                 | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.                                     |
+| **projectOrProductUID** | **string**          | ProjectUID, e.g. &#x60;app:2606f411-dea6-44a0-9743-1130f57d77d8&#x60;, or one of the project&#39;s ProductUIDs. |
+| **monitorUID**          | **string**          | MonitorUID, &#x60;monitor:&#x60; followed by a UUID. List with &#x60;GetMonitors&#x60;.                         |
 
 ### Other Parameters
 

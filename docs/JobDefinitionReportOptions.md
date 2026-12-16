@@ -7,7 +7,7 @@
 | **AppFleets**      | Pointer to **bool**   | Include project fleets in the report                | [optional] |
 | **AppInfo**        | Pointer to **bool**   | Include project info in the report                  | [optional] |
 | **AppVars**        | Pointer to **bool**   | Include project environment variables in the report | [optional] |
-| **Comment**        | Pointer to **string** |                                                     | [optional] |
+| **Comment**        | Pointer to **string** | Optional free-form note.                            | [optional] |
 | **DeviceActivity** | Pointer to **bool**   | Include device activity data in the report          | [optional] |
 | **DeviceHealth**   | Pointer to **bool**   | Include device health data in the report            | [optional] |
 | **DeviceInfo**     | Pointer to **bool**   | Include device info in the report                   | [optional] |

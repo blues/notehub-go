@@ -24,12 +24,16 @@ var _ MappedNullable = &UsageRouteLogsData{}
 type UsageRouteLogsData struct {
 	// Average routing latency in milliseconds for route logs with recorded duration
 	AvgLatencyMs NullableFloat64 `json:"avg_latency_ms,omitempty"`
-	FailedRoutes int64           `json:"failed_routes"`
-	Period       time.Time       `json:"period"`
+	// Number of failed attempts to send events to routes.
+	FailedRoutes int64 `json:"failed_routes"`
+	// Start of the period this data point covers.
+	Period time.Time `json:"period"`
 	// The routeUID (only present when aggregate is 'route')
-	Route                *string `json:"route,omitempty"`
-	SuccessfulRoutes     int64   `json:"successful_routes"`
-	TotalRoutes          int64   `json:"total_routes"`
+	Route *string `json:"route,omitempty"`
+	// Number of successful attempts to send events to routes.
+	SuccessfulRoutes int64 `json:"successful_routes"`
+	// Total attempts to send events to routes.
+	TotalRoutes          int64 `json:"total_routes"`
 	AdditionalProperties map[string]interface{}
 }
 

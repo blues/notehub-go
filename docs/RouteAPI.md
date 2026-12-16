@@ -30,7 +30,7 @@ import (
 )
 
 func main() {
-	projectOrProductUID := "app:2606f411-dea6-44a0-9743-1130f57d77d8" // string |
+	projectOrProductUID := "app:2606f411-dea6-44a0-9743-1130f57d77d8" // string | ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
 	notehubRoute := *openapiclient.NewNotehubRoute() // NotehubRoute | Route to be created
 
 	configuration := openapiclient.NewConfiguration()
@@ -47,10 +47,10 @@ func main() {
 
 ### Path Parameters
 
-| Name                    | Type                | Description                                                                 | Notes |
-| ----------------------- | ------------------- | --------------------------------------------------------------------------- | ----- |
-| **ctx**                 | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc. |
-| **projectOrProductUID** | **string**          |                                                                             |
+| Name                    | Type                | Description                                                                                                     | Notes |
+| ----------------------- | ------------------- | --------------------------------------------------------------------------------------------------------------- | ----- |
+| **ctx**                 | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.                                     |
+| **projectOrProductUID** | **string**          | ProjectUID, e.g. &#x60;app:2606f411-dea6-44a0-9743-1130f57d77d8&#x60;, or one of the project&#39;s ProductUIDs. |
 
 ### Other Parameters
 
@@ -97,7 +97,7 @@ import (
 )
 
 func main() {
-	projectOrProductUID := "app:2606f411-dea6-44a0-9743-1130f57d77d8" // string |
+	projectOrProductUID := "app:2606f411-dea6-44a0-9743-1130f57d77d8" // string | ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
 	routeUID := "route:cbd20093cba58392c9f9bbdd0cdeb1a0" // string | RouteUID, e.g. `route:cbd20093cba58392c9f9bbdd0cdeb1a0`. List with `GetRoutes`.
 
 	configuration := openapiclient.NewConfiguration()
@@ -112,11 +112,11 @@ func main() {
 
 ### Path Parameters
 
-| Name                    | Type                | Description                                                                                         | Notes |
-| ----------------------- | ------------------- | --------------------------------------------------------------------------------------------------- | ----- |
-| **ctx**                 | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.                         |
-| **projectOrProductUID** | **string**          |                                                                                                     |
-| **routeUID**            | **string**          | RouteUID, e.g. &#x60;route:cbd20093cba58392c9f9bbdd0cdeb1a0&#x60;. List with &#x60;GetRoutes&#x60;. |
+| Name                    | Type                | Description                                                                                                     | Notes |
+| ----------------------- | ------------------- | --------------------------------------------------------------------------------------------------------------- | ----- |
+| **ctx**                 | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.                                     |
+| **projectOrProductUID** | **string**          | ProjectUID, e.g. &#x60;app:2606f411-dea6-44a0-9743-1130f57d77d8&#x60;, or one of the project&#39;s ProductUIDs. |
+| **routeUID**            | **string**          | RouteUID, e.g. &#x60;route:cbd20093cba58392c9f9bbdd0cdeb1a0&#x60;. List with &#x60;GetRoutes&#x60;.             |
 
 ### Other Parameters
 
@@ -161,7 +161,7 @@ import (
 )
 
 func main() {
-	projectOrProductUID := "app:2606f411-dea6-44a0-9743-1130f57d77d8" // string |
+	projectOrProductUID := "app:2606f411-dea6-44a0-9743-1130f57d77d8" // string | ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
 	routeUID := "route:cbd20093cba58392c9f9bbdd0cdeb1a0" // string | RouteUID, e.g. `route:cbd20093cba58392c9f9bbdd0cdeb1a0`. List with `GetRoutes`.
 
 	configuration := openapiclient.NewConfiguration()
@@ -178,11 +178,11 @@ func main() {
 
 ### Path Parameters
 
-| Name                    | Type                | Description                                                                                         | Notes |
-| ----------------------- | ------------------- | --------------------------------------------------------------------------------------------------- | ----- |
-| **ctx**                 | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.                         |
-| **projectOrProductUID** | **string**          |                                                                                                     |
-| **routeUID**            | **string**          | RouteUID, e.g. &#x60;route:cbd20093cba58392c9f9bbdd0cdeb1a0&#x60;. List with &#x60;GetRoutes&#x60;. |
+| Name                    | Type                | Description                                                                                                     | Notes |
+| ----------------------- | ------------------- | --------------------------------------------------------------------------------------------------------------- | ----- |
+| **ctx**                 | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.                                     |
+| **projectOrProductUID** | **string**          | ProjectUID, e.g. &#x60;app:2606f411-dea6-44a0-9743-1130f57d77d8&#x60;, or one of the project&#39;s ProductUIDs. |
+| **routeUID**            | **string**          | RouteUID, e.g. &#x60;route:cbd20093cba58392c9f9bbdd0cdeb1a0&#x60;. List with &#x60;GetRoutes&#x60;.             |
 
 ### Other Parameters
 
@@ -227,12 +227,12 @@ import (
 )
 
 func main() {
-	projectOrProductUID := "app:2606f411-dea6-44a0-9743-1130f57d77d8" // string |
+	projectOrProductUID := "app:2606f411-dea6-44a0-9743-1130f57d77d8" // string | ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
 	routeUID := "route:cbd20093cba58392c9f9bbdd0cdeb1a0" // string | RouteUID, e.g. `route:cbd20093cba58392c9f9bbdd0cdeb1a0`. List with `GetRoutes`.
-	pageSize := int32(56) // int32 |  (optional) (default to 1000)
-	pageNum := int32(56) // int32 |  (optional) (default to 1)
-	cursor := "cursor_example" // string | If supplied, results are returned in ascending order of modification time. A cursor is a timestamp: Unix epoch microseconds (UTC), optionally followed by `.N`. To start at a time, pass the bare microsecond value (inclusive; e.g. now minus 30 days); 0 starts from the beginning. To resume, pass next_cursor (or X-Next-Cursor) back unchanged; `.N` is the serial of the last row read at that microsecond, so nothing repeats or is skipped.  (optional)
-	deviceUID := []string{"Inner_example"} // []string | A DeviceUID. (optional)
+	pageSize := int32(56) // int32 | How many results to return per page. (optional) (default to 1000)
+	pageNum := int32(56) // int32 | Page number, starting at 1. Can't be combined with `cursor`. (optional) (default to 1)
+	cursor := "cursor_example" // string | Read in ascending modification order. Start with `0` for the beginning, or a Unix time in microseconds (inclusive), e.g. now minus 30 days. To resume, pass back `next_cursor` or `X-Next-Cursor` unchanged; its `.N` suffix ensures no row repeats or is skipped. (optional)
+	deviceUID := []string{"Inner_example"} // []string | DeviceUIDs to filter by. Device and DFU calls match substrings, any case. (optional)
 	sortBy := "sortBy_example" // string | Field to sort by. - `date`: when the attempt was made - `event`: the order the events arrived in, then the attempt time  (optional) (default to "date")
 	sortOrder := "sortOrder_example" // string | Sort direction. - `asc`: oldest first - `desc`: newest first  (optional) (default to "desc")
 	startDate := int64(1628631763) // int64 | Start date for filtering results, specified as a Unix timestamp (optional)
@@ -257,11 +257,11 @@ func main() {
 
 ### Path Parameters
 
-| Name                    | Type                | Description                                                                                         | Notes |
-| ----------------------- | ------------------- | --------------------------------------------------------------------------------------------------- | ----- |
-| **ctx**                 | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.                         |
-| **projectOrProductUID** | **string**          |                                                                                                     |
-| **routeUID**            | **string**          | RouteUID, e.g. &#x60;route:cbd20093cba58392c9f9bbdd0cdeb1a0&#x60;. List with &#x60;GetRoutes&#x60;. |
+| Name                    | Type                | Description                                                                                                     | Notes |
+| ----------------------- | ------------------- | --------------------------------------------------------------------------------------------------------------- | ----- |
+| **ctx**                 | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.                                     |
+| **projectOrProductUID** | **string**          | ProjectUID, e.g. &#x60;app:2606f411-dea6-44a0-9743-1130f57d77d8&#x60;, or one of the project&#39;s ProductUIDs. |
+| **routeUID**            | **string**          | RouteUID, e.g. &#x60;route:cbd20093cba58392c9f9bbdd0cdeb1a0&#x60;. List with &#x60;GetRoutes&#x60;.             |
 
 ### Other Parameters
 
@@ -270,10 +270,10 @@ Other parameters are passed through a pointer to a apiGetRouteLogsByRouteRequest
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 
-**pageSize** | **int32** | | [default to 1000]
-**pageNum** | **int32** | | [default to 1]
-**cursor** | **string** | If supplied, results are returned in ascending order of modification time. A cursor is a timestamp: Unix epoch microseconds (UTC), optionally followed by &#x60;.N&#x60;. To start at a time, pass the bare microsecond value (inclusive; e.g. now minus 30 days); 0 starts from the beginning. To resume, pass next_cursor (or X-Next-Cursor) back unchanged; &#x60;.N&#x60; is the serial of the last row read at that microsecond, so nothing repeats or is skipped. |
-**deviceUID** | **[]string** | A DeviceUID. |
+**pageSize** | **int32** | How many results to return per page. | [default to 1000]
+**pageNum** | **int32** | Page number, starting at 1. Can&#39;t be combined with &#x60;cursor&#x60;. | [default to 1]
+**cursor** | **string** | Read in ascending modification order. Start with &#x60;0&#x60; for the beginning, or a Unix time in microseconds (inclusive), e.g. now minus 30 days. To resume, pass back &#x60;next_cursor&#x60; or &#x60;X-Next-Cursor&#x60; unchanged; its &#x60;.N&#x60; suffix ensures no row repeats or is skipped. |
+**deviceUID** | **[]string** | DeviceUIDs to filter by. Device and DFU calls match substrings, any case. |
 **sortBy** | **string** | Field to sort by. - &#x60;date&#x60;: when the attempt was made - &#x60;event&#x60;: the order the events arrived in, then the attempt time | [default to &quot;date&quot;]
 **sortOrder** | **string** | Sort direction. - &#x60;asc&#x60;: oldest first - &#x60;desc&#x60;: newest first | [default to &quot;desc&quot;]
 **startDate** | **int64** | Start date for filtering results, specified as a Unix timestamp |
@@ -320,7 +320,7 @@ import (
 )
 
 func main() {
-	projectOrProductUID := "app:2606f411-dea6-44a0-9743-1130f57d77d8" // string |
+	projectOrProductUID := "app:2606f411-dea6-44a0-9743-1130f57d77d8" // string | ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -336,10 +336,10 @@ func main() {
 
 ### Path Parameters
 
-| Name                    | Type                | Description                                                                 | Notes |
-| ----------------------- | ------------------- | --------------------------------------------------------------------------- | ----- |
-| **ctx**                 | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc. |
-| **projectOrProductUID** | **string**          |                                                                             |
+| Name                    | Type                | Description                                                                                                     | Notes |
+| ----------------------- | ------------------- | --------------------------------------------------------------------------------------------------------------- | ----- |
+| **ctx**                 | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.                                     |
+| **projectOrProductUID** | **string**          | ProjectUID, e.g. &#x60;app:2606f411-dea6-44a0-9743-1130f57d77d8&#x60;, or one of the project&#39;s ProductUIDs. |
 
 ### Other Parameters
 
@@ -384,7 +384,7 @@ import (
 )
 
 func main() {
-	projectOrProductUID := "app:2606f411-dea6-44a0-9743-1130f57d77d8" // string |
+	projectOrProductUID := "app:2606f411-dea6-44a0-9743-1130f57d77d8" // string | ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
 	routeUID := "route:cbd20093cba58392c9f9bbdd0cdeb1a0" // string | RouteUID, e.g. `route:cbd20093cba58392c9f9bbdd0cdeb1a0`. List with `GetRoutes`.
 	notehubRoute := *openapiclient.NewNotehubRoute() // NotehubRoute | Route settings to be updated
 
@@ -402,11 +402,11 @@ func main() {
 
 ### Path Parameters
 
-| Name                    | Type                | Description                                                                                         | Notes |
-| ----------------------- | ------------------- | --------------------------------------------------------------------------------------------------- | ----- |
-| **ctx**                 | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.                         |
-| **projectOrProductUID** | **string**          |                                                                                                     |
-| **routeUID**            | **string**          | RouteUID, e.g. &#x60;route:cbd20093cba58392c9f9bbdd0cdeb1a0&#x60;. List with &#x60;GetRoutes&#x60;. |
+| Name                    | Type                | Description                                                                                                     | Notes |
+| ----------------------- | ------------------- | --------------------------------------------------------------------------------------------------------------- | ----- |
+| **ctx**                 | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.                                     |
+| **projectOrProductUID** | **string**          | ProjectUID, e.g. &#x60;app:2606f411-dea6-44a0-9743-1130f57d77d8&#x60;, or one of the project&#39;s ProductUIDs. |
+| **routeUID**            | **string**          | RouteUID, e.g. &#x60;route:cbd20093cba58392c9f9bbdd0cdeb1a0&#x60;. List with &#x60;GetRoutes&#x60;.             |
 
 ### Other Parameters
 

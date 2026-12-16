@@ -20,11 +20,15 @@ var _ MappedNullable = &EnvVar{}
 
 // EnvVar struct for EnvVar
 type EnvVar struct {
+	// Variable name.
 	Key *string `json:"key,omitempty"`
 	// Optional free-form text for annotating the environment variable.
-	Note                 *string `json:"note,omitempty"`
-	Precedence           *int32  `json:"precedence,omitempty"`
-	Used                 *bool   `json:"used,omitempty"`
+	Note *string `json:"note,omitempty"`
+	// Precedence of this value; a smaller number wins.
+	Precedence *int32 `json:"precedence,omitempty"`
+	// True if this value is the one the device uses; false if a higher-precedence value overrides it.
+	Used *bool `json:"used,omitempty"`
+	// Variable value.
 	Value                *string `json:"value,omitempty"`
 	AdditionalProperties map[string]interface{}
 }

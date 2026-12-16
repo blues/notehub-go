@@ -23,16 +23,19 @@ var _ MappedNullable = &Skill{}
 // Skill A Project Skill (also called a Product Skill) with full metadata and exact Markdown content.
 type Skill struct {
 	// Exact UTF-8 document. Always present, including for an empty document.
-	Content   string    `json:"content"`
+	Content string `json:"content"`
+	// When the skill was created.
 	CreatedAt time.Time `json:"created_at"`
 	// Effective stored kinds, independent of document front matter.
 	Kinds []string   `json:"kinds"`
 	Links SkillLinks `json:"links"`
-	Name  string     `json:"name"`
+	// Skill name, a relative `.md` path such as `references/devices.md`.
+	Name string `json:"name"`
 	// Opaque concurrency token; ETag is this value wrapped in double quotes.
 	Revision string `json:"revision"`
 	// UTF-8 content byte count.
-	SizeBytes            int64     `json:"size_bytes"`
+	SizeBytes int64 `json:"size_bytes"`
+	// When the skill was last changed.
 	UpdatedAt            time.Time `json:"updated_at"`
 	AdditionalProperties map[string]interface{}
 }

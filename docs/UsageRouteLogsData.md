@@ -5,11 +5,11 @@
 | Name                 | Type                           | Description                                                                   | Notes      |
 | -------------------- | ------------------------------ | ----------------------------------------------------------------------------- | ---------- |
 | **AvgLatencyMs**     | Pointer to **NullableFloat64** | Average routing latency in milliseconds for route logs with recorded duration | [optional] |
-| **FailedRoutes**     | **int64**                      |                                                                               |
-| **Period**           | **time.Time**                  |                                                                               |
+| **FailedRoutes**     | **int64**                      | Number of failed attempts to send events to routes.                           |
+| **Period**           | **time.Time**                  | Start of the period this data point covers.                                   |
 | **Route**            | Pointer to **string**          | The routeUID (only present when aggregate is &#39;route&#39;)                 | [optional] |
-| **SuccessfulRoutes** | **int64**                      |                                                                               |
-| **TotalRoutes**      | **int64**                      |                                                                               |
+| **SuccessfulRoutes** | **int64**                      | Number of successful attempts to send events to routes.                       |
+| **TotalRoutes**      | **int64**                      | Total attempts to send events to routes.                                      |
 
 ## Methods
 

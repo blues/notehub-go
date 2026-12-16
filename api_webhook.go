@@ -52,8 +52,8 @@ is note-shaped: `file`, `body`, an optional base64 `payload`, and other event fi
 Requires the Owner or Developer role. Returns 400 if there's no `body` or `payload`.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param productUID
-	@param deviceUID
+	@param productUID ProductUID, e.g. `com.blues.bridge:sensors`. List with `GetProducts`.
+	@param deviceUID DeviceUID, e.g. `dev:864475040509284`. List with `GetDevices`.
 	@return ApiCreateLegacyWebhookEventRequest
 */
 func (a *WebhookAPIService) CreateLegacyWebhookEvent(ctx context.Context, productUID string, deviceUID string) ApiCreateLegacyWebhookEventRequest {
@@ -172,7 +172,7 @@ Requires the Owner or Developer role. Returns 409 if the ID is taken, and 400 if
 letters, digits, `-` and `_`.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param projectOrProductUID
+	@param projectOrProductUID ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
 	@param webhookUID Webhook ID, e.g. `ttn-uplink`. Use lower case. List with `GetWebhooks`.
 	@return ApiCreateWebhookRequest
 */
@@ -293,9 +293,9 @@ sub-prefix, so `dev:abc` becomes `dev:ext:abc`, not an existing Notecard.
 Requires the Owner or Developer role. Returns 400 if the transform fails, and 500 if the webhook is disabled.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param productUID
+	@param productUID ProductUID, e.g. `com.blues.bridge:sensors`. List with `GetProducts`.
 	@param webhookUID Webhook ID, e.g. `ttn-uplink`. Use lower case. List with `GetWebhooks`.
-	@param deviceUID
+	@param deviceUID DeviceUID, e.g. `dev:864475040509284`. List with `GetDevices`.
 	@return ApiCreateWebhookDeviceEventByProductRequest
 */
 func (a *WebhookAPIService) CreateWebhookDeviceEventByProduct(ctx context.Context, productUID string, webhookUID string, deviceUID string) ApiCreateWebhookDeviceEventByProductRequest {
@@ -417,7 +417,7 @@ Requires the Owner or Developer role. Returns 400 if the transform fails or sets
 and 500 if the webhook is disabled.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param productUID
+	@param productUID ProductUID, e.g. `com.blues.bridge:sensors`. List with `GetProducts`.
 	@param webhookUID Webhook ID, e.g. `ttn-uplink`. Use lower case. List with `GetWebhooks`.
 	@return ApiCreateWebhookEventByProductRequest
 */
@@ -529,7 +529,7 @@ transform; to stop accepting them, set `disabled` with `UpdateWebhook` instead.
 Requires the Owner or Developer role. Returns 404 if the webhook doesn't exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param projectOrProductUID
+	@param projectOrProductUID ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
 	@param webhookUID Webhook ID, e.g. `ttn-uplink`. Use lower case. List with `GetWebhooks`.
 	@return ApiDeleteWebhookRequest
 */
@@ -635,7 +635,7 @@ Get one webhook's transform and whether it's disabled.
 Requires the Owner or Developer role. Returns 404 if the webhook doesn't exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param projectOrProductUID
+	@param projectOrProductUID ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
 	@param webhookUID Webhook ID, e.g. `ttn-uplink`. Use lower case. List with `GetWebhooks`.
 	@return ApiGetWebhookRequest
 */
@@ -754,7 +754,7 @@ project.
 Requires the Owner or Developer role. Returns 500, not 404, if the webhook doesn't exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param productUID
+	@param productUID ProductUID, e.g. `com.blues.bridge:sensors`. List with `GetProducts`.
 	@param webhookUID Webhook ID, e.g. `ttn-uplink`. Use lower case. List with `GetWebhooks`.
 	@return ApiGetWebhookSettingsByProductRequest
 */
@@ -872,7 +872,7 @@ inbound webhook lets an outside service post data that Notehub turns into events
 Requires the Owner or Developer role.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param projectOrProductUID
+	@param projectOrProductUID ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
 	@return ApiGetWebhooksRequest
 */
 func (a *WebhookAPIService) GetWebhooks(ctx context.Context, projectOrProductUID string) ApiGetWebhooksRequest {
@@ -996,8 +996,8 @@ it, both to close and reopen, or neither to update the open session.
 Requires the Owner or Developer role. Returns 400 when updating with no session open.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param productUID
-	@param deviceUID
+	@param productUID ProductUID, e.g. `com.blues.bridge:sensors`. List with `GetProducts`.
+	@param deviceUID DeviceUID, e.g. `dev:864475040509284`. List with `GetDevices`.
 	@return ApiUpdateLegacyWebhookSessionRequest
 */
 func (a *WebhookAPIService) UpdateLegacyWebhookSession(ctx context.Context, productUID string, deviceUID string) ApiUpdateLegacyWebhookSessionRequest {
@@ -1111,7 +1111,7 @@ a missing `transform` is cleared and a missing `disabled` enables the webhook.
 Requires the Owner or Developer role.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param projectOrProductUID
+	@param projectOrProductUID ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
 	@param webhookUID Webhook ID, e.g. `ttn-uplink`. Use lower case. List with `GetWebhooks`.
 	@return ApiUpdateWebhookRequest
 */
@@ -1230,7 +1230,7 @@ Requires the Owner or Developer role. Returns 400 if the ID has characters other
 `_`.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param productUID
+	@param productUID ProductUID, e.g. `com.blues.bridge:sensors`. List with `GetProducts`.
 	@param webhookUID Webhook ID, e.g. `ttn-uplink`. Use lower case. List with `GetWebhooks`.
 	@return ApiUpdateWebhookSettingsByProductRequest
 */

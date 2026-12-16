@@ -20,23 +20,38 @@ var _ MappedNullable = &S3ArchiveRoute{}
 
 // S3ArchiveRoute struct for S3ArchiveRoute
 type S3ArchiveRoute struct {
-	ArchiveCountExceeds *int32                  `json:"archive_count_exceeds,omitempty"`
-	ArchiveEveryMins    *int32                  `json:"archive_every_mins,omitempty"`
-	ArchiveId           *string                 `json:"archive_id,omitempty"`
-	BucketEndpoint      *string                 `json:"bucket_endpoint,omitempty"`
-	BucketName          *string                 `json:"bucket_name,omitempty"`
-	BucketRegion        *string                 `json:"bucket_region,omitempty"`
-	FileAccess          *string                 `json:"file_access,omitempty"`
-	FileFolder          *string                 `json:"file_folder,omitempty"`
-	FileFormat          *string                 `json:"file_format,omitempty"`
-	Filter              *Filter                 `json:"filter,omitempty"`
-	Fleets              []string                `json:"fleets,omitempty"`
-	KeyId               *string                 `json:"key_id,omitempty"`
-	KeySecret           *string                 `json:"key_secret,omitempty"`
-	ThrottleMs          *int32                  `json:"throttle_ms,omitempty"`
-	Timeout             *int32                  `json:"timeout,omitempty"`
-	Transform           *RouteTransformSettings `json:"transform,omitempty"`
-	Url                 *string                 `json:"url,omitempty"`
+	// Upload a folder once it holds this many events. `0` uses 1000; max 25000. This or `archive_every_mins` is required.
+	ArchiveCountExceeds *int32 `json:"archive_count_exceeds,omitempty"`
+	// Upload a folder once its oldest event is this many minutes old. `0` uses 1440 (a day); max 10080.
+	ArchiveEveryMins *int32 `json:"archive_every_mins,omitempty"`
+	// Short name for this archive, e.g. `airnote`; available as `[id]` in `file_folder`. Required.
+	ArchiveId *string `json:"archive_id,omitempty"`
+	// S3-compatible service endpoint, e.g. for Backblaze B2. Use `(default)` for AWS S3. Required.
+	BucketEndpoint *string `json:"bucket_endpoint,omitempty"`
+	// Bucket to upload to; created if it doesn't exist. Required.
+	BucketName *string `json:"bucket_name,omitempty"`
+	// Bucket region, e.g. `us-east-1`. Required.
+	BucketRegion *string `json:"bucket_region,omitempty"`
+	// `private` or `public-read`. Required, but currently not applied to uploaded files.
+	FileAccess *string `json:"file_access,omitempty"`
+	// Folder template for uploads, e.g. `[id]/[year]-[month]/[device]`. Also supports `[day]`, `[hour]`, `[file]` and `[sn]`. Required.
+	FileFolder *string `json:"file_folder,omitempty"`
+	// Layout of each uploaded file. Required. - `array`: a JSON array of events - `ndjson`: one JSON event per line
+	FileFormat *string `json:"file_format,omitempty"`
+	Filter     *Filter `json:"filter,omitempty"`
+	// FleetUIDs to send events from. Omit for all fleets; on create, `[]` sends none. Unknown UIDs are dropped.
+	Fleets []string `json:"fleets,omitempty"`
+	// Access key ID with permission to upload to the bucket. Required.
+	KeyId *string `json:"key_id,omitempty"`
+	// Secret access key for `key_id`. Required. Returned as `(omitted)`; send `(omitted)` to keep the stored value.
+	KeySecret *string `json:"key_secret,omitempty"`
+	// Has no effect for this route type.
+	ThrottleMs *int32 `json:"throttle_ms,omitempty"`
+	// Seconds to wait for each event to be accepted for archiving. `0` or omitted uses 15.
+	Timeout   *int32                  `json:"timeout,omitempty"`
+	Transform *RouteTransformSettings `json:"transform,omitempty"`
+	// Has no effect for this route type.
+	Url *string `json:"url,omitempty"`
 }
 
 // NewS3ArchiveRoute instantiates a new S3ArchiveRoute object

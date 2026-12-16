@@ -27,8 +27,8 @@ import (
 )
 
 func main() {
-	productUID := "com.blues.bridge:sensors" // string |
-	deviceUID := "dev:000000000000000" // string |
+	productUID := "com.blues.bridge:sensors" // string | ProductUID, e.g. `com.blues.bridge:sensors`. List with `GetProducts`.
+	deviceUID := "dev:000000000000000" // string | DeviceUID, e.g. `dev:864475040509284`. List with `GetDevices`.
 	event := *openapiclient.NewEvent() // Event | The event. `file`, `body` and `payload` are the usual fields.
 
 	configuration := openapiclient.NewConfiguration()
@@ -43,11 +43,11 @@ func main() {
 
 ### Path Parameters
 
-| Name           | Type                | Description                                                                 | Notes |
-| -------------- | ------------------- | --------------------------------------------------------------------------- | ----- |
-| **ctx**        | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc. |
-| **productUID** | **string**          |                                                                             |
-| **deviceUID**  | **string**          |                                                                             |
+| Name           | Type                | Description                                                                               | Notes |
+| -------------- | ------------------- | ----------------------------------------------------------------------------------------- | ----- |
+| **ctx**        | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.               |
+| **productUID** | **string**          | ProductUID, e.g. &#x60;com.blues.bridge:sensors&#x60;. List with &#x60;GetProducts&#x60;. |
+| **deviceUID**  | **string**          | DeviceUID, e.g. &#x60;dev:864475040509284&#x60;. List with &#x60;GetDevices&#x60;.        |
 
 ### Other Parameters
 
@@ -94,8 +94,8 @@ import (
 )
 
 func main() {
-	productUID := "com.blues.bridge:sensors" // string |
-	deviceUID := "dev:000000000000000" // string |
+	productUID := "com.blues.bridge:sensors" // string | ProductUID, e.g. `com.blues.bridge:sensors`. List with `GetProducts`.
+	deviceUID := "dev:000000000000000" // string | DeviceUID, e.g. `dev:864475040509284`. List with `GetDevices`.
 	deviceSession := *openapiclient.NewDeviceSession() // DeviceSession | Session fields, such as `why_session_opened` or `why_session_closed`.
 
 	configuration := openapiclient.NewConfiguration()
@@ -110,11 +110,11 @@ func main() {
 
 ### Path Parameters
 
-| Name           | Type                | Description                                                                 | Notes |
-| -------------- | ------------------- | --------------------------------------------------------------------------- | ----- |
-| **ctx**        | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc. |
-| **productUID** | **string**          |                                                                             |
-| **deviceUID**  | **string**          |                                                                             |
+| Name           | Type                | Description                                                                               | Notes |
+| -------------- | ------------------- | ----------------------------------------------------------------------------------------- | ----- |
+| **ctx**        | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.               |
+| **productUID** | **string**          | ProductUID, e.g. &#x60;com.blues.bridge:sensors&#x60;. List with &#x60;GetProducts&#x60;. |
+| **deviceUID**  | **string**          | DeviceUID, e.g. &#x60;dev:864475040509284&#x60;. List with &#x60;GetDevices&#x60;.        |
 
 ### Other Parameters
 
@@ -161,8 +161,8 @@ import (
 )
 
 func main() {
-	productUID := "com.blues.bridge:sensors" // string |
-	deviceUID := "dev:000000000000000" // string |
+	productUID := "com.blues.bridge:sensors" // string | ProductUID, e.g. `com.blues.bridge:sensors`. List with `GetProducts`.
+	deviceUID := "dev:000000000000000" // string | DeviceUID, e.g. `dev:864475040509284`. List with `GetDevices`.
 	deviceSession := *openapiclient.NewDeviceSession() // DeviceSession | Session fields, such as `why_session_opened` or `why_session_closed`.
 
 	configuration := openapiclient.NewConfiguration()
@@ -177,11 +177,11 @@ func main() {
 
 ### Path Parameters
 
-| Name           | Type                | Description                                                                 | Notes |
-| -------------- | ------------------- | --------------------------------------------------------------------------- | ----- |
-| **ctx**        | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc. |
-| **productUID** | **string**          |                                                                             |
-| **deviceUID**  | **string**          |                                                                             |
+| Name           | Type                | Description                                                                               | Notes |
+| -------------- | ------------------- | ----------------------------------------------------------------------------------------- | ----- |
+| **ctx**        | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.               |
+| **productUID** | **string**          | ProductUID, e.g. &#x60;com.blues.bridge:sensors&#x60;. List with &#x60;GetProducts&#x60;. |
+| **deviceUID**  | **string**          | DeviceUID, e.g. &#x60;dev:864475040509284&#x60;. List with &#x60;GetDevices&#x60;.        |
 
 ### Other Parameters
 

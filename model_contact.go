@@ -20,9 +20,13 @@ var _ MappedNullable = &Contact{}
 
 // Contact struct for Contact
 type Contact struct {
-	Email                *string `json:"email,omitempty"`
-	Name                 *string `json:"name,omitempty"`
-	Organization         *string `json:"organization,omitempty"`
+	// Contact's email address.
+	Email *string `json:"email,omitempty"`
+	// Contact's name.
+	Name *string `json:"name,omitempty"`
+	// Contact's organization.
+	Organization *string `json:"organization,omitempty"`
+	// Contact's role or job title.
 	Role                 *string `json:"role,omitempty"`
 	AdditionalProperties map[string]interface{}
 }

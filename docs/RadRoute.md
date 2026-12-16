@@ -2,15 +2,15 @@
 
 ## Properties
 
-| Name             | Type                    | Description | Notes      |
-| ---------------- | ----------------------- | ----------- | ---------- |
-| **ClientId**     | Pointer to **string**   |             | [optional] |
-| **ClientSecret** | Pointer to **string**   |             | [optional] |
-| **DataFeedKey**  | Pointer to **string**   |             | [optional] |
-| **EventId**      | Pointer to **int32**    |             | [optional] |
-| **Fleets**       | Pointer to **[]string** |             | [optional] |
-| **TestApi**      | Pointer to **bool**     |             | [optional] |
-| **ThrottleMs**   | Pointer to **int32**    |             | [optional] |
+| Name             | Type                    | Description                                                                                                                                                 | Notes      |
+| ---------------- | ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- |
+| **ClientId**     | Pointer to **string**   | OAuth2 client ID for the RadResponder API. Required.                                                                                                        | [optional] |
+| **ClientSecret** | Pointer to **string**   | OAuth2 client secret for the RadResponder API. Required. Returned as &#x60;(omitted)&#x60;; send &#x60;(omitted)&#x60; to keep the stored value.            | [optional] |
+| **DataFeedKey**  | Pointer to **string**   | RadResponder data feed key. Required for &#x60;radnote-radresp-fixed-survey&#x60; and &#x60;radnote-missionedge-fixed-survey&#x60;.                         | [optional] |
+| **EventId**      | Pointer to **int32**    | RadResponder event ID the surveys belong to. Required for &#x60;radnote-radresp-field-survey&#x60; and &#x60;radnote-radresp-mobile-equipment-survey&#x60;. | [optional] |
+| **Fleets**       | Pointer to **[]string** | FleetUIDs to send events from. Omit for all fleets; on create, &#x60;[]&#x60; sends none. Unknown UIDs are dropped.                                         | [optional] |
+| **TestApi**      | Pointer to **bool**     | If true, send to RadResponder&#39;s testing API instead of production.                                                                                      | [optional] |
+| **ThrottleMs**   | Pointer to **int32**    | Minimum milliseconds between deliveries on this route; extra events wait their turn. &#x60;0&#x60; or omitted means no limit.                               | [optional] |
 
 ## Methods
 

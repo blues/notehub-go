@@ -20,10 +20,14 @@ var _ MappedNullable = &DeviceSession{}
 
 // DeviceSession struct for DeviceSession
 type DeviceSession struct {
-	Apn    *string `json:"apn,omitempty"`
-	Bars   *int32  `json:"bars,omitempty"`
+	// Cellular access point name (APN) used for the session.
+	Apn *string `json:"apn,omitempty"`
+	// Signal strength in bars, as the Notecard reported it.
+	Bars *int32 `json:"bars,omitempty"`
+	// Type of network connection the Notecard reported.
 	Bearer *string `json:"bearer,omitempty"`
-	Bssid  *string `json:"bssid,omitempty"`
+	// BSSID of the Wi-Fi access point, for a Wi-Fi session.
+	Bssid *string `json:"bssid,omitempty"`
 	// Cell ID where the session originated and quality (\"mcc,mnc,lac,cellid\")
 	Cell *string `json:"cell,omitempty"`
 	// Was this a continuous connection?
@@ -35,61 +39,89 @@ type DeviceSession struct {
 	// Number of failed connection attempts in the prior session
 	FailedConnects *int64 `json:"failed_connects,omitempty"`
 	// Array of FleetUIDs
-	Fleets        []string `json:"fleets,omitempty"`
-	HpCyclesData  *int64   `json:"hp_cycles_data,omitempty"`
-	HpCyclesGps   *int64   `json:"hp_cycles_gps,omitempty"`
-	HpCyclesTotal *int64   `json:"hp_cycles_total,omitempty"`
-	HpSecsData    *int64   `json:"hp_secs_data,omitempty"`
-	HpSecsGps     *int64   `json:"hp_secs_gps,omitempty"`
+	Fleets []string `json:"fleets,omitempty"`
+	// Number of high-power cycles for data, as of the start of the session.
+	HpCyclesData *int64 `json:"hp_cycles_data,omitempty"`
+	// Number of high-power cycles for GPS, as of the start of the session.
+	HpCyclesGps *int64 `json:"hp_cycles_gps,omitempty"`
+	// Number of high-power cycles in total, as of the start of the session.
+	HpCyclesTotal *int64 `json:"hp_cycles_total,omitempty"`
+	// Seconds in high-power mode for data, as of the start of the session.
+	HpSecsData *int64 `json:"hp_secs_data,omitempty"`
+	// Seconds in high-power mode for GPS, as of the start of the session.
+	HpSecsGps *int64 `json:"hp_secs_gps,omitempty"`
 	// Total number of seconds in high power mode
-	HpSecsTotal *int64  `json:"hp_secs_total,omitempty"`
-	Iccid       *string `json:"iccid,omitempty"`
-	Ip          *string `json:"ip,omitempty"`
-	Moved       *int64  `json:"moved,omitempty"`
+	HpSecsTotal *int64 `json:"hp_secs_total,omitempty"`
+	// ICCID of the SIM used for the session.
+	Iccid *string `json:"iccid,omitempty"`
+	// IP address the Notecard had during the session.
+	Ip    *string `json:"ip,omitempty"`
+	Moved *int64  `json:"moved,omitempty"`
+	// Orientation the Notecard reported, such as `face-up`.
 	Orientation *string `json:"orientation,omitempty"`
 	// Number of seconds in penalty in the prior session
-	PenaltySecs   *int64       `json:"penalty_secs,omitempty"`
-	Period        *DeviceUsage `json:"period,omitempty"`
-	PowerCharging *bool        `json:"power_charging,omitempty"`
-	PowerMah      *float64     `json:"power_mah,omitempty"`
-	PowerPrimary  *bool        `json:"power_primary,omitempty"`
-	PowerUsb      *bool        `json:"power_usb,omitempty"`
+	PenaltySecs *int64       `json:"penalty_secs,omitempty"`
+	Period      *DeviceUsage `json:"period,omitempty"`
+	// True if the Notecard reported that its battery is charging.
+	PowerCharging *bool `json:"power_charging,omitempty"`
+	// Power used, in mAh, as measured by a Mojo.
+	PowerMah *float64 `json:"power_mah,omitempty"`
+	// True if the Notecard reported that it's on its primary power source.
+	PowerPrimary *bool `json:"power_primary,omitempty"`
+	// True if the Notecard reported that it's powered over USB.
+	PowerUsb *bool `json:"power_usb,omitempty"`
 	// ProductUID
 	Product *string `json:"product,omitempty"`
-	Rat     *string `json:"rat,omitempty"`
-	Rsrp    *int32  `json:"rsrp,omitempty"`
-	Rsrq    *int32  `json:"rsrq,omitempty"`
-	Rssi    *int32  `json:"rssi,omitempty"`
-	Scan    *string `json:"scan,omitempty"`
+	// Radio access technology the Notecard used, such as LTE-M or NB-IoT.
+	Rat *string `json:"rat,omitempty"`
+	// Reference signal received power (RSRP) the Notecard reported, in dBm.
+	Rsrp *int32 `json:"rsrp,omitempty"`
+	// Reference signal received quality (RSRQ) the Notecard reported, in dB.
+	Rsrq *int32 `json:"rsrq,omitempty"`
+	// Received signal strength indicator (RSSI) the Notecard reported, in dBm.
+	Rssi *int32 `json:"rssi,omitempty"`
+	// Raw results of the Notecard's cell tower and Wi-Fi access point scan, used for triangulation.
+	Scan *string `json:"scan,omitempty"`
 	// SessionUID
 	Session *string `json:"session,omitempty"`
 	// UNIX timestamp of session start
 	SessionBegan *int64 `json:"session_began,omitempty"`
 	// UNIX timestamp of session end
 	SessionEnded *int64 `json:"session_ended,omitempty"`
-	Sinr         *int32 `json:"sinr,omitempty"`
+	// Signal-to-interference-plus-noise ratio (SINR) the Notecard reported, in dB.
+	Sinr *int32 `json:"sinr,omitempty"`
 	// Device Serial Number
-	Sn   *string  `json:"sn,omitempty"`
-	Ssid *string  `json:"ssid,omitempty"`
+	Sn *string `json:"sn,omitempty"`
+	// Name (SSID) of the Wi-Fi network, for a Wi-Fi session.
+	Ssid *string `json:"ssid,omitempty"`
+	// Temperature the Notecard reported, in degrees Celsius.
 	Temp *float64 `json:"temp,omitempty"`
 	// Was TLS used?
 	Tls   *bool          `json:"tls,omitempty"`
 	Tower *TowerLocation `json:"tower,omitempty"`
 	// Type of network transport
-	Transport   *string                `json:"transport,omitempty"`
-	Tri         *TowerLocation         `json:"tri,omitempty"`
+	Transport *string        `json:"transport,omitempty"`
+	Tri       *TowerLocation `json:"tri,omitempty"`
+	// Triangulation data the Notecard sent from its tower and Wi-Fi scan.
 	Triangulate map[string]interface{} `json:"triangulate,omitempty"`
-	UsageActual *bool                  `json:"usage_actual,omitempty"`
-	Voltage     *float64               `json:"voltage,omitempty"`
+	// True if the session's usage figures are actual counts from the device rather than estimates.
+	UsageActual *bool `json:"usage_actual,omitempty"`
+	// Supply voltage the Notecard reported, in volts.
+	Voltage *float64 `json:"voltage,omitempty"`
 	// Last known capture time of a note routed through this session in Unix timestamp
 	When *int64 `json:"when,omitempty"`
 	// Open Location Code from last GPS location
-	Where         *string  `json:"where,omitempty"`
-	WhereCountry  *string  `json:"where_country,omitempty"`
-	WhereLat      *float64 `json:"where_lat,omitempty"`
-	WhereLocation *string  `json:"where_location,omitempty"`
-	WhereLon      *float64 `json:"where_lon,omitempty"`
-	WhereTimezone *string  `json:"where_timezone,omitempty"`
+	Where *string `json:"where,omitempty"`
+	// Country code for `where_lat` and `where_lon`.
+	WhereCountry *string `json:"where_country,omitempty"`
+	// Latitude of the Notecard's latest known location: the one it reported when the session opened, or a newer one from a note.
+	WhereLat *float64 `json:"where_lat,omitempty"`
+	// Place name for `where_lat` and `where_lon`.
+	WhereLocation *string `json:"where_location,omitempty"`
+	// Longitude of the Notecard's latest known location: the one it reported when the session opened, or a newer one from a note.
+	WhereLon *float64 `json:"where_lon,omitempty"`
+	// Time zone for `where_lat` and `where_lon`.
+	WhereTimezone *string `json:"where_timezone,omitempty"`
 	// Unix timestamp of last GPS location
 	WhereWhen *int64 `json:"where_when,omitempty"`
 	// Reason for session closing

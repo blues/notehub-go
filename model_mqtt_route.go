@@ -20,21 +20,34 @@ var _ MappedNullable = &MqttRoute{}
 
 // MqttRoute struct for MqttRoute
 type MqttRoute struct {
-	Broker          *string                 `json:"broker,omitempty"`
-	Certificate     *string                 `json:"certificate,omitempty"`
-	CertificateName *string                 `json:"certificate_name,omitempty"`
-	ClientId        *string                 `json:"client_id,omitempty"`
-	Filter          *Filter                 `json:"filter,omitempty"`
-	Fleets          []string                `json:"fleets,omitempty"`
-	Key             *string                 `json:"key,omitempty"`
-	Password        *string                 `json:"password,omitempty"`
-	Port            *string                 `json:"port,omitempty"`
-	PrivateKeyName  *string                 `json:"private_key_name,omitempty"`
-	ThrottleMs      *int32                  `json:"throttle_ms,omitempty"`
-	Timeout         *int32                  `json:"timeout,omitempty"`
-	Topic           *string                 `json:"topic,omitempty"`
-	Transform       *RouteTransformSettings `json:"transform,omitempty"`
-	Username        *string                 `json:"username,omitempty"`
+	// Broker URL with scheme `mqtt`, `mqtts`, `tcp`, `ssl`, `ws` or `wss`, e.g. `mqtts://broker.example.com`. Required.
+	Broker *string `json:"broker,omitempty"`
+	// PEM client certificate for TLS client authentication, used only with `key`. Returned as `(omitted)`; send `(omitted)` to keep the stored value.
+	Certificate *string `json:"certificate,omitempty"`
+	// Label for the certificate, such as its file name. Display only.
+	CertificateName *string `json:"certificate_name,omitempty"`
+	// MQTT client ID for the broker connection; omit for a per-route default. Must be unique among MQTT routes on the same broker and port.
+	ClientId *string `json:"client_id,omitempty"`
+	Filter   *Filter `json:"filter,omitempty"`
+	// FleetUIDs to send events from. Omit for all fleets; on create, `[]` sends none. Unknown UIDs are dropped.
+	Fleets []string `json:"fleets,omitempty"`
+	// PEM private key for `certificate`. Returned as `(omitted)`; send `(omitted)` to keep the stored value.
+	Key *string `json:"key,omitempty"`
+	// Password for authenticating with the broker. Returned as `(omitted)`; send `(omitted)` to keep the stored value.
+	Password *string `json:"password,omitempty"`
+	// Broker port, e.g. `8883`. Required.
+	Port *string `json:"port,omitempty"`
+	// Label for the private key, such as its file name. Display only.
+	PrivateKeyName *string `json:"private_key_name,omitempty"`
+	// Minimum milliseconds between deliveries on this route; extra events wait their turn. `0` or omitted means no limit.
+	ThrottleMs *int32 `json:"throttle_ms,omitempty"`
+	// Seconds to wait when connecting to the broker or for it to acknowledge a publish. `0` or omitted uses 15.
+	Timeout *int32 `json:"timeout,omitempty"`
+	// Topic each event is published to; placeholders such as `[device]` are filled in. Omitted uses `device/[device]`. `#` and `+` aren't allowed.
+	Topic     *string                 `json:"topic,omitempty"`
+	Transform *RouteTransformSettings `json:"transform,omitempty"`
+	// Username for authenticating with the broker.
+	Username *string `json:"username,omitempty"`
 }
 
 // NewMqttRoute instantiates a new MqttRoute object

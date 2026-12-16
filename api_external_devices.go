@@ -52,8 +52,8 @@ no extension.
 Requires the Owner or Developer role.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param productUID
-	@param deviceUID
+	@param productUID ProductUID, e.g. `com.blues.bridge:sensors`. List with `GetProducts`.
+	@param deviceUID DeviceUID, e.g. `dev:864475040509284`. List with `GetDevices`.
 	@return ApiCreateEventExtDeviceRequest
 */
 func (a *ExternalDevicesAPIService) CreateEventExtDevice(ctx context.Context, productUID string, deviceUID string) ApiCreateEventExtDeviceRequest {
@@ -171,8 +171,8 @@ gets `dev:ext:` as in `CreateEventExtDevice`.
 Requires the Owner or Developer role.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param productUID
-	@param deviceUID
+	@param productUID ProductUID, e.g. `com.blues.bridge:sensors`. List with `GetProducts`.
+	@param deviceUID DeviceUID, e.g. `dev:864475040509284`. List with `GetDevices`.
 	@return ApiExtDeviceSessionCloseRequest
 */
 func (a *ExternalDevicesAPIService) ExtDeviceSessionClose(ctx context.Context, productUID string, deviceUID string) ApiExtDeviceSessionCloseRequest {
@@ -291,8 +291,8 @@ first, with `why_session_closed` as the reason. The DeviceUID gets `dev:ext:` as
 Requires the Owner or Developer role. Returns 500 if webhooks are disabled for the project.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param productUID
-	@param deviceUID
+	@param productUID ProductUID, e.g. `com.blues.bridge:sensors`. List with `GetProducts`.
+	@param deviceUID DeviceUID, e.g. `dev:864475040509284`. List with `GetDevices`.
 	@return ApiExtDeviceSessionOpenRequest
 */
 func (a *ExternalDevicesAPIService) ExtDeviceSessionOpen(ctx context.Context, productUID string, deviceUID string) ApiExtDeviceSessionOpenRequest {

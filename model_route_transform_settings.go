@@ -18,13 +18,13 @@ import (
 // checks if the RouteTransformSettings type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &RouteTransformSettings{}
 
-// RouteTransformSettings Settings for transforming route payloads before delivery. Supports format selection and JSONata-based transformations.
+// RouteTransformSettings How each event is shaped before the route delivers it.
 type RouteTransformSettings struct {
-	// Output format for transformed data (e.g., \"json\", \"xml\", \"text\").
+	// How each event is shaped. Omitted sends the full event JSON. - `flatten`: the full event with nested keys flattened to one level - `simple`: an array of `{key, value, lat, lon, epoch}` objects, one per `body` field - `bridge`: the format the Azure IoT Central Device Bridge expects - `body`: only the note's `body` - `payload`: only the note's `payload`, as base64 text - `text`: `{\"text\": \"<body as a JSON string>\"}` - `jsonata`: the output of `jsonata`
 	Format *string `json:"format,omitempty"`
-	// JSONata expression used to transform the data payload (outgoing).
+	// JSONata expression whose output is delivered instead of the event, when `format` is `jsonata`. On proxy routes, it reshapes the request body.
 	Jsonata *string `json:"jsonata,omitempty"`
-	// JSONata expression used to transform the data payload (incoming).
+	// Proxy routes only: JSONata expression applied to a JSON response before it's returned to the Notecard, when `format` is `jsonata`.
 	JsonataIn            *string `json:"jsonata_in,omitempty"`
 	AdditionalProperties map[string]interface{}
 }

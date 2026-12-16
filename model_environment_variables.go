@@ -23,8 +23,9 @@ var _ MappedNullable = &EnvironmentVariables{}
 type EnvironmentVariables struct {
 	// Optional per-variable annotations, keyed by variable name. Setting a key to an empty string removes its note. A 400 error is returned for any key that does not already exist as a stored variable and is not included in environment_variables in the same request.
 	EnvironmentVariableNotes *map[string]string `json:"environment_variable_notes,omitempty"`
-	EnvironmentVariables     map[string]string  `json:"environment_variables"`
-	AdditionalProperties     map[string]interface{}
+	// Variable names and their values.
+	EnvironmentVariables map[string]string `json:"environment_variables"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _EnvironmentVariables EnvironmentVariables

@@ -21,6 +21,7 @@ var _ MappedNullable = &SkillWriteResult{}
 
 // SkillWriteResult struct for SkillWriteResult
 type SkillWriteResult struct {
+	// What the write did. - `created`: a new skill was created - `updated`: an existing skill was replaced - `unchanged`: the skill already had this content and kinds
 	Outcome              string `json:"outcome"`
 	Skill                Skill  `json:"skill"`
 	AdditionalProperties map[string]interface{}

@@ -21,17 +21,28 @@ var _ MappedNullable = &EnvTreeJsonNode{}
 
 // EnvTreeJsonNode struct for EnvTreeJsonNode
 type EnvTreeJsonNode struct {
-	AppLabel             *string           `json:"app_label,omitempty"`
-	AppUid               *string           `json:"app_uid,omitempty"`
-	Children             []EnvTreeJsonNode `json:"children"`
-	DeviceUid            *string           `json:"device_uid,omitempty"`
-	FleetLabel           *string           `json:"fleet_label,omitempty"`
-	FleetUid             *string           `json:"fleet_uid,omitempty"`
-	InheritedVarCount    int32             `json:"inherited_var_count"`
-	Type                 string            `json:"type"`
-	Url                  *string           `json:"url,omitempty"`
-	VarCount             int32             `json:"var_count"`
-	Variables            []EnvVar          `json:"variables"`
+	// Project name, for a project level.
+	AppLabel *string `json:"app_label,omitempty"`
+	// ProjectUID, for a project level.
+	AppUid *string `json:"app_uid,omitempty"`
+	// Nodes this one inherits from; its own variables override theirs.
+	Children []EnvTreeJsonNode `json:"children"`
+	// DeviceUID, for a device level.
+	DeviceUid *string `json:"device_uid,omitempty"`
+	// Fleet name, for a fleet level.
+	FleetLabel *string `json:"fleet_label,omitempty"`
+	// FleetUID, for a fleet level.
+	FleetUid *string `json:"fleet_uid,omitempty"`
+	// How many of those come from the nodes under it, which this one inherits from.
+	InheritedVarCount int32 `json:"inherited_var_count"`
+	// What this level of the hierarchy is, such as `app_vars` (project), `fleet_vars` or `device_vars`.
+	Type string `json:"type"`
+	// Path to this level's environment variables page in the Notehub UI.
+	Url *string `json:"url,omitempty"`
+	// Number of variables in this node and all nodes under it, including overridden ones.
+	VarCount int32 `json:"var_count"`
+	// The variables set at this level.
+	Variables            []EnvVar `json:"variables"`
 	AdditionalProperties map[string]interface{}
 }
 

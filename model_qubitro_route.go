@@ -18,15 +18,20 @@ import (
 // checks if the QubitroRoute type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &QubitroRoute{}
 
-// QubitroRoute struct for QubitroRoute
+// QubitroRoute Settings for a Qubitro route. Devices are identified by the `qubitro_device_id` environment variable, else serial number, else DeviceUID.
 type QubitroRoute struct {
-	Filter            *Filter                 `json:"filter,omitempty"`
-	Fleets            []string                `json:"fleets,omitempty"`
-	ProjectId         *string                 `json:"project_id,omitempty"`
-	ThrottleMs        *int32                  `json:"throttle_ms,omitempty"`
-	Timeout           *int32                  `json:"timeout,omitempty"`
-	Transform         *RouteTransformSettings `json:"transform,omitempty"`
-	WebhookSigningKey *string                 `json:"webhook_signing_key,omitempty"`
+	Filter *Filter `json:"filter,omitempty"`
+	// FleetUIDs to send events from. Omit for all fleets; on create, `[]` sends none. Unknown UIDs are dropped.
+	Fleets []string `json:"fleets,omitempty"`
+	// Qubitro project ID, sent in the `projectId` header. Required.
+	ProjectId *string `json:"project_id,omitempty"`
+	// Minimum milliseconds between deliveries on this route; extra events wait their turn. `0` or omitted means no limit.
+	ThrottleMs *int32 `json:"throttle_ms,omitempty"`
+	// Seconds to wait for the destination to respond. `0` or omitted uses 15.
+	Timeout   *int32                  `json:"timeout,omitempty"`
+	Transform *RouteTransformSettings `json:"transform,omitempty"`
+	// Qubitro webhook signing key. Required. Returned as `(omitted)`; send `(omitted)` to keep the stored value.
+	WebhookSigningKey *string `json:"webhook_signing_key,omitempty"`
 }
 
 // NewQubitroRoute instantiates a new QubitroRoute object

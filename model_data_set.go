@@ -20,6 +20,7 @@ var _ MappedNullable = &DataSet{}
 
 // DataSet struct for DataSet
 type DataSet struct {
+	// The dataset's columns.
 	Fields []DataSetField `json:"fields,omitempty"`
 	// True once the dataset's underlying table has been deduplicated/optimized. Server-populated; ignored on input.
 	IsOptimized *bool `json:"is_optimized,omitempty"`

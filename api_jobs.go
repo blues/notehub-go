@@ -42,7 +42,7 @@ Ask a running job to stop. `successful` is false if the run couldn't be cancelle
 Requires the Owner or Developer role. Returns 404 if the run doesn't exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param projectOrProductUID
+	@param projectOrProductUID ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
 	@param reportUID Job run UID, as returned by `RunJob`.
 	@return ApiCancelJobRunRequest
 */
@@ -176,7 +176,7 @@ Requires the Owner or Developer role. Returns 400 without a `name`; an invalid d
 returns 500.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param projectOrProductUID
+	@param projectOrProductUID ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
 	@return ApiCreateJobRequest
 */
 func (a *JobsAPIService) CreateJob(ctx context.Context, projectOrProductUID string) ApiCreateJobRequest {
@@ -300,7 +300,7 @@ Delete a batch job.
 Requires the Owner or Developer role. Returns 404 if the job doesn't exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param projectOrProductUID
+	@param projectOrProductUID ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
 	@param jobUID Batch job UID, as returned by `CreateJob`.
 	@return ApiDeleteJobRequest
 */
@@ -418,7 +418,7 @@ Delete a job run and its results. Deleting a run that doesn't exist also succeed
 Requires the Owner or Developer role.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param projectOrProductUID
+	@param projectOrProductUID ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
 	@param reportUID Job run UID, as returned by `RunJob`.
 	@return ApiDeleteJobRunRequest
 */
@@ -524,7 +524,7 @@ Get one batch job's definition and its latest run's status.
 Returns 404 if the job doesn't exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param projectOrProductUID
+	@param projectOrProductUID ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
 	@param jobUID Batch job UID, as returned by `CreateJob`.
 	@return ApiGetJobRequest
 */
@@ -649,7 +649,7 @@ Get a job run's status and, with `view=detail`, its full results.
 Returns 404 if the run doesn't exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param projectOrProductUID
+	@param projectOrProductUID ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
 	@param reportUID Job run UID, as returned by `RunJob`.
 	@return ApiGetJobRunRequest
 */
@@ -788,7 +788,7 @@ List a batch job's runs, optionally filtered by status or dry-run flag.
 Returns 404 if the job doesn't exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param projectOrProductUID
+	@param projectOrProductUID ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
 	@param jobUID Batch job UID, as returned by `CreateJob`.
 	@return ApiGetJobRunsRequest
 */
@@ -910,7 +910,7 @@ List a project's batch jobs with their latest run's status. A batch job applies 
 environment variables, to a selected set of devices.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param projectOrProductUID
+	@param projectOrProductUID ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
 	@return ApiGetJobsRequest
 */
 func (a *JobsAPIService) GetJobs(ctx context.Context, projectOrProductUID string) ApiGetJobsRequest {
@@ -1034,7 +1034,7 @@ changing anything.
 Requires the Owner or Developer role. Returns 404 if the job doesn't exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param projectOrProductUID
+	@param projectOrProductUID ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
 	@param jobUID Batch job UID, as returned by `CreateJob`.
 	@return ApiRunJobRequest
 */

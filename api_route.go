@@ -52,7 +52,7 @@ UIDs gives a route that sends nothing.
 Requires the Owner or Developer role. Returns 400 for invalid settings.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param projectOrProductUID
+	@param projectOrProductUID ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
 	@return ApiCreateRouteRequest
 */
 func (a *RouteAPIService) CreateRoute(ctx context.Context, projectOrProductUID string) ApiCreateRouteRequest {
@@ -167,13 +167,12 @@ func (r ApiDeleteRouteRequest) Execute() (*http.Response, error) {
 /*
 DeleteRoute Delete a route
 
-Delete a route so it stops sending events. To pause it instead, set `disabled` with
-`UpdateRoute`.
+Delete a route so it stops sending events.
 
 Requires the Owner or Developer role.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param projectOrProductUID
+	@param projectOrProductUID ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
 	@param routeUID RouteUID, e.g. `route:cbd20093cba58392c9f9bbdd0cdeb1a0`. List with `GetRoutes`.
 	@return ApiDeleteRouteRequest
 */
@@ -280,7 +279,7 @@ passwords and keys come back as `(omitted)`.
 Requires the Owner or Developer role. Viewers can use `GetRoutes`. Returns 404 if the route doesn't exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param projectOrProductUID
+	@param projectOrProductUID ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
 	@param routeUID RouteUID, e.g. `route:cbd20093cba58392c9f9bbdd0cdeb1a0`. List with `GetRoutes`.
 	@return ApiGetRouteRequest
 */
@@ -399,23 +398,25 @@ type ApiGetRouteLogsByRouteRequest struct {
 	responseStatus      *[]string
 }
 
+// How many results to return per page.
 func (r ApiGetRouteLogsByRouteRequest) PageSize(pageSize int32) ApiGetRouteLogsByRouteRequest {
 	r.pageSize = &pageSize
 	return r
 }
 
+// Page number, starting at 1. Can&#39;t be combined with &#x60;cursor&#x60;.
 func (r ApiGetRouteLogsByRouteRequest) PageNum(pageNum int32) ApiGetRouteLogsByRouteRequest {
 	r.pageNum = &pageNum
 	return r
 }
 
-// If supplied, results are returned in ascending order of modification time. A cursor is a timestamp: Unix epoch microseconds (UTC), optionally followed by &#x60;.N&#x60;. To start at a time, pass the bare microsecond value (inclusive; e.g. now minus 30 days); 0 starts from the beginning. To resume, pass next_cursor (or X-Next-Cursor) back unchanged; &#x60;.N&#x60; is the serial of the last row read at that microsecond, so nothing repeats or is skipped.
+// Read in ascending modification order. Start with &#x60;0&#x60; for the beginning, or a Unix time in microseconds (inclusive), e.g. now minus 30 days. To resume, pass back &#x60;next_cursor&#x60; or &#x60;X-Next-Cursor&#x60; unchanged; its &#x60;.N&#x60; suffix ensures no row repeats or is skipped.
 func (r ApiGetRouteLogsByRouteRequest) Cursor(cursor string) ApiGetRouteLogsByRouteRequest {
 	r.cursor = &cursor
 	return r
 }
 
-// A DeviceUID.
+// DeviceUIDs to filter by. Device and DFU calls match substrings, any case.
 func (r ApiGetRouteLogsByRouteRequest) DeviceUID(deviceUID []string) ApiGetRouteLogsByRouteRequest {
 	r.deviceUID = &deviceUID
 	return r
@@ -489,7 +490,7 @@ one event, use `GetRouteLogsByEvent`.
 Paginated. Returns 404 if the route doesn't exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param projectOrProductUID
+	@param projectOrProductUID ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
 	@param routeUID RouteUID, e.g. `route:cbd20093cba58392c9f9bbdd0cdeb1a0`. List with `GetRoutes`.
 	@return ApiGetRouteLogsByRouteRequest
 */
@@ -684,7 +685,7 @@ List a project's routes with their type and label and whether they're disabled, 
 their settings. For a route's settings, use `GetRoute`.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param projectOrProductUID
+	@param projectOrProductUID ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
 	@return ApiGetRoutesRequest
 */
 func (a *RouteAPIService) GetRoutes(ctx context.Context, projectOrProductUID string) ApiGetRoutesRequest {
@@ -801,14 +802,20 @@ func (r ApiUpdateRouteRequest) Execute() (*NotehubRoute, *http.Response, error) 
 /*
 UpdateRoute Update a route
 
-Change a route's settings. Fields you leave out keep their values, and a secret sent back
-as `(omitted)` is kept, but leaving out `notes` clears it.
+Replace a route's settings with what `GetRoute` returns, with the fields you send merged
+over it. `false`, `0`, `""` and `[]` are ignored, so this can't re-enable a route or clear a
+value or list; but leaving out `notes` clears it. A secret sent back as `(omitted)` is kept,
+except Slack's.
+
+Every update resets settings the API doesn't show: auto-retry, denied fleets, Basic auth
+credentials, proxy caching, and the transform on Slack and S3 routes. A route sending from
+no fleets starts sending from all of them unless you send a non-empty `fleets`.
 
 Requires the Owner or Developer role. Returns 404 if the route doesn't exist, and 400 for
 invalid settings.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param projectOrProductUID
+	@param projectOrProductUID ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
 	@param routeUID RouteUID, e.g. `route:cbd20093cba58392c9f9bbdd0cdeb1a0`. List with `GetRoutes`.
 	@return ApiUpdateRouteRequest
 */

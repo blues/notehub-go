@@ -20,15 +20,20 @@ var _ MappedNullable = &HttpRoute{}
 
 // HttpRoute struct for HttpRoute
 type HttpRoute struct {
+	// If true, `http_headers` are not sent.
 	DisableHttpHeaders *bool   `json:"disable_http_headers,omitempty"`
 	Filter             *Filter `json:"filter,omitempty"`
-	// If non-empty, applies only to the listed fleets.
-	Fleets      []string                `json:"fleets,omitempty"`
-	HttpHeaders *map[string]string      `json:"http_headers,omitempty"`
-	ThrottleMs  *int32                  `json:"throttle_ms,omitempty"`
-	Timeout     *int32                  `json:"timeout,omitempty"`
-	Transform   *RouteTransformSettings `json:"transform,omitempty"`
-	Url         *string                 `json:"url,omitempty"`
+	// FleetUIDs to send events from. Omit for all fleets; on create, `[]` sends none. Unknown UIDs are dropped.
+	Fleets []string `json:"fleets,omitempty"`
+	// Extra HTTP headers to send; values may contain placeholders. A `Content-Type` or `User-Agent` here replaces the default.
+	HttpHeaders *map[string]string `json:"http_headers,omitempty"`
+	// Minimum milliseconds between deliveries on this route; extra events wait their turn. `0` or omitted means no limit.
+	ThrottleMs *int32 `json:"throttle_ms,omitempty"`
+	// Seconds to wait for the destination to respond. `0` or omitted uses 15.
+	Timeout   *int32                  `json:"timeout,omitempty"`
+	Transform *RouteTransformSettings `json:"transform,omitempty"`
+	// URL each event is POSTed to. Placeholders such as `[device]` are filled in per event. Required.
+	Url *string `json:"url,omitempty"`
 }
 
 // NewHttpRoute instantiates a new HttpRoute object
