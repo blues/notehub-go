@@ -10,11 +10,9 @@ All URIs are relative to *https://api.notefile.net*
 | [**CreateWebhookEventByProduct**](WebhookAPI.md#CreateWebhookEventByProduct)             | **Post** /v1/products/{productUID}/webhooks/{webhookUID}/event                     | Send an event through a webhook                       |
 | [**DeleteWebhook**](WebhookAPI.md#DeleteWebhook)                                         | **Delete** /v1/projects/{projectOrProductUID}/webhooks/{webhookUID}                | Delete a webhook                                      |
 | [**GetWebhook**](WebhookAPI.md#GetWebhook)                                               | **Get** /v1/projects/{projectOrProductUID}/webhooks/{webhookUID}                   | Get a webhook                                         |
-| [**GetWebhookSettingsByProduct**](WebhookAPI.md#GetWebhookSettingsByProduct)             | **Get** /v1/products/{productUID}/webhooks/{webhookUID}/settings                   | Get a webhook by ProductUID                           |
 | [**GetWebhooks**](WebhookAPI.md#GetWebhooks)                                             | **Get** /v1/projects/{projectOrProductUID}/webhooks                                | List webhooks                                         |
 | [**UpdateLegacyWebhookSession**](WebhookAPI.md#UpdateLegacyWebhookSession)               | **Put** /v1/products/{productUID}/devices/{deviceUID}/webhook-session              | Open or close a webhook device&#39;s session (legacy) |
 | [**UpdateWebhook**](WebhookAPI.md#UpdateWebhook)                                         | **Put** /v1/projects/{projectOrProductUID}/webhooks/{webhookUID}                   | Update a webhook                                      |
-| [**UpdateWebhookSettingsByProduct**](WebhookAPI.md#UpdateWebhookSettingsByProduct)       | **Put** /v1/products/{productUID}/webhooks/{webhookUID}/settings                   | Update a webhook by ProductUID                        |
 
 ## CreateLegacyWebhookEvent
 
@@ -416,72 +414,6 @@ Other parameters are passed through a pointer to a apiGetWebhookRequest struct v
 [[Back to Model list]](../README.md#documentation-for-models)
 [[Back to README]](../README.md)
 
-## GetWebhookSettingsByProduct
-
-> WebhookSettings GetWebhookSettingsByProduct(ctx, productUID, webhookUID).Execute()
-
-Get a webhook by ProductUID
-
-### Example
-
-```go
-package main
-
-import (
-	"context"
-	"fmt"
-	"os"
-	openapiclient "github.com/blues/notehub-go"
-)
-
-func main() {
-	productUID := "com.blues.bridge:sensors" // string | ProductUID, e.g. `com.blues.bridge:sensors`. List with `GetProducts`.
-	webhookUID := "ttn-uplink" // string | Webhook ID, e.g. `ttn-uplink`. Use lower case. List with `GetWebhooks`.
-
-	configuration := openapiclient.NewConfiguration()
-	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.WebhookAPI.GetWebhookSettingsByProduct(context.Background(), productUID, webhookUID).Execute()
-	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `WebhookAPI.GetWebhookSettingsByProduct``: %v\n", err)
-		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
-	}
-	// response from `GetWebhookSettingsByProduct`: WebhookSettings
-	fmt.Fprintf(os.Stdout, "Response from `WebhookAPI.GetWebhookSettingsByProduct`: %v\n", resp)
-}
-```
-
-### Path Parameters
-
-| Name           | Type                | Description                                                                                 | Notes |
-| -------------- | ------------------- | ------------------------------------------------------------------------------------------- | ----- |
-| **ctx**        | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.                 |
-| **productUID** | **string**          | ProductUID, e.g. &#x60;com.blues.bridge:sensors&#x60;. List with &#x60;GetProducts&#x60;.   |
-| **webhookUID** | **string**          | Webhook ID, e.g. &#x60;ttn-uplink&#x60;. Use lower case. List with &#x60;GetWebhooks&#x60;. |
-
-### Other Parameters
-
-Other parameters are passed through a pointer to a apiGetWebhookSettingsByProductRequest struct via the builder pattern
-
-| Name | Type | Description | Notes |
-| ---- | ---- | ----------- | ----- |
-
-### Return type
-
-[**WebhookSettings**](WebhookSettings.md)
-
-### Authorization
-
-[personalAccessToken](../README.md#personalAccessToken)
-
-### HTTP request headers
-
-- **Content-Type**: Not defined
-- **Accept**: application/json
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
-[[Back to Model list]](../README.md#documentation-for-models)
-[[Back to README]](../README.md)
-
 ## GetWebhooks
 
 > GetWebhooks200Response GetWebhooks(ctx, projectOrProductUID).Execute()
@@ -657,73 +589,6 @@ func main() {
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiUpdateWebhookRequest struct via the builder pattern
-
-| Name | Type | Description | Notes |
-| ---- | ---- | ----------- | ----- |
-
-**webhookSettings** | [**WebhookSettings**](WebhookSettings.md) | |
-
-### Return type
-
-(empty response body)
-
-### Authorization
-
-[personalAccessToken](../README.md#personalAccessToken)
-
-### HTTP request headers
-
-- **Content-Type**: application/json
-- **Accept**: application/json
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
-[[Back to Model list]](../README.md#documentation-for-models)
-[[Back to README]](../README.md)
-
-## UpdateWebhookSettingsByProduct
-
-> UpdateWebhookSettingsByProduct(ctx, productUID, webhookUID).WebhookSettings(webhookSettings).Execute()
-
-Update a webhook by ProductUID
-
-### Example
-
-```go
-package main
-
-import (
-	"context"
-	"fmt"
-	"os"
-	openapiclient "github.com/blues/notehub-go"
-)
-
-func main() {
-	productUID := "com.blues.bridge:sensors" // string | ProductUID, e.g. `com.blues.bridge:sensors`. List with `GetProducts`.
-	webhookUID := "ttn-uplink" // string | Webhook ID, e.g. `ttn-uplink`. Use lower case. List with `GetWebhooks`.
-	webhookSettings := *openapiclient.NewWebhookSettings() // WebhookSettings |
-
-	configuration := openapiclient.NewConfiguration()
-	apiClient := openapiclient.NewAPIClient(configuration)
-	r, err := apiClient.WebhookAPI.UpdateWebhookSettingsByProduct(context.Background(), productUID, webhookUID).WebhookSettings(webhookSettings).Execute()
-	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `WebhookAPI.UpdateWebhookSettingsByProduct``: %v\n", err)
-		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
-	}
-}
-```
-
-### Path Parameters
-
-| Name           | Type                | Description                                                                                 | Notes |
-| -------------- | ------------------- | ------------------------------------------------------------------------------------------- | ----- |
-| **ctx**        | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.                 |
-| **productUID** | **string**          | ProductUID, e.g. &#x60;com.blues.bridge:sensors&#x60;. List with &#x60;GetProducts&#x60;.   |
-| **webhookUID** | **string**          | Webhook ID, e.g. &#x60;ttn-uplink&#x60;. Use lower case. List with &#x60;GetWebhooks&#x60;. |
-
-### Other Parameters
-
-Other parameters are passed through a pointer to a apiUpdateWebhookSettingsByProductRequest struct via the builder pattern
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
