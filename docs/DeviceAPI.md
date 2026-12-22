@@ -1468,7 +1468,7 @@ Other parameters are passed through a pointer to a apiGetDevicePublicKeysRequest
 
 ## GetDeviceSessions
 
-> GetDeviceSessions200Response GetDeviceSessions(ctx, projectOrProductUID, deviceUID).PageSize(pageSize).PageNum(pageNum).Cursor(cursor).StartDate(startDate).EndDate(endDate).FirstSync(firstSync).Execute()
+> *os.File GetDeviceSessions(ctx, projectOrProductUID, deviceUID).PageSize(pageSize).PageNum(pageNum).Cursor(cursor).StartDate(startDate).EndDate(endDate).FirstSync(firstSync).SelectFields(selectFields).Compression(compression).Execute()
 
 List a device's sessions
 
@@ -1493,15 +1493,17 @@ func main() {
 	startDate := int64(1628631763) // int64 | Start date for filtering results, specified as a Unix timestamp (optional)
 	endDate := int64(1657894210) // int64 | End date for filtering results, specified as a Unix timestamp (optional)
 	firstSync := true // bool | If true, return only sessions whose `why_session_opened` begins with \"first sync\". (optional) (default to false)
+	selectFields := "selectFields_example" // string | Comma-separated fields to keep in each NDJSON or CSV row. Dot paths select nested fields. Returns 400 when sent without an `Accept` that asks for NDJSON or CSV. (optional)
+	compression := "compression_example" // string | `gzip` sends the NDJSON or CSV stream as a gzip file (`application/gzip`). Without it, streams use `Content-Encoding: gzip` when `Accept-Encoding` lists gzip, except for requests with cookies, which are never compressed. The 500 MB limit counts bytes before compression. Returns 400 when sent with cookies, with `format=csv` on events, or without an `Accept` that asks for NDJSON or CSV. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.DeviceAPI.GetDeviceSessions(context.Background(), projectOrProductUID, deviceUID).PageSize(pageSize).PageNum(pageNum).Cursor(cursor).StartDate(startDate).EndDate(endDate).FirstSync(firstSync).Execute()
+	resp, r, err := apiClient.DeviceAPI.GetDeviceSessions(context.Background(), projectOrProductUID, deviceUID).PageSize(pageSize).PageNum(pageNum).Cursor(cursor).StartDate(startDate).EndDate(endDate).FirstSync(firstSync).SelectFields(selectFields).Compression(compression).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `DeviceAPI.GetDeviceSessions``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetDeviceSessions`: GetDeviceSessions200Response
+	// response from `GetDeviceSessions`: *os.File
 	fmt.Fprintf(os.Stdout, "Response from `DeviceAPI.GetDeviceSessions`: %v\n", resp)
 }
 ```
@@ -1527,10 +1529,12 @@ Other parameters are passed through a pointer to a apiGetDeviceSessionsRequest s
 **startDate** | **int64** | Start date for filtering results, specified as a Unix timestamp |
 **endDate** | **int64** | End date for filtering results, specified as a Unix timestamp |
 **firstSync** | **bool** | If true, return only sessions whose &#x60;why_session_opened&#x60; begins with \&quot;first sync\&quot;. | [default to false]
+**selectFields** | **string** | Comma-separated fields to keep in each NDJSON or CSV row. Dot paths select nested fields. Returns 400 when sent without an &#x60;Accept&#x60; that asks for NDJSON or CSV. |
+**compression** | **string** | &#x60;gzip&#x60; sends the NDJSON or CSV stream as a gzip file (&#x60;application/gzip&#x60;). Without it, streams use &#x60;Content-Encoding: gzip&#x60; when &#x60;Accept-Encoding&#x60; lists gzip, except for requests with cookies, which are never compressed. The 500 MB limit counts bytes before compression. Returns 400 when sent with cookies, with &#x60;format&#x3D;csv&#x60; on events, or without an &#x60;Accept&#x60; that asks for NDJSON or CSV. |
 
 ### Return type
 
-[**GetDeviceSessions200Response**](GetDeviceSessions200Response.md)
+[***os.File**](*os.File.md)
 
 ### Authorization
 
@@ -1539,7 +1543,7 @@ Other parameters are passed through a pointer to a apiGetDeviceSessionsRequest s
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: application/json
+- **Accept**: application/gzip, application/json, application/x-ndjson, text/csv
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
 [[Back to Model list]](../README.md#documentation-for-models)
@@ -1547,7 +1551,7 @@ Other parameters are passed through a pointer to a apiGetDeviceSessionsRequest s
 
 ## GetDevices
 
-> GetDevices200Response GetDevices(ctx, projectOrProductUID).PageSize(pageSize).PageNum(pageNum).Cursor(cursor).DeviceUID(deviceUID).Tag(tag).SerialNumber(serialNumber).FleetUID(fleetUID).NotecardFirmware(notecardFirmware).Location(location).HostFirmware(hostFirmware).ProductUID(productUID).Sku(sku).Execute()
+> *os.File GetDevices(ctx, projectOrProductUID).PageSize(pageSize).PageNum(pageNum).Cursor(cursor).DeviceUID(deviceUID).Tag(tag).SerialNumber(serialNumber).FleetUID(fleetUID).NotecardFirmware(notecardFirmware).Location(location).HostFirmware(hostFirmware).ProductUID(productUID).Sku(sku).SelectFields(selectFields).Compression(compression).Execute()
 
 List devices in a project
 
@@ -1577,15 +1581,17 @@ func main() {
 	hostFirmware := []string{"Inner_example"} // []string | Host firmware version substring. `*` is a wildcard and `\\*` a literal `*`; `%` and `_` are literal. (optional)
 	productUID := []string{"Inner_example"} // []string | ProductUID substring, any case. `*` is a wildcard and `\\*` a literal `*`; `%` and `_` are literal. (optional)
 	sku := []string{"Inner_example"} // []string | SKU substring. `*` is a wildcard and `\\*` a literal `*`; `%` and `_` are literal. (optional)
+	selectFields := "selectFields_example" // string | Comma-separated fields to keep in each NDJSON or CSV row. Dot paths select nested fields. Returns 400 when sent without an `Accept` that asks for NDJSON or CSV. (optional)
+	compression := "compression_example" // string | `gzip` sends the NDJSON or CSV stream as a gzip file (`application/gzip`). Without it, streams use `Content-Encoding: gzip` when `Accept-Encoding` lists gzip, except for requests with cookies, which are never compressed. The 500 MB limit counts bytes before compression. Returns 400 when sent with cookies, with `format=csv` on events, or without an `Accept` that asks for NDJSON or CSV. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.DeviceAPI.GetDevices(context.Background(), projectOrProductUID).PageSize(pageSize).PageNum(pageNum).Cursor(cursor).DeviceUID(deviceUID).Tag(tag).SerialNumber(serialNumber).FleetUID(fleetUID).NotecardFirmware(notecardFirmware).Location(location).HostFirmware(hostFirmware).ProductUID(productUID).Sku(sku).Execute()
+	resp, r, err := apiClient.DeviceAPI.GetDevices(context.Background(), projectOrProductUID).PageSize(pageSize).PageNum(pageNum).Cursor(cursor).DeviceUID(deviceUID).Tag(tag).SerialNumber(serialNumber).FleetUID(fleetUID).NotecardFirmware(notecardFirmware).Location(location).HostFirmware(hostFirmware).ProductUID(productUID).Sku(sku).SelectFields(selectFields).Compression(compression).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `DeviceAPI.GetDevices``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetDevices`: GetDevices200Response
+	// response from `GetDevices`: *os.File
 	fmt.Fprintf(os.Stdout, "Response from `DeviceAPI.GetDevices`: %v\n", resp)
 }
 ```
@@ -1616,10 +1622,12 @@ Other parameters are passed through a pointer to a apiGetDevicesRequest struct v
 **hostFirmware** | **[]string** | Host firmware version substring. &#x60;_&#x60; is a wildcard and &#x60;\\_&#x60; a literal &#x60;_&#x60;; &#x60;%&#x60; and &#x60;_&#x60; are literal. |
 **productUID** | **[]string** | ProductUID substring, any case. &#x60;*&#x60; is a wildcard and &#x60;\\*&#x60; a literal &#x60;\*&#x60;; &#x60;%&#x60; and &#x60;_&#x60; are literal. |
 **sku** | **[]string** | SKU substring. &#x60;_&#x60; is a wildcard and &#x60;\\_&#x60; a literal &#x60;*&#x60;; &#x60;%&#x60; and &#x60;_&#x60; are literal. |
+**selectFields** | **string** | Comma-separated fields to keep in each NDJSON or CSV row. Dot paths select nested fields. Returns 400 when sent without an &#x60;Accept&#x60; that asks for NDJSON or CSV. |
+**compression** | **string** | &#x60;gzip&#x60; sends the NDJSON or CSV stream as a gzip file (&#x60;application/gzip&#x60;). Without it, streams use &#x60;Content-Encoding: gzip&#x60; when &#x60;Accept-Encoding&#x60; lists gzip, except for requests with cookies, which are never compressed. The 500 MB limit counts bytes before compression. Returns 400 when sent with cookies, with &#x60;format&#x3D;csv&#x60; on events, or without an &#x60;Accept&#x60; that asks for NDJSON or CSV. |
 
 ### Return type
 
-[**GetDevices200Response**](GetDevices200Response.md)
+[***os.File**](*os.File.md)
 
 ### Authorization
 
@@ -1628,7 +1636,7 @@ Other parameters are passed through a pointer to a apiGetDevicesRequest struct v
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: application/json
+- **Accept**: application/gzip, application/json, application/x-ndjson, text/csv
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
 [[Back to Model list]](../README.md#documentation-for-models)
@@ -1636,7 +1644,7 @@ Other parameters are passed through a pointer to a apiGetDevicesRequest struct v
 
 ## GetFleetDevices
 
-> GetDevices200Response GetFleetDevices(ctx, projectOrProductUID, fleetUID).PageSize(pageSize).PageNum(pageNum).Cursor(cursor).DeviceUID(deviceUID).Tag(tag).SerialNumber(serialNumber).NotecardFirmware(notecardFirmware).Location(location).HostFirmware(hostFirmware).ProductUID(productUID).Sku(sku).Execute()
+> *os.File GetFleetDevices(ctx, projectOrProductUID, fleetUID).PageSize(pageSize).PageNum(pageNum).Cursor(cursor).DeviceUID(deviceUID).Tag(tag).SerialNumber(serialNumber).NotecardFirmware(notecardFirmware).Location(location).HostFirmware(hostFirmware).ProductUID(productUID).Sku(sku).SelectFields(selectFields).Compression(compression).Execute()
 
 List devices in a fleet
 
@@ -1666,15 +1674,17 @@ func main() {
 	hostFirmware := []string{"Inner_example"} // []string | Host firmware version substring. `*` is a wildcard and `\\*` a literal `*`; `%` and `_` are literal. (optional)
 	productUID := []string{"Inner_example"} // []string | ProductUID substring, any case. `*` is a wildcard and `\\*` a literal `*`; `%` and `_` are literal. (optional)
 	sku := []string{"Inner_example"} // []string | SKU substring. `*` is a wildcard and `\\*` a literal `*`; `%` and `_` are literal. (optional)
+	selectFields := "selectFields_example" // string | Comma-separated fields to keep in each NDJSON or CSV row. Dot paths select nested fields. Returns 400 when sent without an `Accept` that asks for NDJSON or CSV. (optional)
+	compression := "compression_example" // string | `gzip` sends the NDJSON or CSV stream as a gzip file (`application/gzip`). Without it, streams use `Content-Encoding: gzip` when `Accept-Encoding` lists gzip, except for requests with cookies, which are never compressed. The 500 MB limit counts bytes before compression. Returns 400 when sent with cookies, with `format=csv` on events, or without an `Accept` that asks for NDJSON or CSV. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.DeviceAPI.GetFleetDevices(context.Background(), projectOrProductUID, fleetUID).PageSize(pageSize).PageNum(pageNum).Cursor(cursor).DeviceUID(deviceUID).Tag(tag).SerialNumber(serialNumber).NotecardFirmware(notecardFirmware).Location(location).HostFirmware(hostFirmware).ProductUID(productUID).Sku(sku).Execute()
+	resp, r, err := apiClient.DeviceAPI.GetFleetDevices(context.Background(), projectOrProductUID, fleetUID).PageSize(pageSize).PageNum(pageNum).Cursor(cursor).DeviceUID(deviceUID).Tag(tag).SerialNumber(serialNumber).NotecardFirmware(notecardFirmware).Location(location).HostFirmware(hostFirmware).ProductUID(productUID).Sku(sku).SelectFields(selectFields).Compression(compression).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `DeviceAPI.GetFleetDevices``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetFleetDevices`: GetDevices200Response
+	// response from `GetFleetDevices`: *os.File
 	fmt.Fprintf(os.Stdout, "Response from `DeviceAPI.GetFleetDevices`: %v\n", resp)
 }
 ```
@@ -1705,10 +1715,12 @@ Other parameters are passed through a pointer to a apiGetFleetDevicesRequest str
 **hostFirmware** | **[]string** | Host firmware version substring. &#x60;_&#x60; is a wildcard and &#x60;\\_&#x60; a literal &#x60;_&#x60;; &#x60;%&#x60; and &#x60;_&#x60; are literal. |
 **productUID** | **[]string** | ProductUID substring, any case. &#x60;*&#x60; is a wildcard and &#x60;\\*&#x60; a literal &#x60;\*&#x60;; &#x60;%&#x60; and &#x60;_&#x60; are literal. |
 **sku** | **[]string** | SKU substring. &#x60;_&#x60; is a wildcard and &#x60;\\_&#x60; a literal &#x60;*&#x60;; &#x60;%&#x60; and &#x60;_&#x60; are literal. |
+**selectFields** | **string** | Comma-separated fields to keep in each NDJSON or CSV row. Dot paths select nested fields. Returns 400 when sent without an &#x60;Accept&#x60; that asks for NDJSON or CSV. |
+**compression** | **string** | &#x60;gzip&#x60; sends the NDJSON or CSV stream as a gzip file (&#x60;application/gzip&#x60;). Without it, streams use &#x60;Content-Encoding: gzip&#x60; when &#x60;Accept-Encoding&#x60; lists gzip, except for requests with cookies, which are never compressed. The 500 MB limit counts bytes before compression. Returns 400 when sent with cookies, with &#x60;format&#x3D;csv&#x60; on events, or without an &#x60;Accept&#x60; that asks for NDJSON or CSV. |
 
 ### Return type
 
-[**GetDevices200Response**](GetDevices200Response.md)
+[***os.File**](*os.File.md)
 
 ### Authorization
 
@@ -1717,7 +1729,7 @@ Other parameters are passed through a pointer to a apiGetFleetDevicesRequest str
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: application/json
+- **Accept**: application/gzip, application/json, application/x-ndjson, text/csv
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
 [[Back to Model list]](../README.md#documentation-for-models)
@@ -1800,7 +1812,7 @@ Other parameters are passed through a pointer to a apiGetNotefileRequest struct 
 
 ## GetSessions
 
-> GetDeviceSessions200Response GetSessions(ctx, projectOrProductUID).PageSize(pageSize).PageNum(pageNum).Cursor(cursor).StartDate(startDate).EndDate(endDate).FirstSync(firstSync).DeviceUID(deviceUID).FleetUID(fleetUID).Execute()
+> *os.File GetSessions(ctx, projectOrProductUID).PageSize(pageSize).PageNum(pageNum).Cursor(cursor).StartDate(startDate).EndDate(endDate).FirstSync(firstSync).DeviceUID(deviceUID).FleetUID(fleetUID).SelectFields(selectFields).Compression(compression).Execute()
 
 List sessions in a project
 
@@ -1826,15 +1838,17 @@ func main() {
 	firstSync := true // bool | If true, return only sessions whose `why_session_opened` begins with \"first sync\". (optional) (default to false)
 	deviceUID := []string{"Inner_example"} // []string | DeviceUIDs to filter by. Device and DFU calls match substrings, any case. (optional)
 	fleetUID := []string{"Inner_example"} // []string | Return only devices in these fleets (FleetUIDs). Repeat for more than one. (optional)
+	selectFields := "selectFields_example" // string | Comma-separated fields to keep in each NDJSON or CSV row. Dot paths select nested fields. Returns 400 when sent without an `Accept` that asks for NDJSON or CSV. (optional)
+	compression := "compression_example" // string | `gzip` sends the NDJSON or CSV stream as a gzip file (`application/gzip`). Without it, streams use `Content-Encoding: gzip` when `Accept-Encoding` lists gzip, except for requests with cookies, which are never compressed. The 500 MB limit counts bytes before compression. Returns 400 when sent with cookies, with `format=csv` on events, or without an `Accept` that asks for NDJSON or CSV. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.DeviceAPI.GetSessions(context.Background(), projectOrProductUID).PageSize(pageSize).PageNum(pageNum).Cursor(cursor).StartDate(startDate).EndDate(endDate).FirstSync(firstSync).DeviceUID(deviceUID).FleetUID(fleetUID).Execute()
+	resp, r, err := apiClient.DeviceAPI.GetSessions(context.Background(), projectOrProductUID).PageSize(pageSize).PageNum(pageNum).Cursor(cursor).StartDate(startDate).EndDate(endDate).FirstSync(firstSync).DeviceUID(deviceUID).FleetUID(fleetUID).SelectFields(selectFields).Compression(compression).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `DeviceAPI.GetSessions``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetSessions`: GetDeviceSessions200Response
+	// response from `GetSessions`: *os.File
 	fmt.Fprintf(os.Stdout, "Response from `DeviceAPI.GetSessions`: %v\n", resp)
 }
 ```
@@ -1861,10 +1875,12 @@ Other parameters are passed through a pointer to a apiGetSessionsRequest struct 
 **firstSync** | **bool** | If true, return only sessions whose &#x60;why_session_opened&#x60; begins with \&quot;first sync\&quot;. | [default to false]
 **deviceUID** | **[]string** | DeviceUIDs to filter by. Device and DFU calls match substrings, any case. |
 **fleetUID** | **[]string** | Return only devices in these fleets (FleetUIDs). Repeat for more than one. |
+**selectFields** | **string** | Comma-separated fields to keep in each NDJSON or CSV row. Dot paths select nested fields. Returns 400 when sent without an &#x60;Accept&#x60; that asks for NDJSON or CSV. |
+**compression** | **string** | &#x60;gzip&#x60; sends the NDJSON or CSV stream as a gzip file (&#x60;application/gzip&#x60;). Without it, streams use &#x60;Content-Encoding: gzip&#x60; when &#x60;Accept-Encoding&#x60; lists gzip, except for requests with cookies, which are never compressed. The 500 MB limit counts bytes before compression. Returns 400 when sent with cookies, with &#x60;format&#x3D;csv&#x60; on events, or without an &#x60;Accept&#x60; that asks for NDJSON or CSV. |
 
 ### Return type
 
-[**GetDeviceSessions200Response**](GetDeviceSessions200Response.md)
+[***os.File**](*os.File.md)
 
 ### Authorization
 
@@ -1873,7 +1889,7 @@ Other parameters are passed through a pointer to a apiGetSessionsRequest struct 
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: application/json
+- **Accept**: application/gzip, application/json, application/x-ndjson, text/csv
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
 [[Back to Model list]](../README.md#documentation-for-models)

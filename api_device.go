@@ -17,6 +17,7 @@ import (
 	"io"
 	"net/http"
 	"net/url"
+	"os"
 	"reflect"
 	"strings"
 )
@@ -2662,6 +2663,8 @@ type ApiGetDeviceSessionsRequest struct {
 	startDate           *int64
 	endDate             *int64
 	firstSync           *bool
+	selectFields        *string
+	compression         *string
 }
 
 // How many results to return per page.
@@ -2700,7 +2703,19 @@ func (r ApiGetDeviceSessionsRequest) FirstSync(firstSync bool) ApiGetDeviceSessi
 	return r
 }
 
-func (r ApiGetDeviceSessionsRequest) Execute() (*GetDeviceSessions200Response, *http.Response, error) {
+// Comma-separated fields to keep in each NDJSON or CSV row. Dot paths select nested fields. Returns 400 when sent without an &#x60;Accept&#x60; that asks for NDJSON or CSV.
+func (r ApiGetDeviceSessionsRequest) SelectFields(selectFields string) ApiGetDeviceSessionsRequest {
+	r.selectFields = &selectFields
+	return r
+}
+
+// &#x60;gzip&#x60; sends the NDJSON or CSV stream as a gzip file (&#x60;application/gzip&#x60;). Without it, streams use &#x60;Content-Encoding: gzip&#x60; when &#x60;Accept-Encoding&#x60; lists gzip, except for requests with cookies, which are never compressed. The 500 MB limit counts bytes before compression. Returns 400 when sent with cookies, with &#x60;format&#x3D;csv&#x60; on events, or without an &#x60;Accept&#x60; that asks for NDJSON or CSV.
+func (r ApiGetDeviceSessionsRequest) Compression(compression string) ApiGetDeviceSessionsRequest {
+	r.compression = &compression
+	return r
+}
+
+func (r ApiGetDeviceSessionsRequest) Execute() (*os.File, *http.Response, error) {
 	return r.ApiService.GetDeviceSessionsExecute(r)
 }
 
@@ -2729,13 +2744,13 @@ func (a *DeviceAPIService) GetDeviceSessions(ctx context.Context, projectOrProdu
 
 // Execute executes the request
 //
-//	@return GetDeviceSessions200Response
-func (a *DeviceAPIService) GetDeviceSessionsExecute(r ApiGetDeviceSessionsRequest) (*GetDeviceSessions200Response, *http.Response, error) {
+//	@return *os.File
+func (a *DeviceAPIService) GetDeviceSessionsExecute(r ApiGetDeviceSessionsRequest) (*os.File, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodGet
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *GetDeviceSessions200Response
+		localVarReturnValue *os.File
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "DeviceAPIService.GetDeviceSessions")
@@ -2781,6 +2796,12 @@ func (a *DeviceAPIService) GetDeviceSessionsExecute(r ApiGetDeviceSessionsReques
 		parameterAddToHeaderOrQuery(localVarQueryParams, "firstSync", defaultValue, "form", "")
 		r.firstSync = &defaultValue
 	}
+	if r.selectFields != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "selectFields", r.selectFields, "form", "")
+	}
+	if r.compression != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "compression", r.compression, "form", "")
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -2791,7 +2812,7 @@ func (a *DeviceAPIService) GetDeviceSessionsExecute(r ApiGetDeviceSessionsReques
 	}
 
 	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"application/json"}
+	localVarHTTPHeaderAccepts := []string{"application/gzip", "application/json", "application/x-ndjson", "text/csv"}
 
 	// set Accept header
 	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
@@ -2859,6 +2880,8 @@ type ApiGetDevicesRequest struct {
 	hostFirmware        *[]string
 	productUID          *[]string
 	sku                 *[]string
+	selectFields        *string
+	compression         *string
 }
 
 // How many results to return per page.
@@ -2933,7 +2956,19 @@ func (r ApiGetDevicesRequest) Sku(sku []string) ApiGetDevicesRequest {
 	return r
 }
 
-func (r ApiGetDevicesRequest) Execute() (*GetDevices200Response, *http.Response, error) {
+// Comma-separated fields to keep in each NDJSON or CSV row. Dot paths select nested fields. Returns 400 when sent without an &#x60;Accept&#x60; that asks for NDJSON or CSV.
+func (r ApiGetDevicesRequest) SelectFields(selectFields string) ApiGetDevicesRequest {
+	r.selectFields = &selectFields
+	return r
+}
+
+// &#x60;gzip&#x60; sends the NDJSON or CSV stream as a gzip file (&#x60;application/gzip&#x60;). Without it, streams use &#x60;Content-Encoding: gzip&#x60; when &#x60;Accept-Encoding&#x60; lists gzip, except for requests with cookies, which are never compressed. The 500 MB limit counts bytes before compression. Returns 400 when sent with cookies, with &#x60;format&#x3D;csv&#x60; on events, or without an &#x60;Accept&#x60; that asks for NDJSON or CSV.
+func (r ApiGetDevicesRequest) Compression(compression string) ApiGetDevicesRequest {
+	r.compression = &compression
+	return r
+}
+
+func (r ApiGetDevicesRequest) Execute() (*os.File, *http.Response, error) {
 	return r.ApiService.GetDevicesExecute(r)
 }
 
@@ -2959,13 +2994,13 @@ func (a *DeviceAPIService) GetDevices(ctx context.Context, projectOrProductUID s
 
 // Execute executes the request
 //
-//	@return GetDevices200Response
-func (a *DeviceAPIService) GetDevicesExecute(r ApiGetDevicesRequest) (*GetDevices200Response, *http.Response, error) {
+//	@return *os.File
+func (a *DeviceAPIService) GetDevicesExecute(r ApiGetDevicesRequest) (*os.File, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodGet
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *GetDevices200Response
+		localVarReturnValue *os.File
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "DeviceAPIService.GetDevices")
@@ -3096,6 +3131,12 @@ func (a *DeviceAPIService) GetDevicesExecute(r ApiGetDevicesRequest) (*GetDevice
 			parameterAddToHeaderOrQuery(localVarQueryParams, "sku", t, "form", "multi")
 		}
 	}
+	if r.selectFields != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "selectFields", r.selectFields, "form", "")
+	}
+	if r.compression != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "compression", r.compression, "form", "")
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -3106,7 +3147,7 @@ func (a *DeviceAPIService) GetDevicesExecute(r ApiGetDevicesRequest) (*GetDevice
 	}
 
 	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"application/json"}
+	localVarHTTPHeaderAccepts := []string{"application/gzip", "application/json", "application/x-ndjson", "text/csv"}
 
 	// set Accept header
 	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
@@ -3174,6 +3215,8 @@ type ApiGetFleetDevicesRequest struct {
 	hostFirmware        *[]string
 	productUID          *[]string
 	sku                 *[]string
+	selectFields        *string
+	compression         *string
 }
 
 // How many results to return per page.
@@ -3242,7 +3285,19 @@ func (r ApiGetFleetDevicesRequest) Sku(sku []string) ApiGetFleetDevicesRequest {
 	return r
 }
 
-func (r ApiGetFleetDevicesRequest) Execute() (*GetDevices200Response, *http.Response, error) {
+// Comma-separated fields to keep in each NDJSON or CSV row. Dot paths select nested fields. Returns 400 when sent without an &#x60;Accept&#x60; that asks for NDJSON or CSV.
+func (r ApiGetFleetDevicesRequest) SelectFields(selectFields string) ApiGetFleetDevicesRequest {
+	r.selectFields = &selectFields
+	return r
+}
+
+// &#x60;gzip&#x60; sends the NDJSON or CSV stream as a gzip file (&#x60;application/gzip&#x60;). Without it, streams use &#x60;Content-Encoding: gzip&#x60; when &#x60;Accept-Encoding&#x60; lists gzip, except for requests with cookies, which are never compressed. The 500 MB limit counts bytes before compression. Returns 400 when sent with cookies, with &#x60;format&#x3D;csv&#x60; on events, or without an &#x60;Accept&#x60; that asks for NDJSON or CSV.
+func (r ApiGetFleetDevicesRequest) Compression(compression string) ApiGetFleetDevicesRequest {
+	r.compression = &compression
+	return r
+}
+
+func (r ApiGetFleetDevicesRequest) Execute() (*os.File, *http.Response, error) {
 	return r.ApiService.GetFleetDevicesExecute(r)
 }
 
@@ -3270,13 +3325,13 @@ func (a *DeviceAPIService) GetFleetDevices(ctx context.Context, projectOrProduct
 
 // Execute executes the request
 //
-//	@return GetDevices200Response
-func (a *DeviceAPIService) GetFleetDevicesExecute(r ApiGetFleetDevicesRequest) (*GetDevices200Response, *http.Response, error) {
+//	@return *os.File
+func (a *DeviceAPIService) GetFleetDevicesExecute(r ApiGetFleetDevicesRequest) (*os.File, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodGet
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *GetDevices200Response
+		localVarReturnValue *os.File
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "DeviceAPIService.GetFleetDevices")
@@ -3397,6 +3452,12 @@ func (a *DeviceAPIService) GetFleetDevicesExecute(r ApiGetFleetDevicesRequest) (
 			parameterAddToHeaderOrQuery(localVarQueryParams, "sku", t, "form", "multi")
 		}
 	}
+	if r.selectFields != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "selectFields", r.selectFields, "form", "")
+	}
+	if r.compression != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "compression", r.compression, "form", "")
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -3407,7 +3468,7 @@ func (a *DeviceAPIService) GetFleetDevicesExecute(r ApiGetFleetDevicesRequest) (
 	}
 
 	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"application/json"}
+	localVarHTTPHeaderAccepts := []string{"application/gzip", "application/json", "application/x-ndjson", "text/csv"}
 
 	// set Accept header
 	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
@@ -3626,6 +3687,8 @@ type ApiGetSessionsRequest struct {
 	firstSync           *bool
 	deviceUID           *[]string
 	fleetUID            *[]string
+	selectFields        *string
+	compression         *string
 }
 
 // How many results to return per page.
@@ -3676,7 +3739,19 @@ func (r ApiGetSessionsRequest) FleetUID(fleetUID []string) ApiGetSessionsRequest
 	return r
 }
 
-func (r ApiGetSessionsRequest) Execute() (*GetDeviceSessions200Response, *http.Response, error) {
+// Comma-separated fields to keep in each NDJSON or CSV row. Dot paths select nested fields. Returns 400 when sent without an &#x60;Accept&#x60; that asks for NDJSON or CSV.
+func (r ApiGetSessionsRequest) SelectFields(selectFields string) ApiGetSessionsRequest {
+	r.selectFields = &selectFields
+	return r
+}
+
+// &#x60;gzip&#x60; sends the NDJSON or CSV stream as a gzip file (&#x60;application/gzip&#x60;). Without it, streams use &#x60;Content-Encoding: gzip&#x60; when &#x60;Accept-Encoding&#x60; lists gzip, except for requests with cookies, which are never compressed. The 500 MB limit counts bytes before compression. Returns 400 when sent with cookies, with &#x60;format&#x3D;csv&#x60; on events, or without an &#x60;Accept&#x60; that asks for NDJSON or CSV.
+func (r ApiGetSessionsRequest) Compression(compression string) ApiGetSessionsRequest {
+	r.compression = &compression
+	return r
+}
+
+func (r ApiGetSessionsRequest) Execute() (*os.File, *http.Response, error) {
 	return r.ApiService.GetSessionsExecute(r)
 }
 
@@ -3703,13 +3778,13 @@ func (a *DeviceAPIService) GetSessions(ctx context.Context, projectOrProductUID 
 
 // Execute executes the request
 //
-//	@return GetDeviceSessions200Response
-func (a *DeviceAPIService) GetSessionsExecute(r ApiGetSessionsRequest) (*GetDeviceSessions200Response, *http.Response, error) {
+//	@return *os.File
+func (a *DeviceAPIService) GetSessionsExecute(r ApiGetSessionsRequest) (*os.File, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodGet
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *GetDeviceSessions200Response
+		localVarReturnValue *os.File
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "DeviceAPIService.GetSessions")
@@ -3776,6 +3851,12 @@ func (a *DeviceAPIService) GetSessionsExecute(r ApiGetSessionsRequest) (*GetDevi
 			parameterAddToHeaderOrQuery(localVarQueryParams, "fleetUID", t, "form", "multi")
 		}
 	}
+	if r.selectFields != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "selectFields", r.selectFields, "form", "")
+	}
+	if r.compression != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "compression", r.compression, "form", "")
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -3786,7 +3867,7 @@ func (a *DeviceAPIService) GetSessionsExecute(r ApiGetSessionsRequest) (*GetDevi
 	}
 
 	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"application/json"}
+	localVarHTTPHeaderAccepts := []string{"application/gzip", "application/json", "application/x-ndjson", "text/csv"}
 
 	// set Accept header
 	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)

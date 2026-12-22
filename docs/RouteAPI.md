@@ -2,14 +2,15 @@
 
 All URIs are relative to *https://api.notefile.net*
 
-| Method                                                     | HTTP request                                                            | Description             |
-| ---------------------------------------------------------- | ----------------------------------------------------------------------- | ----------------------- |
-| [**CreateRoute**](RouteAPI.md#CreateRoute)                 | **Post** /v1/projects/{projectOrProductUID}/routes                      | Create a route          |
-| [**DeleteRoute**](RouteAPI.md#DeleteRoute)                 | **Delete** /v1/projects/{projectOrProductUID}/routes/{routeUID}         | Delete a route          |
-| [**GetRoute**](RouteAPI.md#GetRoute)                       | **Get** /v1/projects/{projectOrProductUID}/routes/{routeUID}            | Get a route             |
-| [**GetRouteLogsByRoute**](RouteAPI.md#GetRouteLogsByRoute) | **Get** /v1/projects/{projectOrProductUID}/routes/{routeUID}/route-logs | List a route&#39;s logs |
-| [**GetRoutes**](RouteAPI.md#GetRoutes)                     | **Get** /v1/projects/{projectOrProductUID}/routes                       | List routes             |
-| [**UpdateRoute**](RouteAPI.md#UpdateRoute)                 | **Put** /v1/projects/{projectOrProductUID}/routes/{routeUID}            | Update a route          |
+| Method                                                     | HTTP request                                                            | Description                     |
+| ---------------------------------------------------------- | ----------------------------------------------------------------------- | ------------------------------- |
+| [**CreateRoute**](RouteAPI.md#CreateRoute)                 | **Post** /v1/projects/{projectOrProductUID}/routes                      | Create a route                  |
+| [**DeleteRoute**](RouteAPI.md#DeleteRoute)                 | **Delete** /v1/projects/{projectOrProductUID}/routes/{routeUID}         | Delete a route                  |
+| [**GetRoute**](RouteAPI.md#GetRoute)                       | **Get** /v1/projects/{projectOrProductUID}/routes/{routeUID}            | Get a route                     |
+| [**GetRouteLogs**](RouteAPI.md#GetRouteLogs)               | **Get** /v1/projects/{projectOrProductUID}/route-logs                   | List a project&#39;s route logs |
+| [**GetRouteLogsByRoute**](RouteAPI.md#GetRouteLogsByRoute) | **Get** /v1/projects/{projectOrProductUID}/routes/{routeUID}/route-logs | List a route&#39;s logs         |
+| [**GetRoutes**](RouteAPI.md#GetRoutes)                     | **Get** /v1/projects/{projectOrProductUID}/routes                       | List routes                     |
+| [**UpdateRoute**](RouteAPI.md#UpdateRoute)                 | **Put** /v1/projects/{projectOrProductUID}/routes/{routeUID}            | Update a route                  |
 
 ## CreateRoute
 
@@ -203,6 +204,85 @@ Other parameters are passed through a pointer to a apiGetRouteRequest struct via
 
 - **Content-Type**: Not defined
 - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+## GetRouteLogs
+
+> *os.File GetRouteLogs(ctx, projectOrProductUID).PageSize(pageSize).PageNum(pageNum).Cursor(cursor).RouteUID(routeUID).DeviceUID(deviceUID).SelectFields(selectFields).Compression(compression).Execute()
+
+List a project's route logs
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/blues/notehub-go"
+)
+
+func main() {
+	projectOrProductUID := "app:2606f411-dea6-44a0-9743-1130f57d77d8" // string | ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
+	pageSize := int32(56) // int32 | How many results to return per page. (optional) (default to 1000)
+	pageNum := int32(56) // int32 | Page number, starting at 1. Can't be combined with `cursor`. (optional) (default to 1)
+	cursor := "cursor_example" // string | Read in ascending modification order. Start with `0` for the beginning, or a Unix time in microseconds (inclusive), e.g. now minus 30 days. To resume, pass back `next_cursor` or `X-Next-Cursor` unchanged; its `.N` suffix ensures no row repeats or is skipped. (optional)
+	routeUID := "routeUID_example" // string | Only this route's logs, e.g. `route:cbd20093cba58392c9f9bbdd0cdeb1a0`, or a route log's `route_uid`. (optional)
+	deviceUID := []string{"Inner_example"} // []string | DeviceUIDs to filter by. Device and DFU calls match substrings, any case. (optional)
+	selectFields := "selectFields_example" // string | Comma-separated fields to keep in each NDJSON or CSV row. Dot paths select nested fields. Returns 400 when sent without an `Accept` that asks for NDJSON or CSV. (optional)
+	compression := "compression_example" // string | `gzip` sends the NDJSON or CSV stream as a gzip file (`application/gzip`). Without it, streams use `Content-Encoding: gzip` when `Accept-Encoding` lists gzip, except for requests with cookies, which are never compressed. The 500 MB limit counts bytes before compression. Returns 400 when sent with cookies, with `format=csv` on events, or without an `Accept` that asks for NDJSON or CSV. (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.RouteAPI.GetRouteLogs(context.Background(), projectOrProductUID).PageSize(pageSize).PageNum(pageNum).Cursor(cursor).RouteUID(routeUID).DeviceUID(deviceUID).SelectFields(selectFields).Compression(compression).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `RouteAPI.GetRouteLogs``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetRouteLogs`: *os.File
+	fmt.Fprintf(os.Stdout, "Response from `RouteAPI.GetRouteLogs`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+| Name                    | Type                | Description                                                                                                     | Notes |
+| ----------------------- | ------------------- | --------------------------------------------------------------------------------------------------------------- | ----- |
+| **ctx**                 | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.                                     |
+| **projectOrProductUID** | **string**          | ProjectUID, e.g. &#x60;app:2606f411-dea6-44a0-9743-1130f57d77d8&#x60;, or one of the project&#39;s ProductUIDs. |
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetRouteLogsRequest struct via the builder pattern
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+
+**pageSize** | **int32** | How many results to return per page. | [default to 1000]
+**pageNum** | **int32** | Page number, starting at 1. Can&#39;t be combined with &#x60;cursor&#x60;. | [default to 1]
+**cursor** | **string** | Read in ascending modification order. Start with &#x60;0&#x60; for the beginning, or a Unix time in microseconds (inclusive), e.g. now minus 30 days. To resume, pass back &#x60;next_cursor&#x60; or &#x60;X-Next-Cursor&#x60; unchanged; its &#x60;.N&#x60; suffix ensures no row repeats or is skipped. |
+**routeUID** | **string** | Only this route&#39;s logs, e.g. &#x60;route:cbd20093cba58392c9f9bbdd0cdeb1a0&#x60;, or a route log&#39;s &#x60;route_uid&#x60;. |
+**deviceUID** | **[]string** | DeviceUIDs to filter by. Device and DFU calls match substrings, any case. |
+**selectFields** | **string** | Comma-separated fields to keep in each NDJSON or CSV row. Dot paths select nested fields. Returns 400 when sent without an &#x60;Accept&#x60; that asks for NDJSON or CSV. |
+**compression** | **string** | &#x60;gzip&#x60; sends the NDJSON or CSV stream as a gzip file (&#x60;application/gzip&#x60;). Without it, streams use &#x60;Content-Encoding: gzip&#x60; when &#x60;Accept-Encoding&#x60; lists gzip, except for requests with cookies, which are never compressed. The 500 MB limit counts bytes before compression. Returns 400 when sent with cookies, with &#x60;format&#x3D;csv&#x60; on events, or without an &#x60;Accept&#x60; that asks for NDJSON or CSV. |
+
+### Return type
+
+[***os.File**](*os.File.md)
+
+### Authorization
+
+[personalAccessToken](../README.md#personalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/gzip, application/json, application/x-ndjson, text/csv
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
 [[Back to Model list]](../README.md#documentation-for-models)

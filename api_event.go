@@ -17,6 +17,7 @@ import (
 	"io"
 	"net/http"
 	"net/url"
+	"os"
 	"reflect"
 	"strings"
 )
@@ -46,6 +47,7 @@ type ApiGetEventsRequest struct {
 	sessionUID          *[]string
 	eventUID            *[]string
 	selectFields        *string
+	compression         *string
 }
 
 // How many results to return per page.
@@ -120,7 +122,7 @@ func (r ApiGetEventsRequest) Files(files string) ApiGetEventsRequest {
 	return r
 }
 
-// Response format. - &#x60;json&#x60;: a JSON object with &#x60;events&#x60; - &#x60;csv&#x60;: CSV, with the columns in &#x60;selectFields&#x60;
+// Response format. - &#x60;json&#x60;: a JSON object with &#x60;events&#x60;, unless &#x60;Accept&#x60; asks for NDJSON or CSV - &#x60;csv&#x60;: CSV, with the columns in &#x60;selectFields&#x60;
 func (r ApiGetEventsRequest) Format(format string) ApiGetEventsRequest {
 	r.format = &format
 	return r
@@ -156,7 +158,13 @@ func (r ApiGetEventsRequest) SelectFields(selectFields string) ApiGetEventsReque
 	return r
 }
 
-func (r ApiGetEventsRequest) Execute() (*GetEvents200Response, *http.Response, error) {
+// &#x60;gzip&#x60; sends the NDJSON or CSV stream as a gzip file (&#x60;application/gzip&#x60;). Without it, streams use &#x60;Content-Encoding: gzip&#x60; when &#x60;Accept-Encoding&#x60; lists gzip, except for requests with cookies, which are never compressed. The 500 MB limit counts bytes before compression. Returns 400 when sent with cookies, with &#x60;format&#x3D;csv&#x60; on events, or without an &#x60;Accept&#x60; that asks for NDJSON or CSV.
+func (r ApiGetEventsRequest) Compression(compression string) ApiGetEventsRequest {
+	r.compression = &compression
+	return r
+}
+
+func (r ApiGetEventsRequest) Execute() (*os.File, *http.Response, error) {
 	return r.ApiService.GetEventsExecute(r)
 }
 
@@ -184,13 +192,13 @@ func (a *EventAPIService) GetEvents(ctx context.Context, projectOrProductUID str
 
 // Execute executes the request
 //
-//	@return GetEvents200Response
-func (a *EventAPIService) GetEventsExecute(r ApiGetEventsRequest) (*GetEvents200Response, *http.Response, error) {
+//	@return *os.File
+func (a *EventAPIService) GetEventsExecute(r ApiGetEventsRequest) (*os.File, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodGet
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *GetEvents200Response
+		localVarReturnValue *os.File
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "EventAPIService.GetEvents")
@@ -331,6 +339,9 @@ func (a *EventAPIService) GetEventsExecute(r ApiGetEventsRequest) (*GetEvents200
 	if r.selectFields != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "selectFields", r.selectFields, "form", "")
 	}
+	if r.compression != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "compression", r.compression, "form", "")
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -341,7 +352,7 @@ func (a *EventAPIService) GetEventsExecute(r ApiGetEventsRequest) (*GetEvents200
 	}
 
 	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"application/json", "text/csv"}
+	localVarHTTPHeaderAccepts := []string{"application/gzip", "application/json", "application/x-ndjson", "text/csv"}
 
 	// set Accept header
 	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
@@ -415,6 +426,7 @@ type ApiGetFleetEventsRequest struct {
 	sessionUID          *[]string
 	eventUID            *[]string
 	selectFields        *string
+	compression         *string
 }
 
 // How many results to return per page.
@@ -489,7 +501,7 @@ func (r ApiGetFleetEventsRequest) Files(files string) ApiGetFleetEventsRequest {
 	return r
 }
 
-// Response format. - &#x60;json&#x60;: a JSON object with &#x60;events&#x60; - &#x60;csv&#x60;: CSV, with the columns in &#x60;selectFields&#x60;
+// Response format. - &#x60;json&#x60;: a JSON object with &#x60;events&#x60;, unless &#x60;Accept&#x60; asks for NDJSON or CSV - &#x60;csv&#x60;: CSV, with the columns in &#x60;selectFields&#x60;
 func (r ApiGetFleetEventsRequest) Format(format string) ApiGetFleetEventsRequest {
 	r.format = &format
 	return r
@@ -519,7 +531,13 @@ func (r ApiGetFleetEventsRequest) SelectFields(selectFields string) ApiGetFleetE
 	return r
 }
 
-func (r ApiGetFleetEventsRequest) Execute() (*GetEvents200Response, *http.Response, error) {
+// &#x60;gzip&#x60; sends the NDJSON or CSV stream as a gzip file (&#x60;application/gzip&#x60;). Without it, streams use &#x60;Content-Encoding: gzip&#x60; when &#x60;Accept-Encoding&#x60; lists gzip, except for requests with cookies, which are never compressed. The 500 MB limit counts bytes before compression. Returns 400 when sent with cookies, with &#x60;format&#x3D;csv&#x60; on events, or without an &#x60;Accept&#x60; that asks for NDJSON or CSV.
+func (r ApiGetFleetEventsRequest) Compression(compression string) ApiGetFleetEventsRequest {
+	r.compression = &compression
+	return r
+}
+
+func (r ApiGetFleetEventsRequest) Execute() (*os.File, *http.Response, error) {
 	return r.ApiService.GetFleetEventsExecute(r)
 }
 
@@ -548,13 +566,13 @@ func (a *EventAPIService) GetFleetEvents(ctx context.Context, projectOrProductUI
 
 // Execute executes the request
 //
-//	@return GetEvents200Response
-func (a *EventAPIService) GetFleetEventsExecute(r ApiGetFleetEventsRequest) (*GetEvents200Response, *http.Response, error) {
+//	@return *os.File
+func (a *EventAPIService) GetFleetEventsExecute(r ApiGetFleetEventsRequest) (*os.File, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodGet
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *GetEvents200Response
+		localVarReturnValue *os.File
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "EventAPIService.GetFleetEvents")
@@ -685,6 +703,9 @@ func (a *EventAPIService) GetFleetEventsExecute(r ApiGetFleetEventsRequest) (*Ge
 	if r.selectFields != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "selectFields", r.selectFields, "form", "")
 	}
+	if r.compression != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "compression", r.compression, "form", "")
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -695,7 +716,7 @@ func (a *EventAPIService) GetFleetEventsExecute(r ApiGetFleetEventsRequest) (*Ge
 	}
 
 	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"application/json", "text/csv"}
+	localVarHTTPHeaderAccepts := []string{"application/gzip", "application/json", "application/x-ndjson", "text/csv"}
 
 	// set Accept header
 	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)

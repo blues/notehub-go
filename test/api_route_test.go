@@ -66,6 +66,20 @@ func Test_notehub_RouteAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test RouteAPIService GetRouteLogs", func(t *testing.T) {
+
+		t.Skip("skip test") // remove to run test
+
+		var projectOrProductUID string
+
+		resp, httpRes, err := apiClient.RouteAPI.GetRouteLogs(context.Background(), projectOrProductUID).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test RouteAPIService GetRouteLogsByRoute", func(t *testing.T) {
 
 		t.Skip("skip test") // remove to run test
