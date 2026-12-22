@@ -166,14 +166,13 @@ CreateWebhook Create a webhook
 
 Create an inbound webhook that outside services post to with `CreateWebhookEventByProduct`.
 Its events go to the notefile `<webhookUID>.qo` unless its JSONata `transform` sets `file`.
-Use a lower-case ID; the event endpoints look it up in lower case.
 
 Requires the Owner or Developer role. Returns 409 if the ID is taken, and 400 if it has characters other than
 letters, digits, `-` and `_`.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param projectOrProductUID ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
-	@param webhookUID Webhook ID, e.g. `ttn-uplink`. Use lower case. List with `GetWebhooks`.
+	@param webhookUID Webhook ID, e.g. `ttn-uplink`. List with `GetWebhooks`.
 	@return ApiCreateWebhookRequest
 */
 func (a *WebhookAPIService) CreateWebhook(ctx context.Context, projectOrProductUID string, webhookUID string) ApiCreateWebhookRequest {
@@ -294,7 +293,7 @@ Requires the Owner or Developer role. Returns 400 if the transform fails, and 50
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param productUID ProductUID, e.g. `com.blues.bridge:sensors`. List with `GetProducts`.
-	@param webhookUID Webhook ID, e.g. `ttn-uplink`. Use lower case. List with `GetWebhooks`.
+	@param webhookUID Webhook ID, e.g. `ttn-uplink`. List with `GetWebhooks`.
 	@param deviceUID DeviceUID, e.g. `dev:864475040509284`. List with `GetDevices`.
 	@return ApiCreateWebhookDeviceEventByProductRequest
 */
@@ -418,7 +417,7 @@ and 500 if the webhook is disabled.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param productUID ProductUID, e.g. `com.blues.bridge:sensors`. List with `GetProducts`.
-	@param webhookUID Webhook ID, e.g. `ttn-uplink`. Use lower case. List with `GetWebhooks`.
+	@param webhookUID Webhook ID, e.g. `ttn-uplink`. List with `GetWebhooks`.
 	@return ApiCreateWebhookEventByProductRequest
 */
 func (a *WebhookAPIService) CreateWebhookEventByProduct(ctx context.Context, productUID string, webhookUID string) ApiCreateWebhookEventByProductRequest {
@@ -530,7 +529,7 @@ Requires the Owner or Developer role. Returns 404 if the webhook doesn't exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param projectOrProductUID ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
-	@param webhookUID Webhook ID, e.g. `ttn-uplink`. Use lower case. List with `GetWebhooks`.
+	@param webhookUID Webhook ID, e.g. `ttn-uplink`. List with `GetWebhooks`.
 	@return ApiDeleteWebhookRequest
 */
 func (a *WebhookAPIService) DeleteWebhook(ctx context.Context, projectOrProductUID string, webhookUID string) ApiDeleteWebhookRequest {
@@ -636,7 +635,7 @@ Requires the Owner or Developer role. Returns 404 if the webhook doesn't exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param projectOrProductUID ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
-	@param webhookUID Webhook ID, e.g. `ttn-uplink`. Use lower case. List with `GetWebhooks`.
+	@param webhookUID Webhook ID, e.g. `ttn-uplink`. List with `GetWebhooks`.
 	@return ApiGetWebhookRequest
 */
 func (a *WebhookAPIService) GetWebhook(ctx context.Context, projectOrProductUID string, webhookUID string) ApiGetWebhookRequest {
@@ -993,7 +992,7 @@ Requires the Owner or Developer role.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param projectOrProductUID ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
-	@param webhookUID Webhook ID, e.g. `ttn-uplink`. Use lower case. List with `GetWebhooks`.
+	@param webhookUID Webhook ID, e.g. `ttn-uplink`. List with `GetWebhooks`.
 	@return ApiUpdateWebhookRequest
 */
 func (a *WebhookAPIService) UpdateWebhook(ctx context.Context, projectOrProductUID string, webhookUID string) ApiUpdateWebhookRequest {

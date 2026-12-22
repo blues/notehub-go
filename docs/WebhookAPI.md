@@ -101,7 +101,7 @@ import (
 
 func main() {
 	projectOrProductUID := "app:2606f411-dea6-44a0-9743-1130f57d77d8" // string | ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
-	webhookUID := "ttn-uplink" // string | Webhook ID, e.g. `ttn-uplink`. Use lower case. List with `GetWebhooks`.
+	webhookUID := "ttn-uplink" // string | Webhook ID, e.g. `ttn-uplink`. List with `GetWebhooks`.
 	webhookSettings := *openapiclient.NewWebhookSettings() // WebhookSettings |
 
 	configuration := openapiclient.NewConfiguration()
@@ -120,7 +120,7 @@ func main() {
 | ----------------------- | ------------------- | --------------------------------------------------------------------------------------------------------------- | ----- |
 | **ctx**                 | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.                                     |
 | **projectOrProductUID** | **string**          | ProjectUID, e.g. &#x60;app:2606f411-dea6-44a0-9743-1130f57d77d8&#x60;, or one of the project&#39;s ProductUIDs. |
-| **webhookUID**          | **string**          | Webhook ID, e.g. &#x60;ttn-uplink&#x60;. Use lower case. List with &#x60;GetWebhooks&#x60;.                     |
+| **webhookUID**          | **string**          | Webhook ID, e.g. &#x60;ttn-uplink&#x60;. List with &#x60;GetWebhooks&#x60;.                                     |
 
 ### Other Parameters
 
@@ -168,7 +168,7 @@ import (
 
 func main() {
 	productUID := "com.blues.bridge:sensors" // string | ProductUID, e.g. `com.blues.bridge:sensors`. List with `GetProducts`.
-	webhookUID := "ttn-uplink" // string | Webhook ID, e.g. `ttn-uplink`. Use lower case. List with `GetWebhooks`.
+	webhookUID := "ttn-uplink" // string | Webhook ID, e.g. `ttn-uplink`. List with `GetWebhooks`.
 	deviceUID := "dev:000000000000000" // string | DeviceUID, e.g. `dev:864475040509284`. List with `GetDevices`.
 	requestBody := map[string]interface{}{"key": interface{}(123)} // map[string]interface{} | Any JSON object; it becomes the event body, or the transform's input.
 
@@ -184,12 +184,12 @@ func main() {
 
 ### Path Parameters
 
-| Name           | Type                | Description                                                                                 | Notes |
-| -------------- | ------------------- | ------------------------------------------------------------------------------------------- | ----- |
-| **ctx**        | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.                 |
-| **productUID** | **string**          | ProductUID, e.g. &#x60;com.blues.bridge:sensors&#x60;. List with &#x60;GetProducts&#x60;.   |
-| **webhookUID** | **string**          | Webhook ID, e.g. &#x60;ttn-uplink&#x60;. Use lower case. List with &#x60;GetWebhooks&#x60;. |
-| **deviceUID**  | **string**          | DeviceUID, e.g. &#x60;dev:864475040509284&#x60;. List with &#x60;GetDevices&#x60;.          |
+| Name           | Type                | Description                                                                               | Notes |
+| -------------- | ------------------- | ----------------------------------------------------------------------------------------- | ----- |
+| **ctx**        | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.               |
+| **productUID** | **string**          | ProductUID, e.g. &#x60;com.blues.bridge:sensors&#x60;. List with &#x60;GetProducts&#x60;. |
+| **webhookUID** | **string**          | Webhook ID, e.g. &#x60;ttn-uplink&#x60;. List with &#x60;GetWebhooks&#x60;.               |
+| **deviceUID**  | **string**          | DeviceUID, e.g. &#x60;dev:864475040509284&#x60;. List with &#x60;GetDevices&#x60;.        |
 
 ### Other Parameters
 
@@ -237,7 +237,7 @@ import (
 
 func main() {
 	productUID := "com.blues.bridge:sensors" // string | ProductUID, e.g. `com.blues.bridge:sensors`. List with `GetProducts`.
-	webhookUID := "ttn-uplink" // string | Webhook ID, e.g. `ttn-uplink`. Use lower case. List with `GetWebhooks`.
+	webhookUID := "ttn-uplink" // string | Webhook ID, e.g. `ttn-uplink`. List with `GetWebhooks`.
 	requestBody := map[string]interface{}{"key": interface{}(123)} // map[string]interface{} | Any JSON object; it becomes the event body, or the transform's input.
 
 	configuration := openapiclient.NewConfiguration()
@@ -252,11 +252,11 @@ func main() {
 
 ### Path Parameters
 
-| Name           | Type                | Description                                                                                 | Notes |
-| -------------- | ------------------- | ------------------------------------------------------------------------------------------- | ----- |
-| **ctx**        | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.                 |
-| **productUID** | **string**          | ProductUID, e.g. &#x60;com.blues.bridge:sensors&#x60;. List with &#x60;GetProducts&#x60;.   |
-| **webhookUID** | **string**          | Webhook ID, e.g. &#x60;ttn-uplink&#x60;. Use lower case. List with &#x60;GetWebhooks&#x60;. |
+| Name           | Type                | Description                                                                               | Notes |
+| -------------- | ------------------- | ----------------------------------------------------------------------------------------- | ----- |
+| **ctx**        | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.               |
+| **productUID** | **string**          | ProductUID, e.g. &#x60;com.blues.bridge:sensors&#x60;. List with &#x60;GetProducts&#x60;. |
+| **webhookUID** | **string**          | Webhook ID, e.g. &#x60;ttn-uplink&#x60;. List with &#x60;GetWebhooks&#x60;.               |
 
 ### Other Parameters
 
@@ -304,7 +304,7 @@ import (
 
 func main() {
 	projectOrProductUID := "app:2606f411-dea6-44a0-9743-1130f57d77d8" // string | ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
-	webhookUID := "ttn-uplink" // string | Webhook ID, e.g. `ttn-uplink`. Use lower case. List with `GetWebhooks`.
+	webhookUID := "ttn-uplink" // string | Webhook ID, e.g. `ttn-uplink`. List with `GetWebhooks`.
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -322,7 +322,7 @@ func main() {
 | ----------------------- | ------------------- | --------------------------------------------------------------------------------------------------------------- | ----- |
 | **ctx**                 | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.                                     |
 | **projectOrProductUID** | **string**          | ProjectUID, e.g. &#x60;app:2606f411-dea6-44a0-9743-1130f57d77d8&#x60;, or one of the project&#39;s ProductUIDs. |
-| **webhookUID**          | **string**          | Webhook ID, e.g. &#x60;ttn-uplink&#x60;. Use lower case. List with &#x60;GetWebhooks&#x60;.                     |
+| **webhookUID**          | **string**          | Webhook ID, e.g. &#x60;ttn-uplink&#x60;. List with &#x60;GetWebhooks&#x60;.                                     |
 
 ### Other Parameters
 
@@ -368,7 +368,7 @@ import (
 
 func main() {
 	projectOrProductUID := "app:2606f411-dea6-44a0-9743-1130f57d77d8" // string | ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
-	webhookUID := "ttn-uplink" // string | Webhook ID, e.g. `ttn-uplink`. Use lower case. List with `GetWebhooks`.
+	webhookUID := "ttn-uplink" // string | Webhook ID, e.g. `ttn-uplink`. List with `GetWebhooks`.
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -388,7 +388,7 @@ func main() {
 | ----------------------- | ------------------- | --------------------------------------------------------------------------------------------------------------- | ----- |
 | **ctx**                 | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.                                     |
 | **projectOrProductUID** | **string**          | ProjectUID, e.g. &#x60;app:2606f411-dea6-44a0-9743-1130f57d77d8&#x60;, or one of the project&#39;s ProductUIDs. |
-| **webhookUID**          | **string**          | Webhook ID, e.g. &#x60;ttn-uplink&#x60;. Use lower case. List with &#x60;GetWebhooks&#x60;.                     |
+| **webhookUID**          | **string**          | Webhook ID, e.g. &#x60;ttn-uplink&#x60;. List with &#x60;GetWebhooks&#x60;.                                     |
 
 ### Other Parameters
 
@@ -565,7 +565,7 @@ import (
 
 func main() {
 	projectOrProductUID := "app:2606f411-dea6-44a0-9743-1130f57d77d8" // string | ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
-	webhookUID := "ttn-uplink" // string | Webhook ID, e.g. `ttn-uplink`. Use lower case. List with `GetWebhooks`.
+	webhookUID := "ttn-uplink" // string | Webhook ID, e.g. `ttn-uplink`. List with `GetWebhooks`.
 	webhookSettings := *openapiclient.NewWebhookSettings() // WebhookSettings |
 
 	configuration := openapiclient.NewConfiguration()
@@ -584,7 +584,7 @@ func main() {
 | ----------------------- | ------------------- | --------------------------------------------------------------------------------------------------------------- | ----- |
 | **ctx**                 | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.                                     |
 | **projectOrProductUID** | **string**          | ProjectUID, e.g. &#x60;app:2606f411-dea6-44a0-9743-1130f57d77d8&#x60;, or one of the project&#39;s ProductUIDs. |
-| **webhookUID**          | **string**          | Webhook ID, e.g. &#x60;ttn-uplink&#x60;. Use lower case. List with &#x60;GetWebhooks&#x60;.                     |
+| **webhookUID**          | **string**          | Webhook ID, e.g. &#x60;ttn-uplink&#x60;. List with &#x60;GetWebhooks&#x60;.                                     |
 
 ### Other Parameters
 
