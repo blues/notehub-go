@@ -23,8 +23,9 @@ type Alert struct {
 	// The source of the alert
 	AlertSource *string `json:"alert_source,omitempty"`
 	// When the alert was raised, as a Unix timestamp in seconds.
-	CreatedAt *int64           `json:"created_at,omitempty"`
-	Data      []AlertDataInner `json:"data,omitempty"`
+	CreatedAt *int64 `json:"created_at,omitempty"`
+	// Readings recorded while the alert was open (for usage monitors, the latest total). Empty unless `aggregate_function` is `none`.
+	Data []AlertDataInner `json:"data,omitempty"`
 	// DeviceUID
 	DeviceUid *string `json:"device_uid,omitempty"`
 	// The monitor's `source_selector`.
@@ -34,7 +35,8 @@ type Alert struct {
 	// The `source_type` of the monitor that raised the alert.
 	MonitorType *string `json:"monitor_type,omitempty"`
 	// MonitorUID
-	MonitorUid    *string                   `json:"monitor_uid,omitempty"`
+	MonitorUid *string `json:"monitor_uid,omitempty"`
+	// The notifications sent for the alert.
 	Notifications []AlertNotificationsInner `json:"notifications,omitempty"`
 	// If true, the alert has been resolved
 	Resolved *bool `json:"resolved,omitempty"`

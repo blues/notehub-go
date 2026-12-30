@@ -33,17 +33,19 @@ type ApiGetAlertsRequest struct {
 	monitorUID          *string
 }
 
+// How many results to return per page.
 func (r ApiGetAlertsRequest) PageSize(pageSize int32) ApiGetAlertsRequest {
 	r.pageSize = &pageSize
 	return r
 }
 
+// Page number, starting at 1. Can&#39;t be combined with &#x60;cursor&#x60;.
 func (r ApiGetAlertsRequest) PageNum(pageNum int32) ApiGetAlertsRequest {
 	r.pageNum = &pageNum
 	return r
 }
 
-// If supplied, results are returned in ascending order of modification time. A cursor is a timestamp: Unix epoch microseconds (UTC), optionally followed by &#x60;.N&#x60;. To start at a time, pass the bare microsecond value (inclusive; e.g. now minus 30 days); 0 starts from the beginning. To resume, pass next_cursor (or X-Next-Cursor) back unchanged; &#x60;.N&#x60; is the serial of the last row read at that microsecond, so nothing repeats or is skipped.
+// Read in ascending modification order. Start with &#x60;0&#x60; for the beginning, or a Unix time in microseconds (inclusive), e.g. now minus 30 days. To resume, pass back &#x60;next_cursor&#x60; or &#x60;X-Next-Cursor&#x60; unchanged; its &#x60;.N&#x60; suffix ensures no row repeats or is skipped.
 func (r ApiGetAlertsRequest) Cursor(cursor string) ApiGetAlertsRequest {
 	r.cursor = &cursor
 	return r
@@ -68,7 +70,7 @@ notifications sent. Set `monitorUID` for one monitor's alerts.
 Paginated.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param projectOrProductUID
+	@param projectOrProductUID ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
 	@return ApiGetAlertsRequest
 */
 func (a *AlertAPIService) GetAlerts(ctx context.Context, projectOrProductUID string) ApiGetAlertsRequest {

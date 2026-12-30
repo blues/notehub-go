@@ -69,8 +69,8 @@ import (
 )
 
 func main() {
-	projectOrProductUID := "app:2606f411-dea6-44a0-9743-1130f57d77d8" // string |
-	deviceUID := "dev:000000000000000" // string |
+	projectOrProductUID := "app:2606f411-dea6-44a0-9743-1130f57d77d8" // string | ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
+	deviceUID := "dev:000000000000000" // string | DeviceUID, e.g. `dev:864475040509284`. List with `GetDevices`.
 	addDeviceToFleetsRequest := *openapiclient.NewAddDeviceToFleetsRequest([]string{"FleetUids_example"}) // AddDeviceToFleetsRequest | The fleets to add the device to.
 
 	configuration := openapiclient.NewConfiguration()
@@ -87,11 +87,11 @@ func main() {
 
 ### Path Parameters
 
-| Name                    | Type                | Description                                                                 | Notes |
-| ----------------------- | ------------------- | --------------------------------------------------------------------------- | ----- |
-| **ctx**                 | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc. |
-| **projectOrProductUID** | **string**          |                                                                             |
-| **deviceUID**           | **string**          |                                                                             |
+| Name                    | Type                | Description                                                                                                     | Notes |
+| ----------------------- | ------------------- | --------------------------------------------------------------------------------------------------------------- | ----- |
+| **ctx**                 | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.                                     |
+| **projectOrProductUID** | **string**          | ProjectUID, e.g. &#x60;app:2606f411-dea6-44a0-9743-1130f57d77d8&#x60;, or one of the project&#39;s ProductUIDs. |
+| **deviceUID**           | **string**          | DeviceUID, e.g. &#x60;dev:864475040509284&#x60;. List with &#x60;GetDevices&#x60;.                              |
 
 ### Other Parameters
 
@@ -138,7 +138,7 @@ import (
 )
 
 func main() {
-	projectOrProductUID := "app:2606f411-dea6-44a0-9743-1130f57d77d8" // string |
+	projectOrProductUID := "app:2606f411-dea6-44a0-9743-1130f57d77d8" // string | ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
 	cloneProjectRequest := *openapiclient.NewCloneProjectRequest("BillingAccountUid_example", "Label_example") // CloneProjectRequest | The new project's name and organization, and what to leave out of the copy.
 
 	configuration := openapiclient.NewConfiguration()
@@ -155,10 +155,10 @@ func main() {
 
 ### Path Parameters
 
-| Name                    | Type                | Description                                                                 | Notes |
-| ----------------------- | ------------------- | --------------------------------------------------------------------------- | ----- |
-| **ctx**                 | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc. |
-| **projectOrProductUID** | **string**          |                                                                             |
+| Name                    | Type                | Description                                                                                                     | Notes |
+| ----------------------- | ------------------- | --------------------------------------------------------------------------------------------------------------- | ----- |
+| **ctx**                 | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.                                     |
+| **projectOrProductUID** | **string**          | ProjectUID, e.g. &#x60;app:2606f411-dea6-44a0-9743-1130f57d77d8&#x60;, or one of the project&#39;s ProductUIDs. |
 
 ### Other Parameters
 
@@ -205,7 +205,7 @@ import (
 )
 
 func main() {
-	projectOrProductUID := "app:2606f411-dea6-44a0-9743-1130f57d77d8" // string |
+	projectOrProductUID := "app:2606f411-dea6-44a0-9743-1130f57d77d8" // string | ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
 	createFleetRequest := *openapiclient.NewCreateFleetRequest() // CreateFleetRequest | The new fleet's name and settings.
 
 	configuration := openapiclient.NewConfiguration()
@@ -222,10 +222,10 @@ func main() {
 
 ### Path Parameters
 
-| Name                    | Type                | Description                                                                 | Notes |
-| ----------------------- | ------------------- | --------------------------------------------------------------------------- | ----- |
-| **ctx**                 | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc. |
-| **projectOrProductUID** | **string**          |                                                                             |
+| Name                    | Type                | Description                                                                                                     | Notes |
+| ----------------------- | ------------------- | --------------------------------------------------------------------------------------------------------------- | ----- |
+| **ctx**                 | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.                                     |
+| **projectOrProductUID** | **string**          | ProjectUID, e.g. &#x60;app:2606f411-dea6-44a0-9743-1130f57d77d8&#x60;, or one of the project&#39;s ProductUIDs. |
 
 ### Other Parameters
 
@@ -272,7 +272,7 @@ import (
 )
 
 func main() {
-	projectOrProductUID := "app:2606f411-dea6-44a0-9743-1130f57d77d8" // string |
+	projectOrProductUID := "app:2606f411-dea6-44a0-9743-1130f57d77d8" // string | ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
 	createProductRequest := *openapiclient.NewCreateProductRequest("Label_example", "ProductUid_example") // CreateProductRequest | The new product's UID suffix, name and provisioning settings.
 
 	configuration := openapiclient.NewConfiguration()
@@ -289,10 +289,10 @@ func main() {
 
 ### Path Parameters
 
-| Name                    | Type                | Description                                                                 | Notes |
-| ----------------------- | ------------------- | --------------------------------------------------------------------------- | ----- |
-| **ctx**                 | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc. |
-| **projectOrProductUID** | **string**          |                                                                             |
+| Name                    | Type                | Description                                                                                                     | Notes |
+| ----------------------- | ------------------- | --------------------------------------------------------------------------------------------------------------- | ----- |
+| **ctx**                 | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.                                     |
+| **projectOrProductUID** | **string**          | ProjectUID, e.g. &#x60;app:2606f411-dea6-44a0-9743-1130f57d77d8&#x60;, or one of the project&#39;s ProductUIDs. |
 
 ### Other Parameters
 
@@ -399,7 +399,7 @@ import (
 )
 
 func main() {
-	projectOrProductUID := "app:2606f411-dea6-44a0-9743-1130f57d77d8" // string |
+	projectOrProductUID := "app:2606f411-dea6-44a0-9743-1130f57d77d8" // string | ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
 	createProjectSecretRequest := *openapiclient.NewCreateProjectSecretRequest("Name_example", "Value_example") // CreateProjectSecretRequest |
 
 	configuration := openapiclient.NewConfiguration()
@@ -416,10 +416,10 @@ func main() {
 
 ### Path Parameters
 
-| Name                    | Type                | Description                                                                 | Notes |
-| ----------------------- | ------------------- | --------------------------------------------------------------------------- | ----- |
-| **ctx**                 | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc. |
-| **projectOrProductUID** | **string**          |                                                                             |
+| Name                    | Type                | Description                                                                                                     | Notes |
+| ----------------------- | ------------------- | --------------------------------------------------------------------------------------------------------------- | ----- |
+| **ctx**                 | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.                                     |
+| **projectOrProductUID** | **string**          | ProjectUID, e.g. &#x60;app:2606f411-dea6-44a0-9743-1130f57d77d8&#x60;, or one of the project&#39;s ProductUIDs. |
 
 ### Other Parameters
 
@@ -466,8 +466,8 @@ import (
 )
 
 func main() {
-	projectOrProductUID := "app:2606f411-dea6-44a0-9743-1130f57d77d8" // string |
-	deviceUID := "dev:000000000000000" // string |
+	projectOrProductUID := "app:2606f411-dea6-44a0-9743-1130f57d77d8" // string | ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
+	deviceUID := "dev:000000000000000" // string | DeviceUID, e.g. `dev:864475040509284`. List with `GetDevices`.
 	deleteDeviceFromFleetsRequest := *openapiclient.NewDeleteDeviceFromFleetsRequest([]string{"FleetUids_example"}) // DeleteDeviceFromFleetsRequest | The fleets to remove the device from.
 
 	configuration := openapiclient.NewConfiguration()
@@ -484,11 +484,11 @@ func main() {
 
 ### Path Parameters
 
-| Name                    | Type                | Description                                                                 | Notes |
-| ----------------------- | ------------------- | --------------------------------------------------------------------------- | ----- |
-| **ctx**                 | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc. |
-| **projectOrProductUID** | **string**          |                                                                             |
-| **deviceUID**           | **string**          |                                                                             |
+| Name                    | Type                | Description                                                                                                     | Notes |
+| ----------------------- | ------------------- | --------------------------------------------------------------------------------------------------------------- | ----- |
+| **ctx**                 | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.                                     |
+| **projectOrProductUID** | **string**          | ProjectUID, e.g. &#x60;app:2606f411-dea6-44a0-9743-1130f57d77d8&#x60;, or one of the project&#39;s ProductUIDs. |
+| **deviceUID**           | **string**          | DeviceUID, e.g. &#x60;dev:864475040509284&#x60;. List with &#x60;GetDevices&#x60;.                              |
 
 ### Other Parameters
 
@@ -535,7 +535,7 @@ import (
 )
 
 func main() {
-	projectOrProductUID := "app:2606f411-dea6-44a0-9743-1130f57d77d8" // string |
+	projectOrProductUID := "app:2606f411-dea6-44a0-9743-1130f57d77d8" // string | ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
 	firmwareType := "firmwareType_example" // string |
 	filename := "filename_example" // string |
 
@@ -551,12 +551,12 @@ func main() {
 
 ### Path Parameters
 
-| Name                    | Type                | Description                                                                 | Notes |
-| ----------------------- | ------------------- | --------------------------------------------------------------------------- | ----- |
-| **ctx**                 | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc. |
-| **projectOrProductUID** | **string**          |                                                                             |
-| **firmwareType**        | **string**          |                                                                             |
-| **filename**            | **string**          |                                                                             |
+| Name                    | Type                | Description                                                                                                     | Notes |
+| ----------------------- | ------------------- | --------------------------------------------------------------------------------------------------------------- | ----- |
+| **ctx**                 | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.                                     |
+| **projectOrProductUID** | **string**          | ProjectUID, e.g. &#x60;app:2606f411-dea6-44a0-9743-1130f57d77d8&#x60;, or one of the project&#39;s ProductUIDs. |
+| **firmwareType**        | **string**          |                                                                                                                 |
+| **filename**            | **string**          |                                                                                                                 |
 
 ### Other Parameters
 
@@ -601,8 +601,8 @@ import (
 )
 
 func main() {
-	projectOrProductUID := "app:2606f411-dea6-44a0-9743-1130f57d77d8" // string |
-	fleetUID := "fleetUID_example" // string |
+	projectOrProductUID := "app:2606f411-dea6-44a0-9743-1130f57d77d8" // string | ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
+	fleetUID := "fleetUID_example" // string | FleetUID, e.g. `fleet:1042ddc5-3b2c-4cec-b1fb-d3040538094d`. List with `GetFleets`.
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -616,11 +616,11 @@ func main() {
 
 ### Path Parameters
 
-| Name                    | Type                | Description                                                                 | Notes |
-| ----------------------- | ------------------- | --------------------------------------------------------------------------- | ----- |
-| **ctx**                 | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc. |
-| **projectOrProductUID** | **string**          |                                                                             |
-| **fleetUID**            | **string**          |                                                                             |
+| Name                    | Type                | Description                                                                                                     | Notes |
+| ----------------------- | ------------------- | --------------------------------------------------------------------------------------------------------------- | ----- |
+| **ctx**                 | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.                                     |
+| **projectOrProductUID** | **string**          | ProjectUID, e.g. &#x60;app:2606f411-dea6-44a0-9743-1130f57d77d8&#x60;, or one of the project&#39;s ProductUIDs. |
+| **fleetUID**            | **string**          | FleetUID, e.g. &#x60;fleet:1042ddc5-3b2c-4cec-b1fb-d3040538094d&#x60;. List with &#x60;GetFleets&#x60;.         |
 
 ### Other Parameters
 
@@ -665,8 +665,8 @@ import (
 )
 
 func main() {
-	projectOrProductUID := "app:2606f411-dea6-44a0-9743-1130f57d77d8" // string |
-	fleetUID := "fleetUID_example" // string |
+	projectOrProductUID := "app:2606f411-dea6-44a0-9743-1130f57d77d8" // string | ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
+	fleetUID := "fleetUID_example" // string | FleetUID, e.g. `fleet:1042ddc5-3b2c-4cec-b1fb-d3040538094d`. List with `GetFleets`.
 	key := "key_example" // string | Name of the environment variable to delete.
 
 	configuration := openapiclient.NewConfiguration()
@@ -683,12 +683,12 @@ func main() {
 
 ### Path Parameters
 
-| Name                    | Type                | Description                                                                 | Notes |
-| ----------------------- | ------------------- | --------------------------------------------------------------------------- | ----- |
-| **ctx**                 | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc. |
-| **projectOrProductUID** | **string**          |                                                                             |
-| **fleetUID**            | **string**          |                                                                             |
-| **key**                 | **string**          | Name of the environment variable to delete.                                 |
+| Name                    | Type                | Description                                                                                                     | Notes |
+| ----------------------- | ------------------- | --------------------------------------------------------------------------------------------------------------- | ----- |
+| **ctx**                 | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.                                     |
+| **projectOrProductUID** | **string**          | ProjectUID, e.g. &#x60;app:2606f411-dea6-44a0-9743-1130f57d77d8&#x60;, or one of the project&#39;s ProductUIDs. |
+| **fleetUID**            | **string**          | FleetUID, e.g. &#x60;fleet:1042ddc5-3b2c-4cec-b1fb-d3040538094d&#x60;. List with &#x60;GetFleets&#x60;.         |
+| **key**                 | **string**          | Name of the environment variable to delete.                                                                     |
 
 ### Other Parameters
 
@@ -733,8 +733,8 @@ import (
 )
 
 func main() {
-	projectOrProductUID := "app:2606f411-dea6-44a0-9743-1130f57d77d8" // string |
-	productUID := "com.blues.bridge:sensors" // string |
+	projectOrProductUID := "app:2606f411-dea6-44a0-9743-1130f57d77d8" // string | ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
+	productUID := "com.blues.bridge:sensors" // string | ProductUID, e.g. `com.blues.bridge:sensors`. List with `GetProducts`.
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -748,11 +748,11 @@ func main() {
 
 ### Path Parameters
 
-| Name                    | Type                | Description                                                                 | Notes |
-| ----------------------- | ------------------- | --------------------------------------------------------------------------- | ----- |
-| **ctx**                 | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc. |
-| **projectOrProductUID** | **string**          |                                                                             |
-| **productUID**          | **string**          |                                                                             |
+| Name                    | Type                | Description                                                                                                     | Notes |
+| ----------------------- | ------------------- | --------------------------------------------------------------------------------------------------------------- | ----- |
+| **ctx**                 | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.                                     |
+| **projectOrProductUID** | **string**          | ProjectUID, e.g. &#x60;app:2606f411-dea6-44a0-9743-1130f57d77d8&#x60;, or one of the project&#39;s ProductUIDs. |
+| **productUID**          | **string**          | ProductUID, e.g. &#x60;com.blues.bridge:sensors&#x60;. List with &#x60;GetProducts&#x60;.                       |
 
 ### Other Parameters
 
@@ -797,7 +797,7 @@ import (
 )
 
 func main() {
-	projectOrProductUID := "app:2606f411-dea6-44a0-9743-1130f57d77d8" // string |
+	projectOrProductUID := "app:2606f411-dea6-44a0-9743-1130f57d77d8" // string | ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -811,10 +811,10 @@ func main() {
 
 ### Path Parameters
 
-| Name                    | Type                | Description                                                                 | Notes |
-| ----------------------- | ------------------- | --------------------------------------------------------------------------- | ----- |
-| **ctx**                 | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc. |
-| **projectOrProductUID** | **string**          |                                                                             |
+| Name                    | Type                | Description                                                                                                     | Notes |
+| ----------------------- | ------------------- | --------------------------------------------------------------------------------------------------------------- | ----- |
+| **ctx**                 | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.                                     |
+| **projectOrProductUID** | **string**          | ProjectUID, e.g. &#x60;app:2606f411-dea6-44a0-9743-1130f57d77d8&#x60;, or one of the project&#39;s ProductUIDs. |
 
 ### Other Parameters
 
@@ -859,7 +859,7 @@ import (
 )
 
 func main() {
-	projectOrProductUID := "app:2606f411-dea6-44a0-9743-1130f57d77d8" // string |
+	projectOrProductUID := "app:2606f411-dea6-44a0-9743-1130f57d77d8" // string | ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
 	key := "key_example" // string | Name of the environment variable to delete.
 
 	configuration := openapiclient.NewConfiguration()
@@ -876,11 +876,11 @@ func main() {
 
 ### Path Parameters
 
-| Name                    | Type                | Description                                                                 | Notes |
-| ----------------------- | ------------------- | --------------------------------------------------------------------------- | ----- |
-| **ctx**                 | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc. |
-| **projectOrProductUID** | **string**          |                                                                             |
-| **key**                 | **string**          | Name of the environment variable to delete.                                 |
+| Name                    | Type                | Description                                                                                                     | Notes |
+| ----------------------- | ------------------- | --------------------------------------------------------------------------------------------------------------- | ----- |
+| **ctx**                 | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.                                     |
+| **projectOrProductUID** | **string**          | ProjectUID, e.g. &#x60;app:2606f411-dea6-44a0-9743-1130f57d77d8&#x60;, or one of the project&#39;s ProductUIDs. |
+| **key**                 | **string**          | Name of the environment variable to delete.                                                                     |
 
 ### Other Parameters
 
@@ -925,7 +925,7 @@ import (
 )
 
 func main() {
-	projectOrProductUID := "app:2606f411-dea6-44a0-9743-1130f57d77d8" // string |
+	projectOrProductUID := "app:2606f411-dea6-44a0-9743-1130f57d77d8" // string | ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
 	secretName := "secretName_example" // string | Name of the secret, as listed by `GetProjectSecrets`.
 
 	configuration := openapiclient.NewConfiguration()
@@ -940,11 +940,11 @@ func main() {
 
 ### Path Parameters
 
-| Name                    | Type                | Description                                                                 | Notes |
-| ----------------------- | ------------------- | --------------------------------------------------------------------------- | ----- |
-| **ctx**                 | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc. |
-| **projectOrProductUID** | **string**          |                                                                             |
-| **secretName**          | **string**          | Name of the secret, as listed by &#x60;GetProjectSecrets&#x60;.             |
+| Name                    | Type                | Description                                                                                                     | Notes |
+| ----------------------- | ------------------- | --------------------------------------------------------------------------------------------------------------- | ----- |
+| **ctx**                 | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.                                     |
+| **projectOrProductUID** | **string**          | ProjectUID, e.g. &#x60;app:2606f411-dea6-44a0-9743-1130f57d77d8&#x60;, or one of the project&#39;s ProductUIDs. |
+| **secretName**          | **string**          | Name of the secret, as listed by &#x60;GetProjectSecrets&#x60;.                                                 |
 
 ### Other Parameters
 
@@ -989,7 +989,7 @@ import (
 )
 
 func main() {
-	projectOrProductUID := "app:2606f411-dea6-44a0-9743-1130f57d77d8" // string |
+	projectOrProductUID := "app:2606f411-dea6-44a0-9743-1130f57d77d8" // string | ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -1003,10 +1003,10 @@ func main() {
 
 ### Path Parameters
 
-| Name                    | Type                | Description                                                                 | Notes |
-| ----------------------- | ------------------- | --------------------------------------------------------------------------- | ----- |
-| **ctx**                 | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc. |
-| **projectOrProductUID** | **string**          |                                                                             |
+| Name                    | Type                | Description                                                                                                     | Notes |
+| ----------------------- | ------------------- | --------------------------------------------------------------------------------------------------------------- | ----- |
+| **ctx**                 | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.                                     |
+| **projectOrProductUID** | **string**          | ProjectUID, e.g. &#x60;app:2606f411-dea6-44a0-9743-1130f57d77d8&#x60;, or one of the project&#39;s ProductUIDs. |
 
 ### Other Parameters
 
@@ -1051,7 +1051,7 @@ import (
 )
 
 func main() {
-	projectOrProductUID := "app:2606f411-dea6-44a0-9743-1130f57d77d8" // string |
+	projectOrProductUID := "app:2606f411-dea6-44a0-9743-1130f57d77d8" // string | ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
 	firmwareType := "firmwareType_example" // string | Which firmware: `host` (the host microcontroller's) or `notecard`.
 	filename := "filename_example" // string |
 
@@ -1069,12 +1069,12 @@ func main() {
 
 ### Path Parameters
 
-| Name                    | Type                | Description                                                                                | Notes |
-| ----------------------- | ------------------- | ------------------------------------------------------------------------------------------ | ----- |
-| **ctx**                 | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.                |
-| **projectOrProductUID** | **string**          |                                                                                            |
-| **firmwareType**        | **string**          | Which firmware: &#x60;host&#x60; (the host microcontroller&#39;s) or &#x60;notecard&#x60;. |
-| **filename**            | **string**          |                                                                                            |
+| Name                    | Type                | Description                                                                                                     | Notes |
+| ----------------------- | ------------------- | --------------------------------------------------------------------------------------------------------------- | ----- |
+| **ctx**                 | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.                                     |
+| **projectOrProductUID** | **string**          | ProjectUID, e.g. &#x60;app:2606f411-dea6-44a0-9743-1130f57d77d8&#x60;, or one of the project&#39;s ProductUIDs. |
+| **firmwareType**        | **string**          | Which firmware: &#x60;host&#x60; (the host microcontroller&#39;s) or &#x60;notecard&#x60;.                      |
+| **filename**            | **string**          |                                                                                                                 |
 
 ### Other Parameters
 
@@ -1119,7 +1119,7 @@ import (
 )
 
 func main() {
-	projectOrProductUID := "app:2606f411-dea6-44a0-9743-1130f57d77d8" // string |
+	projectOrProductUID := "app:2606f411-dea6-44a0-9743-1130f57d77d8" // string | ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -1133,10 +1133,10 @@ func main() {
 
 ### Path Parameters
 
-| Name                    | Type                | Description                                                                 | Notes |
-| ----------------------- | ------------------- | --------------------------------------------------------------------------- | ----- |
-| **ctx**                 | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc. |
-| **projectOrProductUID** | **string**          |                                                                             |
+| Name                    | Type                | Description                                                                                                     | Notes |
+| ----------------------- | ------------------- | --------------------------------------------------------------------------------------------------------------- | ----- |
+| **ctx**                 | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.                                     |
+| **projectOrProductUID** | **string**          | ProjectUID, e.g. &#x60;app:2606f411-dea6-44a0-9743-1130f57d77d8&#x60;, or one of the project&#39;s ProductUIDs. |
 
 ### Other Parameters
 
@@ -1181,7 +1181,7 @@ import (
 )
 
 func main() {
-	projectOrProductUID := "app:2606f411-dea6-44a0-9743-1130f57d77d8" // string |
+	projectOrProductUID := "app:2606f411-dea6-44a0-9743-1130f57d77d8" // string | ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -1197,10 +1197,10 @@ func main() {
 
 ### Path Parameters
 
-| Name                    | Type                | Description                                                                 | Notes |
-| ----------------------- | ------------------- | --------------------------------------------------------------------------- | ----- |
-| **ctx**                 | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc. |
-| **projectOrProductUID** | **string**          |                                                                             |
+| Name                    | Type                | Description                                                                                                     | Notes |
+| ----------------------- | ------------------- | --------------------------------------------------------------------------------------------------------------- | ----- |
+| **ctx**                 | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.                                     |
+| **projectOrProductUID** | **string**          | ProjectUID, e.g. &#x60;app:2606f411-dea6-44a0-9743-1130f57d77d8&#x60;, or one of the project&#39;s ProductUIDs. |
 
 ### Other Parameters
 
@@ -1245,8 +1245,8 @@ import (
 )
 
 func main() {
-	projectOrProductUID := "app:2606f411-dea6-44a0-9743-1130f57d77d8" // string |
-	deviceUID := "dev:000000000000000" // string |
+	projectOrProductUID := "app:2606f411-dea6-44a0-9743-1130f57d77d8" // string | ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
+	deviceUID := "dev:000000000000000" // string | DeviceUID, e.g. `dev:864475040509284`. List with `GetDevices`.
 	firmwareType := "firmwareType_example" // string | Which firmware: `host` (the host microcontroller's) or `notecard`.
 
 	configuration := openapiclient.NewConfiguration()
@@ -1263,12 +1263,12 @@ func main() {
 
 ### Path Parameters
 
-| Name                    | Type                | Description                                                                                | Notes |
-| ----------------------- | ------------------- | ------------------------------------------------------------------------------------------ | ----- |
-| **ctx**                 | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.                |
-| **projectOrProductUID** | **string**          |                                                                                            |
-| **deviceUID**           | **string**          |                                                                                            |
-| **firmwareType**        | **string**          | Which firmware: &#x60;host&#x60; (the host microcontroller&#39;s) or &#x60;notecard&#x60;. |
+| Name                    | Type                | Description                                                                                                     | Notes |
+| ----------------------- | ------------------- | --------------------------------------------------------------------------------------------------------------- | ----- |
+| **ctx**                 | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.                                     |
+| **projectOrProductUID** | **string**          | ProjectUID, e.g. &#x60;app:2606f411-dea6-44a0-9743-1130f57d77d8&#x60;, or one of the project&#39;s ProductUIDs. |
+| **deviceUID**           | **string**          | DeviceUID, e.g. &#x60;dev:864475040509284&#x60;. List with &#x60;GetDevices&#x60;.                              |
+| **firmwareType**        | **string**          | Which firmware: &#x60;host&#x60; (the host microcontroller&#39;s) or &#x60;notecard&#x60;.                      |
 
 ### Other Parameters
 
@@ -1313,8 +1313,8 @@ import (
 )
 
 func main() {
-	projectOrProductUID := "app:2606f411-dea6-44a0-9743-1130f57d77d8" // string |
-	deviceUID := "dev:000000000000000" // string |
+	projectOrProductUID := "app:2606f411-dea6-44a0-9743-1130f57d77d8" // string | ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
+	deviceUID := "dev:000000000000000" // string | DeviceUID, e.g. `dev:864475040509284`. List with `GetDevices`.
 	firmwareType := "firmwareType_example" // string | Which firmware: `host` (the host microcontroller's) or `notecard`.
 
 	configuration := openapiclient.NewConfiguration()
@@ -1331,12 +1331,12 @@ func main() {
 
 ### Path Parameters
 
-| Name                    | Type                | Description                                                                                | Notes |
-| ----------------------- | ------------------- | ------------------------------------------------------------------------------------------ | ----- |
-| **ctx**                 | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.                |
-| **projectOrProductUID** | **string**          |                                                                                            |
-| **deviceUID**           | **string**          |                                                                                            |
-| **firmwareType**        | **string**          | Which firmware: &#x60;host&#x60; (the host microcontroller&#39;s) or &#x60;notecard&#x60;. |
+| Name                    | Type                | Description                                                                                                     | Notes |
+| ----------------------- | ------------------- | --------------------------------------------------------------------------------------------------------------- | ----- |
+| **ctx**                 | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.                                     |
+| **projectOrProductUID** | **string**          | ProjectUID, e.g. &#x60;app:2606f411-dea6-44a0-9743-1130f57d77d8&#x60;, or one of the project&#39;s ProductUIDs. |
+| **deviceUID**           | **string**          | DeviceUID, e.g. &#x60;dev:864475040509284&#x60;. List with &#x60;GetDevices&#x60;.                              |
+| **firmwareType**        | **string**          | Which firmware: &#x60;host&#x60; (the host microcontroller&#39;s) or &#x60;notecard&#x60;.                      |
 
 ### Other Parameters
 
@@ -1381,8 +1381,8 @@ import (
 )
 
 func main() {
-	projectOrProductUID := "app:2606f411-dea6-44a0-9743-1130f57d77d8" // string |
-	deviceUID := "dev:000000000000000" // string |
+	projectOrProductUID := "app:2606f411-dea6-44a0-9743-1130f57d77d8" // string | ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
+	deviceUID := "dev:000000000000000" // string | DeviceUID, e.g. `dev:864475040509284`. List with `GetDevices`.
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -1398,11 +1398,11 @@ func main() {
 
 ### Path Parameters
 
-| Name                    | Type                | Description                                                                 | Notes |
-| ----------------------- | ------------------- | --------------------------------------------------------------------------- | ----- |
-| **ctx**                 | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc. |
-| **projectOrProductUID** | **string**          |                                                                             |
-| **deviceUID**           | **string**          |                                                                             |
+| Name                    | Type                | Description                                                                                                     | Notes |
+| ----------------------- | ------------------- | --------------------------------------------------------------------------------------------------------------- | ----- |
+| **ctx**                 | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.                                     |
+| **projectOrProductUID** | **string**          | ProjectUID, e.g. &#x60;app:2606f411-dea6-44a0-9743-1130f57d77d8&#x60;, or one of the project&#39;s ProductUIDs. |
+| **deviceUID**           | **string**          | DeviceUID, e.g. &#x60;dev:864475040509284&#x60;. List with &#x60;GetDevices&#x60;.                              |
 
 ### Other Parameters
 
@@ -1447,22 +1447,22 @@ import (
 )
 
 func main() {
-	projectOrProductUID := "app:2606f411-dea6-44a0-9743-1130f57d77d8" // string |
+	projectOrProductUID := "app:2606f411-dea6-44a0-9743-1130f57d77d8" // string | ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
 	firmwareType := "firmwareType_example" // string | Which firmware: `host` (the host microcontroller's) or `notecard`.
-	pageSize := int32(56) // int32 |  (optional) (default to 1000)
-	pageNum := int32(56) // int32 |  (optional) (default to 1)
-	cursor := "cursor_example" // string | If supplied, results are returned in ascending order of modification time. A cursor is a timestamp: Unix epoch microseconds (UTC), optionally followed by `.N`. To start at a time, pass the bare microsecond value (inclusive; e.g. now minus 30 days); 0 starts from the beginning. To resume, pass next_cursor (or X-Next-Cursor) back unchanged; `.N` is the serial of the last row read at that microsecond, so nothing repeats or is skipped.  (optional)
-	sortBy := "sortBy_example" // string |  (optional) (default to "captured")
-	sortOrder := "sortOrder_example" // string |  (optional) (default to "asc")
-	deviceUID := []string{"Inner_example"} // []string | A DeviceUID. (optional)
-	tag := []string{"Inner_example"} // []string | Tag filter. Matches the whole tag, case-insensitive. Use `*` as a wildcard and `\\*` to match a literal `*`; all other characters, including `%` and `_`, match literally. For example, `51*` matches tags starting with `51`. (optional)
-	serialNumber := []string{"Inner_example"} // []string | Serial number filter. Matches any value containing the filter text. Use `*` as a wildcard and `\\*` to match a literal `*`; all other characters, including `%` and `_`, match literally. (optional)
-	fleetUID := "fleetUID_example" // string |  (optional)
-	notecardFirmware := []string{"Inner_example"} // []string | Firmware version filter. Matches any value containing the filter text. Use `*` as a wildcard and `\\*` to match a literal `*`; all other characters, including `%` and `_`, match literally. (optional)
-	location := []string{"Inner_example"} // []string | Location filter. Matches any value containing the filter text. Use `*` as a wildcard and `\\*` to match a literal `*`; all other characters, including `%` and `_`, match literally. (optional)
-	hostFirmware := []string{"Inner_example"} // []string | Host firmware filter. Matches any value containing the filter text. Use `*` as a wildcard and `\\*` to match a literal `*`; all other characters, including `%` and `_`, match literally. (optional)
-	productUID := []string{"Inner_example"} // []string | ProductUID filter. Matches any value containing the filter text, case-insensitive. Use `*` as a wildcard and `\\*` to match a literal `*`; all other characters, including `%` and `_`, match literally. (optional)
-	sku := []string{"Inner_example"} // []string | SKU filter. Matches any value containing the filter text. Use `*` as a wildcard and `\\*` to match a literal `*`; all other characters, including `%` and `_`, match literally. (optional)
+	pageSize := int32(56) // int32 | How many results to return per page. (optional) (default to 1000)
+	pageNum := int32(56) // int32 | Page number, starting at 1. Can't be combined with `cursor`. (optional) (default to 1)
+	cursor := "cursor_example" // string | Read in ascending modification order. Start with `0` for the beginning, or a Unix time in microseconds (inclusive), e.g. now minus 30 days. To resume, pass back `next_cursor` or `X-Next-Cursor` unchanged; its `.N` suffix ensures no row repeats or is skipped. (optional)
+	sortBy := "sortBy_example" // string | Field to sort results by. (optional) (default to "captured")
+	sortOrder := "sortOrder_example" // string | Sort direction: `asc` or `desc`. (optional) (default to "asc")
+	deviceUID := []string{"Inner_example"} // []string | DeviceUIDs to filter by. Device and DFU calls match substrings, any case. (optional)
+	tag := []string{"Inner_example"} // []string | Whole tag, any case. `*` is a wildcard and `\\*` a literal `*`; `%` and `_` are literal. (optional)
+	serialNumber := []string{"Inner_example"} // []string | Serial number substring. `*` is a wildcard and `\\*` a literal `*`; `%` and `_` are literal. (optional)
+	fleetUID := "fleetUID_example" // string | Limit results to this fleet (FleetUID). (optional)
+	notecardFirmware := []string{"Inner_example"} // []string | Notecard firmware substring. `*` is a wildcard and `\\*` a literal `*`; `%` and `_` are literal. (optional)
+	location := []string{"Inner_example"} // []string | Location substring. `*` is a wildcard and `\\*` a literal `*`; `%` and `_` are literal. (optional)
+	hostFirmware := []string{"Inner_example"} // []string | Host firmware version substring. `*` is a wildcard and `\\*` a literal `*`; `%` and `_` are literal. (optional)
+	productUID := []string{"Inner_example"} // []string | ProductUID substring, any case. `*` is a wildcard and `\\*` a literal `*`; `%` and `_` are literal. (optional)
+	sku := []string{"Inner_example"} // []string | SKU substring. `*` is a wildcard and `\\*` a literal `*`; `%` and `_` are literal. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -1478,11 +1478,11 @@ func main() {
 
 ### Path Parameters
 
-| Name                    | Type                | Description                                                                                | Notes |
-| ----------------------- | ------------------- | ------------------------------------------------------------------------------------------ | ----- |
-| **ctx**                 | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.                |
-| **projectOrProductUID** | **string**          |                                                                                            |
-| **firmwareType**        | **string**          | Which firmware: &#x60;host&#x60; (the host microcontroller&#39;s) or &#x60;notecard&#x60;. |
+| Name                    | Type                | Description                                                                                                     | Notes |
+| ----------------------- | ------------------- | --------------------------------------------------------------------------------------------------------------- | ----- |
+| **ctx**                 | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.                                     |
+| **projectOrProductUID** | **string**          | ProjectUID, e.g. &#x60;app:2606f411-dea6-44a0-9743-1130f57d77d8&#x60;, or one of the project&#39;s ProductUIDs. |
+| **firmwareType**        | **string**          | Which firmware: &#x60;host&#x60; (the host microcontroller&#39;s) or &#x60;notecard&#x60;.                      |
 
 ### Other Parameters
 
@@ -1491,20 +1491,20 @@ Other parameters are passed through a pointer to a apiGetDevicesDfuHistoryReques
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 
-**pageSize** | **int32** | | [default to 1000]
-**pageNum** | **int32** | | [default to 1]
-**cursor** | **string** | If supplied, results are returned in ascending order of modification time. A cursor is a timestamp: Unix epoch microseconds (UTC), optionally followed by &#x60;.N&#x60;. To start at a time, pass the bare microsecond value (inclusive; e.g. now minus 30 days); 0 starts from the beginning. To resume, pass next_cursor (or X-Next-Cursor) back unchanged; &#x60;.N&#x60; is the serial of the last row read at that microsecond, so nothing repeats or is skipped. |
-**sortBy** | **string** | | [default to &quot;captured&quot;]
-**sortOrder** | **string** | | [default to &quot;asc&quot;]
-**deviceUID** | **[]string** | A DeviceUID. |
-**tag** | **[]string** | Tag filter. Matches the whole tag, case-insensitive. Use &#x60;_&#x60; as a wildcard and &#x60;\\_&#x60; to match a literal &#x60;_&#x60;; all other characters, including &#x60;%&#x60; and &#x60;\_&#x60;, match literally. For example, &#x60;51_&#x60; matches tags starting with &#x60;51&#x60;. |
-**serialNumber** | **[]string** | Serial number filter. Matches any value containing the filter text. Use &#x60;_&#x60; as a wildcard and &#x60;\\_&#x60; to match a literal &#x60;_&#x60;; all other characters, including &#x60;%&#x60; and &#x60;\_&#x60;, match literally. |
-**fleetUID** | **string** | |
-**notecardFirmware** | **[]string** | Firmware version filter. Matches any value containing the filter text. Use &#x60;_&#x60; as a wildcard and &#x60;\\_&#x60; to match a literal &#x60;_&#x60;; all other characters, including &#x60;%&#x60; and &#x60;_&#x60;, match literally. |
-**location** | **[]string** | Location filter. Matches any value containing the filter text. Use &#x60;*&#x60; as a wildcard and &#x60;\\*&#x60; to match a literal &#x60;\*&#x60;; all other characters, including &#x60;%&#x60; and &#x60;_&#x60;, match literally. |
-**hostFirmware** | **[]string** | Host firmware filter. Matches any value containing the filter text. Use &#x60;_&#x60; as a wildcard and &#x60;\\_&#x60; to match a literal &#x60;_&#x60;; all other characters, including &#x60;%&#x60; and &#x60;\_&#x60;, match literally. |
-**productUID** | **[]string** | ProductUID filter. Matches any value containing the filter text, case-insensitive. Use &#x60;_&#x60; as a wildcard and &#x60;\\_&#x60; to match a literal &#x60;_&#x60;; all other characters, including &#x60;%&#x60; and &#x60;_&#x60;, match literally. |
-**sku** | **[]string** | SKU filter. Matches any value containing the filter text. Use &#x60;*&#x60; as a wildcard and &#x60;\\*&#x60; to match a literal &#x60;\*&#x60;; all other characters, including &#x60;%&#x60; and &#x60;_&#x60;, match literally. |
+**pageSize** | **int32** | How many results to return per page. | [default to 1000]
+**pageNum** | **int32** | Page number, starting at 1. Can&#39;t be combined with &#x60;cursor&#x60;. | [default to 1]
+**cursor** | **string** | Read in ascending modification order. Start with &#x60;0&#x60; for the beginning, or a Unix time in microseconds (inclusive), e.g. now minus 30 days. To resume, pass back &#x60;next_cursor&#x60; or &#x60;X-Next-Cursor&#x60; unchanged; its &#x60;.N&#x60; suffix ensures no row repeats or is skipped. |
+**sortBy** | **string** | Field to sort results by. | [default to &quot;captured&quot;]
+**sortOrder** | **string** | Sort direction: &#x60;asc&#x60; or &#x60;desc&#x60;. | [default to &quot;asc&quot;]
+**deviceUID** | **[]string** | DeviceUIDs to filter by. Device and DFU calls match substrings, any case. |
+**tag** | **[]string** | Whole tag, any case. &#x60;_&#x60; is a wildcard and &#x60;\\_&#x60; a literal &#x60;_&#x60;; &#x60;%&#x60; and &#x60;\_&#x60; are literal. |
+**serialNumber** | **[]string** | Serial number substring. &#x60;_&#x60; is a wildcard and &#x60;\\_&#x60; a literal &#x60;_&#x60;; &#x60;%&#x60; and &#x60;_&#x60; are literal. |
+**fleetUID** | **string** | Limit results to this fleet (FleetUID). |
+**notecardFirmware** | **[]string** | Notecard firmware substring. &#x60;*&#x60; is a wildcard and &#x60;\\*&#x60; a literal &#x60;\*&#x60;; &#x60;%&#x60; and &#x60;_&#x60; are literal. |
+**location** | **[]string** | Location substring. &#x60;_&#x60; is a wildcard and &#x60;\\_&#x60; a literal &#x60;_&#x60;; &#x60;%&#x60; and &#x60;\_&#x60; are literal. |
+**hostFirmware** | **[]string** | Host firmware version substring. &#x60;_&#x60; is a wildcard and &#x60;\\_&#x60; a literal &#x60;_&#x60;; &#x60;%&#x60; and &#x60;_&#x60; are literal. |
+**productUID** | **[]string** | ProductUID substring, any case. &#x60;*&#x60; is a wildcard and &#x60;\\*&#x60; a literal &#x60;\*&#x60;; &#x60;%&#x60; and &#x60;_&#x60; are literal. |
+**sku** | **[]string** | SKU substring. &#x60;_&#x60; is a wildcard and &#x60;\\_&#x60; a literal &#x60;*&#x60;; &#x60;%&#x60; and &#x60;_&#x60; are literal. |
 
 ### Return type
 
@@ -1542,22 +1542,22 @@ import (
 )
 
 func main() {
-	projectOrProductUID := "app:2606f411-dea6-44a0-9743-1130f57d77d8" // string |
+	projectOrProductUID := "app:2606f411-dea6-44a0-9743-1130f57d77d8" // string | ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
 	firmwareType := "firmwareType_example" // string | Which firmware: `host` (the host microcontroller's) or `notecard`.
-	pageSize := int32(56) // int32 |  (optional) (default to 1000)
-	pageNum := int32(56) // int32 |  (optional) (default to 1)
-	cursor := "cursor_example" // string | If supplied, results are returned in ascending order of modification time. A cursor is a timestamp: Unix epoch microseconds (UTC), optionally followed by `.N`. To start at a time, pass the bare microsecond value (inclusive; e.g. now minus 30 days); 0 starts from the beginning. To resume, pass next_cursor (or X-Next-Cursor) back unchanged; `.N` is the serial of the last row read at that microsecond, so nothing repeats or is skipped.  (optional)
-	sortBy := "sortBy_example" // string |  (optional) (default to "captured")
-	sortOrder := "sortOrder_example" // string |  (optional) (default to "asc")
-	deviceUID := []string{"Inner_example"} // []string | A DeviceUID. (optional)
-	tag := []string{"Inner_example"} // []string | Tag filter. Matches the whole tag, case-insensitive. Use `*` as a wildcard and `\\*` to match a literal `*`; all other characters, including `%` and `_`, match literally. For example, `51*` matches tags starting with `51`. (optional)
-	serialNumber := []string{"Inner_example"} // []string | Serial number filter. Matches any value containing the filter text. Use `*` as a wildcard and `\\*` to match a literal `*`; all other characters, including `%` and `_`, match literally. (optional)
-	fleetUID := "fleetUID_example" // string |  (optional)
-	notecardFirmware := []string{"Inner_example"} // []string | Firmware version filter. Matches any value containing the filter text. Use `*` as a wildcard and `\\*` to match a literal `*`; all other characters, including `%` and `_`, match literally. (optional)
-	location := []string{"Inner_example"} // []string | Location filter. Matches any value containing the filter text. Use `*` as a wildcard and `\\*` to match a literal `*`; all other characters, including `%` and `_`, match literally. (optional)
-	hostFirmware := []string{"Inner_example"} // []string | Host firmware filter. Matches any value containing the filter text. Use `*` as a wildcard and `\\*` to match a literal `*`; all other characters, including `%` and `_`, match literally. (optional)
-	productUID := []string{"Inner_example"} // []string | ProductUID filter. Matches any value containing the filter text, case-insensitive. Use `*` as a wildcard and `\\*` to match a literal `*`; all other characters, including `%` and `_`, match literally. (optional)
-	sku := []string{"Inner_example"} // []string | SKU filter. Matches any value containing the filter text. Use `*` as a wildcard and `\\*` to match a literal `*`; all other characters, including `%` and `_`, match literally. (optional)
+	pageSize := int32(56) // int32 | How many results to return per page. (optional) (default to 1000)
+	pageNum := int32(56) // int32 | Page number, starting at 1. Can't be combined with `cursor`. (optional) (default to 1)
+	cursor := "cursor_example" // string | Read in ascending modification order. Start with `0` for the beginning, or a Unix time in microseconds (inclusive), e.g. now minus 30 days. To resume, pass back `next_cursor` or `X-Next-Cursor` unchanged; its `.N` suffix ensures no row repeats or is skipped. (optional)
+	sortBy := "sortBy_example" // string | Field to sort results by. (optional) (default to "captured")
+	sortOrder := "sortOrder_example" // string | Sort direction: `asc` or `desc`. (optional) (default to "asc")
+	deviceUID := []string{"Inner_example"} // []string | DeviceUIDs to filter by. Device and DFU calls match substrings, any case. (optional)
+	tag := []string{"Inner_example"} // []string | Whole tag, any case. `*` is a wildcard and `\\*` a literal `*`; `%` and `_` are literal. (optional)
+	serialNumber := []string{"Inner_example"} // []string | Serial number substring. `*` is a wildcard and `\\*` a literal `*`; `%` and `_` are literal. (optional)
+	fleetUID := "fleetUID_example" // string | Limit results to this fleet (FleetUID). (optional)
+	notecardFirmware := []string{"Inner_example"} // []string | Notecard firmware substring. `*` is a wildcard and `\\*` a literal `*`; `%` and `_` are literal. (optional)
+	location := []string{"Inner_example"} // []string | Location substring. `*` is a wildcard and `\\*` a literal `*`; `%` and `_` are literal. (optional)
+	hostFirmware := []string{"Inner_example"} // []string | Host firmware version substring. `*` is a wildcard and `\\*` a literal `*`; `%` and `_` are literal. (optional)
+	productUID := []string{"Inner_example"} // []string | ProductUID substring, any case. `*` is a wildcard and `\\*` a literal `*`; `%` and `_` are literal. (optional)
+	sku := []string{"Inner_example"} // []string | SKU substring. `*` is a wildcard and `\\*` a literal `*`; `%` and `_` are literal. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -1573,11 +1573,11 @@ func main() {
 
 ### Path Parameters
 
-| Name                    | Type                | Description                                                                                | Notes |
-| ----------------------- | ------------------- | ------------------------------------------------------------------------------------------ | ----- |
-| **ctx**                 | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.                |
-| **projectOrProductUID** | **string**          |                                                                                            |
-| **firmwareType**        | **string**          | Which firmware: &#x60;host&#x60; (the host microcontroller&#39;s) or &#x60;notecard&#x60;. |
+| Name                    | Type                | Description                                                                                                     | Notes |
+| ----------------------- | ------------------- | --------------------------------------------------------------------------------------------------------------- | ----- |
+| **ctx**                 | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.                                     |
+| **projectOrProductUID** | **string**          | ProjectUID, e.g. &#x60;app:2606f411-dea6-44a0-9743-1130f57d77d8&#x60;, or one of the project&#39;s ProductUIDs. |
+| **firmwareType**        | **string**          | Which firmware: &#x60;host&#x60; (the host microcontroller&#39;s) or &#x60;notecard&#x60;.                      |
 
 ### Other Parameters
 
@@ -1586,20 +1586,20 @@ Other parameters are passed through a pointer to a apiGetDevicesDfuStatusRequest
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 
-**pageSize** | **int32** | | [default to 1000]
-**pageNum** | **int32** | | [default to 1]
-**cursor** | **string** | If supplied, results are returned in ascending order of modification time. A cursor is a timestamp: Unix epoch microseconds (UTC), optionally followed by &#x60;.N&#x60;. To start at a time, pass the bare microsecond value (inclusive; e.g. now minus 30 days); 0 starts from the beginning. To resume, pass next_cursor (or X-Next-Cursor) back unchanged; &#x60;.N&#x60; is the serial of the last row read at that microsecond, so nothing repeats or is skipped. |
-**sortBy** | **string** | | [default to &quot;captured&quot;]
-**sortOrder** | **string** | | [default to &quot;asc&quot;]
-**deviceUID** | **[]string** | A DeviceUID. |
-**tag** | **[]string** | Tag filter. Matches the whole tag, case-insensitive. Use &#x60;_&#x60; as a wildcard and &#x60;\\_&#x60; to match a literal &#x60;_&#x60;; all other characters, including &#x60;%&#x60; and &#x60;\_&#x60;, match literally. For example, &#x60;51_&#x60; matches tags starting with &#x60;51&#x60;. |
-**serialNumber** | **[]string** | Serial number filter. Matches any value containing the filter text. Use &#x60;_&#x60; as a wildcard and &#x60;\\_&#x60; to match a literal &#x60;_&#x60;; all other characters, including &#x60;%&#x60; and &#x60;\_&#x60;, match literally. |
-**fleetUID** | **string** | |
-**notecardFirmware** | **[]string** | Firmware version filter. Matches any value containing the filter text. Use &#x60;_&#x60; as a wildcard and &#x60;\\_&#x60; to match a literal &#x60;_&#x60;; all other characters, including &#x60;%&#x60; and &#x60;_&#x60;, match literally. |
-**location** | **[]string** | Location filter. Matches any value containing the filter text. Use &#x60;*&#x60; as a wildcard and &#x60;\\*&#x60; to match a literal &#x60;\*&#x60;; all other characters, including &#x60;%&#x60; and &#x60;_&#x60;, match literally. |
-**hostFirmware** | **[]string** | Host firmware filter. Matches any value containing the filter text. Use &#x60;_&#x60; as a wildcard and &#x60;\\_&#x60; to match a literal &#x60;_&#x60;; all other characters, including &#x60;%&#x60; and &#x60;\_&#x60;, match literally. |
-**productUID** | **[]string** | ProductUID filter. Matches any value containing the filter text, case-insensitive. Use &#x60;_&#x60; as a wildcard and &#x60;\\_&#x60; to match a literal &#x60;_&#x60;; all other characters, including &#x60;%&#x60; and &#x60;_&#x60;, match literally. |
-**sku** | **[]string** | SKU filter. Matches any value containing the filter text. Use &#x60;*&#x60; as a wildcard and &#x60;\\*&#x60; to match a literal &#x60;\*&#x60;; all other characters, including &#x60;%&#x60; and &#x60;_&#x60;, match literally. |
+**pageSize** | **int32** | How many results to return per page. | [default to 1000]
+**pageNum** | **int32** | Page number, starting at 1. Can&#39;t be combined with &#x60;cursor&#x60;. | [default to 1]
+**cursor** | **string** | Read in ascending modification order. Start with &#x60;0&#x60; for the beginning, or a Unix time in microseconds (inclusive), e.g. now minus 30 days. To resume, pass back &#x60;next_cursor&#x60; or &#x60;X-Next-Cursor&#x60; unchanged; its &#x60;.N&#x60; suffix ensures no row repeats or is skipped. |
+**sortBy** | **string** | Field to sort results by. | [default to &quot;captured&quot;]
+**sortOrder** | **string** | Sort direction: &#x60;asc&#x60; or &#x60;desc&#x60;. | [default to &quot;asc&quot;]
+**deviceUID** | **[]string** | DeviceUIDs to filter by. Device and DFU calls match substrings, any case. |
+**tag** | **[]string** | Whole tag, any case. &#x60;_&#x60; is a wildcard and &#x60;\\_&#x60; a literal &#x60;_&#x60;; &#x60;%&#x60; and &#x60;\_&#x60; are literal. |
+**serialNumber** | **[]string** | Serial number substring. &#x60;_&#x60; is a wildcard and &#x60;\\_&#x60; a literal &#x60;_&#x60;; &#x60;%&#x60; and &#x60;_&#x60; are literal. |
+**fleetUID** | **string** | Limit results to this fleet (FleetUID). |
+**notecardFirmware** | **[]string** | Notecard firmware substring. &#x60;*&#x60; is a wildcard and &#x60;\\*&#x60; a literal &#x60;\*&#x60;; &#x60;%&#x60; and &#x60;_&#x60; are literal. |
+**location** | **[]string** | Location substring. &#x60;_&#x60; is a wildcard and &#x60;\\_&#x60; a literal &#x60;_&#x60;; &#x60;%&#x60; and &#x60;\_&#x60; are literal. |
+**hostFirmware** | **[]string** | Host firmware version substring. &#x60;_&#x60; is a wildcard and &#x60;\\_&#x60; a literal &#x60;_&#x60;; &#x60;%&#x60; and &#x60;_&#x60; are literal. |
+**productUID** | **[]string** | ProductUID substring, any case. &#x60;*&#x60; is a wildcard and &#x60;\\*&#x60; a literal &#x60;\*&#x60;; &#x60;%&#x60; and &#x60;_&#x60; are literal. |
+**sku** | **[]string** | SKU substring. &#x60;_&#x60; is a wildcard and &#x60;\\_&#x60; a literal &#x60;*&#x60;; &#x60;%&#x60; and &#x60;_&#x60; are literal. |
 
 ### Return type
 
@@ -1637,7 +1637,7 @@ import (
 )
 
 func main() {
-	projectOrProductUID := "app:2606f411-dea6-44a0-9743-1130f57d77d8" // string |
+	projectOrProductUID := "app:2606f411-dea6-44a0-9743-1130f57d77d8" // string | ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
 	product := "product_example" // string | Only firmware whose product contains this text. (optional)
 	firmwareType := "firmwareType_example" // string | Only list `host` or `notecard` firmware. Omit for both. (optional)
 	version := "version_example" // string | Only firmware whose version contains this text. (optional)
@@ -1662,10 +1662,10 @@ func main() {
 
 ### Path Parameters
 
-| Name                    | Type                | Description                                                                 | Notes |
-| ----------------------- | ------------------- | --------------------------------------------------------------------------- | ----- |
-| **ctx**                 | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc. |
-| **projectOrProductUID** | **string**          |                                                                             |
+| Name                    | Type                | Description                                                                                                     | Notes |
+| ----------------------- | ------------------- | --------------------------------------------------------------------------------------------------------------- | ----- |
+| **ctx**                 | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.                                     |
+| **projectOrProductUID** | **string**          | ProjectUID, e.g. &#x60;app:2606f411-dea6-44a0-9743-1130f57d77d8&#x60;, or one of the project&#39;s ProductUIDs. |
 
 ### Other Parameters
 
@@ -1720,8 +1720,8 @@ import (
 )
 
 func main() {
-	projectOrProductUID := "app:2606f411-dea6-44a0-9743-1130f57d77d8" // string |
-	fleetUID := "fleetUID_example" // string |
+	projectOrProductUID := "app:2606f411-dea6-44a0-9743-1130f57d77d8" // string | ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
+	fleetUID := "fleetUID_example" // string | FleetUID, e.g. `fleet:1042ddc5-3b2c-4cec-b1fb-d3040538094d`. List with `GetFleets`.
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -1737,11 +1737,11 @@ func main() {
 
 ### Path Parameters
 
-| Name                    | Type                | Description                                                                 | Notes |
-| ----------------------- | ------------------- | --------------------------------------------------------------------------- | ----- |
-| **ctx**                 | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc. |
-| **projectOrProductUID** | **string**          |                                                                             |
-| **fleetUID**            | **string**          |                                                                             |
+| Name                    | Type                | Description                                                                                                     | Notes |
+| ----------------------- | ------------------- | --------------------------------------------------------------------------------------------------------------- | ----- |
+| **ctx**                 | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.                                     |
+| **projectOrProductUID** | **string**          | ProjectUID, e.g. &#x60;app:2606f411-dea6-44a0-9743-1130f57d77d8&#x60;, or one of the project&#39;s ProductUIDs. |
+| **fleetUID**            | **string**          | FleetUID, e.g. &#x60;fleet:1042ddc5-3b2c-4cec-b1fb-d3040538094d&#x60;. List with &#x60;GetFleets&#x60;.         |
 
 ### Other Parameters
 
@@ -1786,8 +1786,8 @@ import (
 )
 
 func main() {
-	projectOrProductUID := "app:2606f411-dea6-44a0-9743-1130f57d77d8" // string |
-	fleetUID := "fleetUID_example" // string |
+	projectOrProductUID := "app:2606f411-dea6-44a0-9743-1130f57d77d8" // string | ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
+	fleetUID := "fleetUID_example" // string | FleetUID, e.g. `fleet:1042ddc5-3b2c-4cec-b1fb-d3040538094d`. List with `GetFleets`.
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -1803,11 +1803,11 @@ func main() {
 
 ### Path Parameters
 
-| Name                    | Type                | Description                                                                 | Notes |
-| ----------------------- | ------------------- | --------------------------------------------------------------------------- | ----- |
-| **ctx**                 | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc. |
-| **projectOrProductUID** | **string**          |                                                                             |
-| **fleetUID**            | **string**          |                                                                             |
+| Name                    | Type                | Description                                                                                                     | Notes |
+| ----------------------- | ------------------- | --------------------------------------------------------------------------------------------------------------- | ----- |
+| **ctx**                 | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.                                     |
+| **projectOrProductUID** | **string**          | ProjectUID, e.g. &#x60;app:2606f411-dea6-44a0-9743-1130f57d77d8&#x60;, or one of the project&#39;s ProductUIDs. |
+| **fleetUID**            | **string**          | FleetUID, e.g. &#x60;fleet:1042ddc5-3b2c-4cec-b1fb-d3040538094d&#x60;. List with &#x60;GetFleets&#x60;.         |
 
 ### Other Parameters
 
@@ -1852,8 +1852,8 @@ import (
 )
 
 func main() {
-	projectOrProductUID := "app:2606f411-dea6-44a0-9743-1130f57d77d8" // string |
-	fleetUID := "fleetUID_example" // string |
+	projectOrProductUID := "app:2606f411-dea6-44a0-9743-1130f57d77d8" // string | ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
+	fleetUID := "fleetUID_example" // string | FleetUID, e.g. `fleet:1042ddc5-3b2c-4cec-b1fb-d3040538094d`. List with `GetFleets`.
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -1869,11 +1869,11 @@ func main() {
 
 ### Path Parameters
 
-| Name                    | Type                | Description                                                                 | Notes |
-| ----------------------- | ------------------- | --------------------------------------------------------------------------- | ----- |
-| **ctx**                 | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc. |
-| **projectOrProductUID** | **string**          |                                                                             |
-| **fleetUID**            | **string**          |                                                                             |
+| Name                    | Type                | Description                                                                                                     | Notes |
+| ----------------------- | ------------------- | --------------------------------------------------------------------------------------------------------------- | ----- |
+| **ctx**                 | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.                                     |
+| **projectOrProductUID** | **string**          | ProjectUID, e.g. &#x60;app:2606f411-dea6-44a0-9743-1130f57d77d8&#x60;, or one of the project&#39;s ProductUIDs. |
+| **fleetUID**            | **string**          | FleetUID, e.g. &#x60;fleet:1042ddc5-3b2c-4cec-b1fb-d3040538094d&#x60;. List with &#x60;GetFleets&#x60;.         |
 
 ### Other Parameters
 
@@ -1918,7 +1918,7 @@ import (
 )
 
 func main() {
-	projectOrProductUID := "app:2606f411-dea6-44a0-9743-1130f57d77d8" // string |
+	projectOrProductUID := "app:2606f411-dea6-44a0-9743-1130f57d77d8" // string | ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -1934,10 +1934,10 @@ func main() {
 
 ### Path Parameters
 
-| Name                    | Type                | Description                                                                 | Notes |
-| ----------------------- | ------------------- | --------------------------------------------------------------------------- | ----- |
-| **ctx**                 | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc. |
-| **projectOrProductUID** | **string**          |                                                                             |
+| Name                    | Type                | Description                                                                                                     | Notes |
+| ----------------------- | ------------------- | --------------------------------------------------------------------------------------------------------------- | ----- |
+| **ctx**                 | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.                                     |
+| **projectOrProductUID** | **string**          | ProjectUID, e.g. &#x60;app:2606f411-dea6-44a0-9743-1130f57d77d8&#x60;, or one of the project&#39;s ProductUIDs. |
 
 ### Other Parameters
 
@@ -1982,7 +1982,7 @@ import (
 )
 
 func main() {
-	projectOrProductUID := "app:2606f411-dea6-44a0-9743-1130f57d77d8" // string |
+	projectOrProductUID := "app:2606f411-dea6-44a0-9743-1130f57d77d8" // string | ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -1998,10 +1998,10 @@ func main() {
 
 ### Path Parameters
 
-| Name                    | Type                | Description                                                                 | Notes |
-| ----------------------- | ------------------- | --------------------------------------------------------------------------- | ----- |
-| **ctx**                 | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc. |
-| **projectOrProductUID** | **string**          |                                                                             |
+| Name                    | Type                | Description                                                                                                     | Notes |
+| ----------------------- | ------------------- | --------------------------------------------------------------------------------------------------------------- | ----- |
+| **ctx**                 | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.                                     |
+| **projectOrProductUID** | **string**          | ProjectUID, e.g. &#x60;app:2606f411-dea6-44a0-9743-1130f57d77d8&#x60;, or one of the project&#39;s ProductUIDs. |
 
 ### Other Parameters
 
@@ -2046,7 +2046,7 @@ import (
 )
 
 func main() {
-	projectOrProductUID := "app:2606f411-dea6-44a0-9743-1130f57d77d8" // string |
+	projectOrProductUID := "app:2606f411-dea6-44a0-9743-1130f57d77d8" // string | ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -2062,10 +2062,10 @@ func main() {
 
 ### Path Parameters
 
-| Name                    | Type                | Description                                                                 | Notes |
-| ----------------------- | ------------------- | --------------------------------------------------------------------------- | ----- |
-| **ctx**                 | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc. |
-| **projectOrProductUID** | **string**          |                                                                             |
+| Name                    | Type                | Description                                                                                                     | Notes |
+| ----------------------- | ------------------- | --------------------------------------------------------------------------------------------------------------- | ----- |
+| **ctx**                 | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.                                     |
+| **projectOrProductUID** | **string**          | ProjectUID, e.g. &#x60;app:2606f411-dea6-44a0-9743-1130f57d77d8&#x60;, or one of the project&#39;s ProductUIDs. |
 
 ### Other Parameters
 
@@ -2110,7 +2110,7 @@ import (
 )
 
 func main() {
-	projectOrProductUID := "app:2606f411-dea6-44a0-9743-1130f57d77d8" // string |
+	projectOrProductUID := "app:2606f411-dea6-44a0-9743-1130f57d77d8" // string | ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -2126,10 +2126,10 @@ func main() {
 
 ### Path Parameters
 
-| Name                    | Type                | Description                                                                 | Notes |
-| ----------------------- | ------------------- | --------------------------------------------------------------------------- | ----- |
-| **ctx**                 | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc. |
-| **projectOrProductUID** | **string**          |                                                                             |
+| Name                    | Type                | Description                                                                                                     | Notes |
+| ----------------------- | ------------------- | --------------------------------------------------------------------------------------------------------------- | ----- |
+| **ctx**                 | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.                                     |
+| **projectOrProductUID** | **string**          | ProjectUID, e.g. &#x60;app:2606f411-dea6-44a0-9743-1130f57d77d8&#x60;, or one of the project&#39;s ProductUIDs. |
 
 ### Other Parameters
 
@@ -2238,7 +2238,7 @@ import (
 )
 
 func main() {
-	projectOrProductUID := "app:2606f411-dea6-44a0-9743-1130f57d77d8" // string |
+	projectOrProductUID := "app:2606f411-dea6-44a0-9743-1130f57d77d8" // string | ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -2254,10 +2254,10 @@ func main() {
 
 ### Path Parameters
 
-| Name                    | Type                | Description                                                                 | Notes |
-| ----------------------- | ------------------- | --------------------------------------------------------------------------- | ----- |
-| **ctx**                 | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc. |
-| **projectOrProductUID** | **string**          |                                                                             |
+| Name                    | Type                | Description                                                                                                     | Notes |
+| ----------------------- | ------------------- | --------------------------------------------------------------------------------------------------------------- | ----- |
+| **ctx**                 | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.                                     |
+| **projectOrProductUID** | **string**          | ProjectUID, e.g. &#x60;app:2606f411-dea6-44a0-9743-1130f57d77d8&#x60;, or one of the project&#39;s ProductUIDs. |
 
 ### Other Parameters
 
@@ -2302,7 +2302,7 @@ import (
 )
 
 func main() {
-	projectOrProductUID := "app:2606f411-dea6-44a0-9743-1130f57d77d8" // string |
+	projectOrProductUID := "app:2606f411-dea6-44a0-9743-1130f57d77d8" // string | ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -2318,10 +2318,10 @@ func main() {
 
 ### Path Parameters
 
-| Name                    | Type                | Description                                                                 | Notes |
-| ----------------------- | ------------------- | --------------------------------------------------------------------------- | ----- |
-| **ctx**                 | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc. |
-| **projectOrProductUID** | **string**          |                                                                             |
+| Name                    | Type                | Description                                                                                                     | Notes |
+| ----------------------- | ------------------- | --------------------------------------------------------------------------------------------------------------- | ----- |
+| **ctx**                 | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.                                     |
+| **projectOrProductUID** | **string**          | ProjectUID, e.g. &#x60;app:2606f411-dea6-44a0-9743-1130f57d77d8&#x60;, or one of the project&#39;s ProductUIDs. |
 
 ### Other Parameters
 
@@ -2366,7 +2366,7 @@ import (
 )
 
 func main() {
-	projectOrProductUID := "app:2606f411-dea6-44a0-9743-1130f57d77d8" // string |
+	projectOrProductUID := "app:2606f411-dea6-44a0-9743-1130f57d77d8" // string | ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -2382,10 +2382,10 @@ func main() {
 
 ### Path Parameters
 
-| Name                    | Type                | Description                                                                 | Notes |
-| ----------------------- | ------------------- | --------------------------------------------------------------------------- | ----- |
-| **ctx**                 | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc. |
-| **projectOrProductUID** | **string**          |                                                                             |
+| Name                    | Type                | Description                                                                                                     | Notes |
+| ----------------------- | ------------------- | --------------------------------------------------------------------------------------------------------------- | ----- |
+| **ctx**                 | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.                                     |
+| **projectOrProductUID** | **string**          | ProjectUID, e.g. &#x60;app:2606f411-dea6-44a0-9743-1130f57d77d8&#x60;, or one of the project&#39;s ProductUIDs. |
 
 ### Other Parameters
 
@@ -2430,7 +2430,7 @@ import (
 )
 
 func main() {
-	projectOrProductUID := "app:2606f411-dea6-44a0-9743-1130f57d77d8" // string |
+	projectOrProductUID := "app:2606f411-dea6-44a0-9743-1130f57d77d8" // string | ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -2446,10 +2446,10 @@ func main() {
 
 ### Path Parameters
 
-| Name                    | Type                | Description                                                                 | Notes |
-| ----------------------- | ------------------- | --------------------------------------------------------------------------- | ----- |
-| **ctx**                 | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc. |
-| **projectOrProductUID** | **string**          |                                                                             |
+| Name                    | Type                | Description                                                                                                     | Notes |
+| ----------------------- | ------------------- | --------------------------------------------------------------------------------------------------------------- | ----- |
+| **ctx**                 | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.                                     |
+| **projectOrProductUID** | **string**          | ProjectUID, e.g. &#x60;app:2606f411-dea6-44a0-9743-1130f57d77d8&#x60;, or one of the project&#39;s ProductUIDs. |
 
 ### Other Parameters
 
@@ -2551,18 +2551,18 @@ import (
 )
 
 func main() {
-	projectOrProductUID := "app:2606f411-dea6-44a0-9743-1130f57d77d8" // string |
+	projectOrProductUID := "app:2606f411-dea6-44a0-9743-1130f57d77d8" // string | ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
 	firmwareType := "firmwareType_example" // string | Which firmware: `host` (the host microcontroller's) or `notecard`.
 	action := "action_example" // string | - `update`: start updating to the firmware in `filename` - `cancel`: cancel any update in progress
-	deviceUID := []string{"Inner_example"} // []string | A DeviceUID. (optional)
-	tag := []string{"Inner_example"} // []string | Tag filter. Matches the whole tag, case-insensitive. Use `*` as a wildcard and `\\*` to match a literal `*`; all other characters, including `%` and `_`, match literally. For example, `51*` matches tags starting with `51`. (optional)
-	serialNumber := []string{"Inner_example"} // []string | Serial number filter. Matches any value containing the filter text. Use `*` as a wildcard and `\\*` to match a literal `*`; all other characters, including `%` and `_`, match literally. (optional)
-	fleetUID := "fleetUID_example" // string |  (optional)
-	notecardFirmware := []string{"Inner_example"} // []string | Firmware version filter. Matches any value containing the filter text. Use `*` as a wildcard and `\\*` to match a literal `*`; all other characters, including `%` and `_`, match literally. (optional)
-	location := []string{"Inner_example"} // []string | Location filter. Matches any value containing the filter text. Use `*` as a wildcard and `\\*` to match a literal `*`; all other characters, including `%` and `_`, match literally. (optional)
-	hostFirmware := []string{"Inner_example"} // []string | Host firmware filter. Matches any value containing the filter text. Use `*` as a wildcard and `\\*` to match a literal `*`; all other characters, including `%` and `_`, match literally. (optional)
-	productUID := []string{"Inner_example"} // []string | ProductUID filter. Matches any value containing the filter text, case-insensitive. Use `*` as a wildcard and `\\*` to match a literal `*`; all other characters, including `%` and `_`, match literally. (optional)
-	sku := []string{"Inner_example"} // []string | SKU filter. Matches any value containing the filter text. Use `*` as a wildcard and `\\*` to match a literal `*`; all other characters, including `%` and `_`, match literally. (optional)
+	deviceUID := []string{"Inner_example"} // []string | DeviceUIDs to filter by. Device and DFU calls match substrings, any case. (optional)
+	tag := []string{"Inner_example"} // []string | Whole tag, any case. `*` is a wildcard and `\\*` a literal `*`; `%` and `_` are literal. (optional)
+	serialNumber := []string{"Inner_example"} // []string | Serial number substring. `*` is a wildcard and `\\*` a literal `*`; `%` and `_` are literal. (optional)
+	fleetUID := "fleetUID_example" // string | Limit results to this fleet (FleetUID). (optional)
+	notecardFirmware := []string{"Inner_example"} // []string | Notecard firmware substring. `*` is a wildcard and `\\*` a literal `*`; `%` and `_` are literal. (optional)
+	location := []string{"Inner_example"} // []string | Location substring. `*` is a wildcard and `\\*` a literal `*`; `%` and `_` are literal. (optional)
+	hostFirmware := []string{"Inner_example"} // []string | Host firmware version substring. `*` is a wildcard and `\\*` a literal `*`; `%` and `_` are literal. (optional)
+	productUID := []string{"Inner_example"} // []string | ProductUID substring, any case. `*` is a wildcard and `\\*` a literal `*`; `%` and `_` are literal. (optional)
+	sku := []string{"Inner_example"} // []string | SKU substring. `*` is a wildcard and `\\*` a literal `*`; `%` and `_` are literal. (optional)
 	dfuActionRequest := *openapiclient.NewDfuActionRequest() // DfuActionRequest | Which firmware in the case of an update action (optional)
 
 	configuration := openapiclient.NewConfiguration()
@@ -2580,7 +2580,7 @@ func main() {
 | Name                    | Type                | Description                                                                                                                      | Notes |
 | ----------------------- | ------------------- | -------------------------------------------------------------------------------------------------------------------------------- | ----- |
 | **ctx**                 | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.                                                      |
-| **projectOrProductUID** | **string**          |                                                                                                                                  |
+| **projectOrProductUID** | **string**          | ProjectUID, e.g. &#x60;app:2606f411-dea6-44a0-9743-1130f57d77d8&#x60;, or one of the project&#39;s ProductUIDs.                  |
 | **firmwareType**        | **string**          | Which firmware: &#x60;host&#x60; (the host microcontroller&#39;s) or &#x60;notecard&#x60;.                                       |
 | **action**              | **string**          | - &#x60;update&#x60;: start updating to the firmware in &#x60;filename&#x60; - &#x60;cancel&#x60;: cancel any update in progress |
 
@@ -2591,15 +2591,15 @@ Other parameters are passed through a pointer to a apiPerformDfuActionRequest st
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 
-**deviceUID** | **[]string** | A DeviceUID. |
-**tag** | **[]string** | Tag filter. Matches the whole tag, case-insensitive. Use &#x60;_&#x60; as a wildcard and &#x60;\\_&#x60; to match a literal &#x60;_&#x60;; all other characters, including &#x60;%&#x60; and &#x60;\_&#x60;, match literally. For example, &#x60;51_&#x60; matches tags starting with &#x60;51&#x60;. |
-**serialNumber** | **[]string** | Serial number filter. Matches any value containing the filter text. Use &#x60;_&#x60; as a wildcard and &#x60;\\_&#x60; to match a literal &#x60;_&#x60;; all other characters, including &#x60;%&#x60; and &#x60;\_&#x60;, match literally. |
-**fleetUID** | **string** | |
-**notecardFirmware** | **[]string** | Firmware version filter. Matches any value containing the filter text. Use &#x60;_&#x60; as a wildcard and &#x60;\\_&#x60; to match a literal &#x60;_&#x60;; all other characters, including &#x60;%&#x60; and &#x60;_&#x60;, match literally. |
-**location** | **[]string** | Location filter. Matches any value containing the filter text. Use &#x60;*&#x60; as a wildcard and &#x60;\\*&#x60; to match a literal &#x60;\*&#x60;; all other characters, including &#x60;%&#x60; and &#x60;_&#x60;, match literally. |
-**hostFirmware** | **[]string** | Host firmware filter. Matches any value containing the filter text. Use &#x60;_&#x60; as a wildcard and &#x60;\\_&#x60; to match a literal &#x60;_&#x60;; all other characters, including &#x60;%&#x60; and &#x60;\_&#x60;, match literally. |
-**productUID** | **[]string** | ProductUID filter. Matches any value containing the filter text, case-insensitive. Use &#x60;_&#x60; as a wildcard and &#x60;\\_&#x60; to match a literal &#x60;_&#x60;; all other characters, including &#x60;%&#x60; and &#x60;_&#x60;, match literally. |
-**sku** | **[]string** | SKU filter. Matches any value containing the filter text. Use &#x60;*&#x60; as a wildcard and &#x60;\\*&#x60; to match a literal &#x60;\*&#x60;; all other characters, including &#x60;%&#x60; and &#x60;_&#x60;, match literally. |
+**deviceUID** | **[]string** | DeviceUIDs to filter by. Device and DFU calls match substrings, any case. |
+**tag** | **[]string** | Whole tag, any case. &#x60;_&#x60; is a wildcard and &#x60;\\_&#x60; a literal &#x60;_&#x60;; &#x60;%&#x60; and &#x60;\_&#x60; are literal. |
+**serialNumber** | **[]string** | Serial number substring. &#x60;_&#x60; is a wildcard and &#x60;\\_&#x60; a literal &#x60;_&#x60;; &#x60;%&#x60; and &#x60;_&#x60; are literal. |
+**fleetUID** | **string** | Limit results to this fleet (FleetUID). |
+**notecardFirmware** | **[]string** | Notecard firmware substring. &#x60;*&#x60; is a wildcard and &#x60;\\*&#x60; a literal &#x60;\*&#x60;; &#x60;%&#x60; and &#x60;_&#x60; are literal. |
+**location** | **[]string** | Location substring. &#x60;_&#x60; is a wildcard and &#x60;\\_&#x60; a literal &#x60;_&#x60;; &#x60;%&#x60; and &#x60;\_&#x60; are literal. |
+**hostFirmware** | **[]string** | Host firmware version substring. &#x60;_&#x60; is a wildcard and &#x60;\\_&#x60; a literal &#x60;_&#x60;; &#x60;%&#x60; and &#x60;_&#x60; are literal. |
+**productUID** | **[]string** | ProductUID substring, any case. &#x60;*&#x60; is a wildcard and &#x60;\\*&#x60; a literal &#x60;\*&#x60;; &#x60;%&#x60; and &#x60;_&#x60; are literal. |
+**sku** | **[]string** | SKU substring. &#x60;_&#x60; is a wildcard and &#x60;\\_&#x60; a literal &#x60;*&#x60;; &#x60;%&#x60; and &#x60;_&#x60; are literal. |
 **dfuActionRequest** | [**DfuActionRequest**](DfuActionRequest.md) | Which firmware in the case of an update action |
 
 ### Return type
@@ -2638,8 +2638,8 @@ import (
 )
 
 func main() {
-	projectOrProductUID := "app:2606f411-dea6-44a0-9743-1130f57d77d8" // string |
-	fleetUID := "fleetUID_example" // string |
+	projectOrProductUID := "app:2606f411-dea6-44a0-9743-1130f57d77d8" // string | ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
+	fleetUID := "fleetUID_example" // string | FleetUID, e.g. `fleet:1042ddc5-3b2c-4cec-b1fb-d3040538094d`. List with `GetFleets`.
 	environmentVariables := *openapiclient.NewEnvironmentVariables(map[string]string{"key": "Inner_example"}) // EnvironmentVariables | The variables to add or change, and optional notes.
 
 	configuration := openapiclient.NewConfiguration()
@@ -2656,11 +2656,11 @@ func main() {
 
 ### Path Parameters
 
-| Name                    | Type                | Description                                                                 | Notes |
-| ----------------------- | ------------------- | --------------------------------------------------------------------------- | ----- |
-| **ctx**                 | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc. |
-| **projectOrProductUID** | **string**          |                                                                             |
-| **fleetUID**            | **string**          |                                                                             |
+| Name                    | Type                | Description                                                                                                     | Notes |
+| ----------------------- | ------------------- | --------------------------------------------------------------------------------------------------------------- | ----- |
+| **ctx**                 | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.                                     |
+| **projectOrProductUID** | **string**          | ProjectUID, e.g. &#x60;app:2606f411-dea6-44a0-9743-1130f57d77d8&#x60;, or one of the project&#39;s ProductUIDs. |
+| **fleetUID**            | **string**          | FleetUID, e.g. &#x60;fleet:1042ddc5-3b2c-4cec-b1fb-d3040538094d&#x60;. List with &#x60;GetFleets&#x60;.         |
 
 ### Other Parameters
 
@@ -2707,7 +2707,7 @@ import (
 )
 
 func main() {
-	projectOrProductUID := "app:2606f411-dea6-44a0-9743-1130f57d77d8" // string |
+	projectOrProductUID := "app:2606f411-dea6-44a0-9743-1130f57d77d8" // string | ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
 	body := "body_example" // string | JSONata expression as plain text. An empty body clears the transformation.
 
 	configuration := openapiclient.NewConfiguration()
@@ -2722,10 +2722,10 @@ func main() {
 
 ### Path Parameters
 
-| Name                    | Type                | Description                                                                 | Notes |
-| ----------------------- | ------------------- | --------------------------------------------------------------------------- | ----- |
-| **ctx**                 | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc. |
-| **projectOrProductUID** | **string**          |                                                                             |
+| Name                    | Type                | Description                                                                                                     | Notes |
+| ----------------------- | ------------------- | --------------------------------------------------------------------------------------------------------------- | ----- |
+| **ctx**                 | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.                                     |
+| **projectOrProductUID** | **string**          | ProjectUID, e.g. &#x60;app:2606f411-dea6-44a0-9743-1130f57d77d8&#x60;, or one of the project&#39;s ProductUIDs. |
 
 ### Other Parameters
 
@@ -2772,7 +2772,7 @@ import (
 )
 
 func main() {
-	projectOrProductUID := "app:2606f411-dea6-44a0-9743-1130f57d77d8" // string |
+	projectOrProductUID := "app:2606f411-dea6-44a0-9743-1130f57d77d8" // string | ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
 	environmentVariables := *openapiclient.NewEnvironmentVariables(map[string]string{"key": "Inner_example"}) // EnvironmentVariables |  (optional)
 
 	configuration := openapiclient.NewConfiguration()
@@ -2789,10 +2789,10 @@ func main() {
 
 ### Path Parameters
 
-| Name                    | Type                | Description                                                                 | Notes |
-| ----------------------- | ------------------- | --------------------------------------------------------------------------- | ----- |
-| **ctx**                 | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc. |
-| **projectOrProductUID** | **string**          |                                                                             |
+| Name                    | Type                | Description                                                                                                     | Notes |
+| ----------------------- | ------------------- | --------------------------------------------------------------------------------------------------------------- | ----- |
+| **ctx**                 | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.                                     |
+| **projectOrProductUID** | **string**          | ProjectUID, e.g. &#x60;app:2606f411-dea6-44a0-9743-1130f57d77d8&#x60;, or one of the project&#39;s ProductUIDs. |
 
 ### Other Parameters
 
@@ -2839,7 +2839,7 @@ import (
 )
 
 func main() {
-	projectOrProductUID := "app:2606f411-dea6-44a0-9743-1130f57d77d8" // string |
+	projectOrProductUID := "app:2606f411-dea6-44a0-9743-1130f57d77d8" // string | ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
 	firmwareType := "firmwareType_example" // string |
 	filename := "filename_example" // string |
 	updateHostFirmwareRequest := *openapiclient.NewUpdateHostFirmwareRequest() // UpdateHostFirmwareRequest | Firmware metadata fields to update. All fields are optional; only provided fields will be updated.
@@ -2858,12 +2858,12 @@ func main() {
 
 ### Path Parameters
 
-| Name                    | Type                | Description                                                                 | Notes |
-| ----------------------- | ------------------- | --------------------------------------------------------------------------- | ----- |
-| **ctx**                 | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc. |
-| **projectOrProductUID** | **string**          |                                                                             |
-| **firmwareType**        | **string**          |                                                                             |
-| **filename**            | **string**          |                                                                             |
+| Name                    | Type                | Description                                                                                                     | Notes |
+| ----------------------- | ------------------- | --------------------------------------------------------------------------------------------------------------- | ----- |
+| **ctx**                 | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.                                     |
+| **projectOrProductUID** | **string**          | ProjectUID, e.g. &#x60;app:2606f411-dea6-44a0-9743-1130f57d77d8&#x60;, or one of the project&#39;s ProductUIDs. |
+| **firmwareType**        | **string**          |                                                                                                                 |
+| **filename**            | **string**          |                                                                                                                 |
 
 ### Other Parameters
 
@@ -2910,8 +2910,8 @@ import (
 )
 
 func main() {
-	projectOrProductUID := "app:2606f411-dea6-44a0-9743-1130f57d77d8" // string |
-	fleetUID := "fleetUID_example" // string |
+	projectOrProductUID := "app:2606f411-dea6-44a0-9743-1130f57d77d8" // string | ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
+	fleetUID := "fleetUID_example" // string | FleetUID, e.g. `fleet:1042ddc5-3b2c-4cec-b1fb-d3040538094d`. List with `GetFleets`.
 	updateFleetRequest := *openapiclient.NewUpdateFleetRequest() // UpdateFleetRequest | The fields to change. Fields left out keep their values, except `smart_rule_enabled`.
 
 	configuration := openapiclient.NewConfiguration()
@@ -2928,11 +2928,11 @@ func main() {
 
 ### Path Parameters
 
-| Name                    | Type                | Description                                                                 | Notes |
-| ----------------------- | ------------------- | --------------------------------------------------------------------------- | ----- |
-| **ctx**                 | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc. |
-| **projectOrProductUID** | **string**          |                                                                             |
-| **fleetUID**            | **string**          |                                                                             |
+| Name                    | Type                | Description                                                                                                     | Notes |
+| ----------------------- | ------------------- | --------------------------------------------------------------------------------------------------------------- | ----- |
+| **ctx**                 | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.                                     |
+| **projectOrProductUID** | **string**          | ProjectUID, e.g. &#x60;app:2606f411-dea6-44a0-9743-1130f57d77d8&#x60;, or one of the project&#39;s ProductUIDs. |
+| **fleetUID**            | **string**          | FleetUID, e.g. &#x60;fleet:1042ddc5-3b2c-4cec-b1fb-d3040538094d&#x60;. List with &#x60;GetFleets&#x60;.         |
 
 ### Other Parameters
 
@@ -2979,7 +2979,7 @@ import (
 )
 
 func main() {
-	projectOrProductUID := "app:2606f411-dea6-44a0-9743-1130f57d77d8" // string |
+	projectOrProductUID := "app:2606f411-dea6-44a0-9743-1130f57d77d8" // string | ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
 	secretName := "secretName_example" // string | Name of the secret, as listed by `GetProjectSecrets`.
 	updateProjectSecretRequest := *openapiclient.NewUpdateProjectSecretRequest("Value_example") // UpdateProjectSecretRequest |
 
@@ -2997,11 +2997,11 @@ func main() {
 
 ### Path Parameters
 
-| Name                    | Type                | Description                                                                 | Notes |
-| ----------------------- | ------------------- | --------------------------------------------------------------------------- | ----- |
-| **ctx**                 | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc. |
-| **projectOrProductUID** | **string**          |                                                                             |
-| **secretName**          | **string**          | Name of the secret, as listed by &#x60;GetProjectSecrets&#x60;.             |
+| Name                    | Type                | Description                                                                                                     | Notes |
+| ----------------------- | ------------------- | --------------------------------------------------------------------------------------------------------------- | ----- |
+| **ctx**                 | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.                                     |
+| **projectOrProductUID** | **string**          | ProjectUID, e.g. &#x60;app:2606f411-dea6-44a0-9743-1130f57d77d8&#x60;, or one of the project&#39;s ProductUIDs. |
+| **secretName**          | **string**          | Name of the secret, as listed by &#x60;GetProjectSecrets&#x60;.                                                 |
 
 ### Other Parameters
 
@@ -3048,7 +3048,7 @@ import (
 )
 
 func main() {
-	projectOrProductUID := "app:2606f411-dea6-44a0-9743-1130f57d77d8" // string |
+	projectOrProductUID := "app:2606f411-dea6-44a0-9743-1130f57d77d8" // string | ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
 	firmwareType := "firmwareType_example" // string | Which firmware: `host` (the host microcontroller's) or `notecard`.
 	filename := "filename_example" // string | Name to store the file under. Notehub adds `$` and a timestamp before the extension, except for a Notecard firmware name that already contains `$`.
 	body := os.NewFile(1234, "some_file") // *os.File | contents of the firmware binary
@@ -3072,7 +3072,7 @@ func main() {
 | Name                    | Type                | Description                                                                                                                                                             | Notes |
 | ----------------------- | ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----- |
 | **ctx**                 | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.                                                                                             |
-| **projectOrProductUID** | **string**          |                                                                                                                                                                         |
+| **projectOrProductUID** | **string**          | ProjectUID, e.g. &#x60;app:2606f411-dea6-44a0-9743-1130f57d77d8&#x60;, or one of the project&#39;s ProductUIDs.                                                         |
 | **firmwareType**        | **string**          | Which firmware: &#x60;host&#x60; (the host microcontroller&#39;s) or &#x60;notecard&#x60;.                                                                              |
 | **filename**            | **string**          | Name to store the file under. Notehub adds &#x60;$&#x60; and a timestamp before the extension, except for a Notecard firmware name that already contains &#x60;$&#x60;. |
 

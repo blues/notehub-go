@@ -20,15 +20,21 @@ var _ MappedNullable = &DeviceUsage{}
 
 // DeviceUsage struct for DeviceUsage
 type DeviceUsage struct {
+	// Bytes the Notecard received.
 	BytesRcvd          *int64 `json:"bytes_rcvd,omitempty"`
 	BytesRcvdSecondary *int64 `json:"bytes_rcvd_secondary,omitempty"`
+	// Bytes the Notecard sent.
 	BytesSent          *int64 `json:"bytes_sent,omitempty"`
 	BytesSentSecondary *int64 `json:"bytes_sent_secondary,omitempty"`
 	// Duration in seconds
-	Duration    *int64 `json:"duration,omitempty"`
-	NotesRcvd   *int64 `json:"notes_rcvd,omitempty"`
-	NotesSent   *int64 `json:"notes_sent,omitempty"`
+	Duration *int64 `json:"duration,omitempty"`
+	// Number of notes the Notecard received.
+	NotesRcvd *int64 `json:"notes_rcvd,omitempty"`
+	// Number of notes the Notecard sent.
+	NotesSent *int64 `json:"notes_sent,omitempty"`
+	// Number of TCP sessions.
 	SessionsTcp *int64 `json:"sessions_tcp,omitempty"`
+	// Number of TLS sessions.
 	SessionsTls *int64 `json:"sessions_tls,omitempty"`
 	// Unix timestamp
 	Since                *int64 `json:"since,omitempty"`

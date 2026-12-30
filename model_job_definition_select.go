@@ -21,8 +21,9 @@ var _ MappedNullable = &JobDefinitionSelect{}
 // JobDefinitionSelect Device selection criteria
 type JobDefinitionSelect struct {
 	// Select all devices in the project
-	AllDevices *bool   `json:"all_devices,omitempty"`
-	Comment    *string `json:"comment,omitempty"`
+	AllDevices *bool `json:"all_devices,omitempty"`
+	// Optional free-form note.
+	Comment *string `json:"comment,omitempty"`
 	// Specific DeviceUIDs to include
 	Devices []string `json:"devices,omitempty"`
 	// Serial number patterns to match (supports glob wildcards *, ?, [...])

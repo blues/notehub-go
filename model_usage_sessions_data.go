@@ -22,18 +22,24 @@ var _ MappedNullable = &UsageSessionsData{}
 
 // UsageSessionsData struct for UsageSessionsData
 type UsageSessionsData struct {
+	// DeviceUID, when grouped by device.
 	Device *string `json:"device,omitempty"`
 	// Number of first sync sessions in this period
-	FirstSyncSessions int64     `json:"first_sync_sessions"`
-	Fleet             *string   `json:"fleet,omitempty"`
-	Period            time.Time `json:"period"`
-	Sessions          int64     `json:"sessions"`
+	FirstSyncSessions int64 `json:"first_sync_sessions"`
+	// FleetUID, when grouped by fleet.
+	Fleet *string `json:"fleet,omitempty"`
+	// Start of the period this data point covers.
+	Period time.Time `json:"period"`
+	// Number of sessions in the period.
+	Sessions int64 `json:"sessions"`
 	// Count of sessions grouped by transport type prefix (e.g. cell, wifi, ntn, lorawan)
 	SessionsByTransport *map[string]int64 `json:"sessions_by_transport,omitempty"`
 	// Number of TLS sessions in this period
-	TlsSessions          NullableInt64 `json:"tls_sessions,omitempty"`
-	TotalBytes           int64         `json:"total_bytes"`
-	TotalDevices         int64         `json:"total_devices"`
+	TlsSessions NullableInt64 `json:"tls_sessions,omitempty"`
+	// Bytes sent and received in those sessions.
+	TotalBytes int64 `json:"total_bytes"`
+	// Number of devices with sessions in the period.
+	TotalDevices         int64 `json:"total_devices"`
 	AdditionalProperties map[string]interface{}
 }
 

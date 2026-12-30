@@ -2,16 +2,16 @@
 
 ## Properties
 
-| Name                   | Type                                                               | Description | Notes      |
-| ---------------------- | ------------------------------------------------------------------ | ----------- | ---------- |
-| **DisableHttpHeaders** | Pointer to **bool**                                                |             | [optional] |
-| **Filter**             | Pointer to [**Filter**](Filter.md)                                 |             | [optional] |
-| **Fleets**             | Pointer to **[]string**                                            |             | [optional] |
-| **HttpHeaders**        | Pointer to **map[string]string**                                   |             | [optional] |
-| **ThrottleMs**         | Pointer to **int32**                                               |             | [optional] |
-| **Timeout**            | Pointer to **int32**                                               |             | [optional] |
-| **Transform**          | Pointer to [**RouteTransformSettings**](RouteTransformSettings.md) |             | [optional] |
-| **Url**                | Pointer to **string**                                              |             | [optional] |
+| Name                   | Type                                                               | Description                                                                                                                   | Notes      |
+| ---------------------- | ------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------- | ---------- |
+| **DisableHttpHeaders** | Pointer to **bool**                                                | Has no effect for this route type.                                                                                            | [optional] |
+| **Filter**             | Pointer to [**Filter**](Filter.md)                                 |                                                                                                                               | [optional] |
+| **Fleets**             | Pointer to **[]string**                                            | FleetUIDs to send events from. Omit for all fleets; on create, &#x60;[]&#x60; sends none. Unknown UIDs are dropped.           | [optional] |
+| **HttpHeaders**        | Pointer to **map[string]string**                                   | Has no effect for this route type.                                                                                            | [optional] |
+| **ThrottleMs**         | Pointer to **int32**                                               | Minimum milliseconds between deliveries on this route; extra events wait their turn. &#x60;0&#x60; or omitted means no limit. | [optional] |
+| **Timeout**            | Pointer to **int32**                                               | Seconds to wait for the destination to respond. &#x60;0&#x60; or omitted uses 15.                                             | [optional] |
+| **Transform**          | Pointer to [**RouteTransformSettings**](RouteTransformSettings.md) |                                                                                                                               | [optional] |
+| **Url**                | Pointer to **string**                                              | Datacake HTTP endpoint URL that events are POSTed to. Required.                                                               | [optional] |
 
 ## Methods
 

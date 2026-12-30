@@ -2,23 +2,23 @@
 
 ## Properties
 
-| Name                       | Type                                                               | Description                                                   | Notes      |
-| -------------------------- | ------------------------------------------------------------------ | ------------------------------------------------------------- | ---------- |
-| **AccessKeyId**            | Pointer to **string**                                              |                                                               | [optional] |
-| **AccessKeySecret**        | Pointer to **string**                                              |                                                               | [optional] |
-| **Channel**                | Pointer to **string**                                              |                                                               | [optional] |
-| **DisableHttpHeaders**     | Pointer to **bool**                                                |                                                               | [optional] |
-| **Filter**                 | Pointer to [**Filter**](Filter.md)                                 |                                                               | [optional] |
-| **Fleets**                 | Pointer to **[]string**                                            |                                                               | [optional] |
-| **HttpHeaders**            | Pointer to **map[string]string**                                   |                                                               | [optional] |
-| **MessageDeduplicationId** | Pointer to **string**                                              |                                                               | [optional] |
-| **MessageGroupId**         | Pointer to **string**                                              |                                                               | [optional] |
-| **Region**                 | Pointer to **string**                                              |                                                               | [optional] |
-| **RoleArn**                | Pointer to **string**                                              | IAM Role ARN for role-based authentication via STS AssumeRole | [optional] |
-| **ThrottleMs**             | Pointer to **int32**                                               |                                                               | [optional] |
-| **Timeout**                | Pointer to **int32**                                               |                                                               | [optional] |
-| **Transform**              | Pointer to [**RouteTransformSettings**](RouteTransformSettings.md) |                                                               | [optional] |
-| **Url**                    | Pointer to **string**                                              |                                                               | [optional] |
+| Name                       | Type                                                               | Description                                                                                                                                                                | Notes      |
+| -------------------------- | ------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- |
+| **AccessKeyId**            | Pointer to **string**                                              | AWS access key ID. Required for &#x60;*-with-access-key&#x60; and &#x60;aws-iot-analytics&#x60;.                                                                           | [optional] |
+| **AccessKeySecret**        | Pointer to **string**                                              | AWS secret access key for &#x60;access_key_id&#x60;. Required with it. Returned as &#x60;(omitted)&#x60;; send &#x60;(omitted)&#x60; to keep the stored value.             | [optional] |
+| **Channel**                | Pointer to **string**                                              | AWS IoT Analytics channel name; placeholders are filled in per event. Required for &#x60;aws-iot-analytics&#x60;.                                                          | [optional] |
+| **DisableHttpHeaders**     | Pointer to **bool**                                                | Has no effect for this route type.                                                                                                                                         | [optional] |
+| **Filter**                 | Pointer to [**Filter**](Filter.md)                                 |                                                                                                                                                                            | [optional] |
+| **Fleets**                 | Pointer to **[]string**                                            | FleetUIDs to send events from. Omit for all fleets; on create, &#x60;[]&#x60; sends none. Unknown UIDs are dropped.                                                        | [optional] |
+| **HttpHeaders**            | Pointer to **map[string]string**                                   | Has no effect for this route type.                                                                                                                                         | [optional] |
+| **MessageDeduplicationId** | Pointer to **string**                                              | SQS FIFO message deduplication ID; placeholders are filled in per event. Optional.                                                                                         | [optional] |
+| **MessageGroupId**         | Pointer to **string**                                              | SQS FIFO message group ID; placeholders such as &#x60;[device]&#x60; are filled in per event. Required for &#x60;aws-sqs-fifo&#x60; types.                                 | [optional] |
+| **Region**                 | Pointer to **string**                                              | AWS region used to sign requests, e.g. &#x60;us-east-1&#x60;. Required for &#x60;*-with-access-key&#x60;, &#x60;aws-sqs-with-role&#x60; and &#x60;aws-iot-analytics&#x60;. | [optional] |
+| **RoleArn**                | Pointer to **string**                                              | ARN of the IAM role Notehub assumes to send to SQS; trust the account and external ID from &#x60;GetAWSRoleConfig&#x60;. Required for &#x60;aws-sqs-with-role&#x60;.       | [optional] |
+| **ThrottleMs**             | Pointer to **int32**                                               | Minimum milliseconds between deliveries on this route; extra events wait their turn. &#x60;0&#x60; or omitted means no limit.                                              | [optional] |
+| **Timeout**                | Pointer to **int32**                                               | Seconds to wait for the destination to respond. &#x60;0&#x60; or omitted uses 15.                                                                                          | [optional] |
+| **Transform**              | Pointer to [**RouteTransformSettings**](RouteTransformSettings.md) |                                                                                                                                                                            | [optional] |
+| **Url**                    | Pointer to **string**                                              | Lambda or API Gateway URL, or SQS queue URL. Required, except for &#x60;aws-iot-analytics&#x60;, which ignores it.                                                         | [optional] |
 
 ## Methods
 

@@ -20,15 +20,22 @@ var _ MappedNullable = &AzureRoute{}
 
 // AzureRoute struct for AzureRoute
 type AzureRoute struct {
-	Filter             *Filter                 `json:"filter,omitempty"`
-	Fleets             []string                `json:"fleets,omitempty"`
-	FunctionsKeySecret *string                 `json:"functions_key_secret,omitempty"`
-	SasPolicyKey       *string                 `json:"sas_policy_key,omitempty"`
-	SasPolicyName      *string                 `json:"sas_policy_name,omitempty"`
-	ThrottleMs         *int32                  `json:"throttle_ms,omitempty"`
-	Timeout            *int32                  `json:"timeout,omitempty"`
-	Transform          *RouteTransformSettings `json:"transform,omitempty"`
-	Url                *string                 `json:"url,omitempty"`
+	Filter *Filter `json:"filter,omitempty"`
+	// FleetUIDs to send events from. Omit for all fleets; on create, `[]` sends none. Unknown UIDs are dropped.
+	Fleets []string `json:"fleets,omitempty"`
+	// Function key, sent in `x-functions-key`. Required for `azure-function-with-key`. Returned as `(omitted)`; send that to keep it.
+	FunctionsKeySecret *string `json:"functions_key_secret,omitempty"`
+	// Key for `sas_policy_name`, used to sign each request. Required for the SAS type. Returned as `(omitted)`; send `(omitted)` to keep the stored value.
+	SasPolicyKey *string `json:"sas_policy_key,omitempty"`
+	// Service Bus shared access policy name. Required for `azure-service-bus-with-sas-token`.
+	SasPolicyName *string `json:"sas_policy_name,omitempty"`
+	// Minimum milliseconds between deliveries on this route; extra events wait their turn. `0` or omitted means no limit.
+	ThrottleMs *int32 `json:"throttle_ms,omitempty"`
+	// Seconds to wait for the destination to respond. `0` or omitted uses 15.
+	Timeout   *int32                  `json:"timeout,omitempty"`
+	Transform *RouteTransformSettings `json:"transform,omitempty"`
+	// Azure Function URL, or for `azure-service-bus-with-sas-token` the send URL `https://<namespace>.servicebus.windows.net/<queue>/messages`. Required.
+	Url *string `json:"url,omitempty"`
 }
 
 // NewAzureRoute instantiates a new AzureRoute object

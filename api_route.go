@@ -52,7 +52,7 @@ UIDs gives a route that sends nothing.
 Requires the Owner or Developer role. Returns 400 for invalid settings.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param projectOrProductUID
+	@param projectOrProductUID ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
 	@return ApiCreateRouteRequest
 */
 func (a *RouteAPIService) CreateRoute(ctx context.Context, projectOrProductUID string) ApiCreateRouteRequest {
@@ -167,13 +167,12 @@ func (r ApiDeleteRouteRequest) Execute() (*http.Response, error) {
 /*
 DeleteRoute Delete a route
 
-Delete a route so it stops sending events. To pause it instead, set `disabled` with
-`UpdateRoute`.
+Delete a route so it stops sending events.
 
 Requires the Owner or Developer role.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param projectOrProductUID
+	@param projectOrProductUID ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
 	@param routeUID RouteUID, e.g. `route:cbd20093cba58392c9f9bbdd0cdeb1a0`. List with `GetRoutes`.
 	@return ApiDeleteRouteRequest
 */
@@ -280,7 +279,7 @@ passwords and keys come back as `(omitted)`.
 Requires the Owner or Developer role. Viewers can use `GetRoutes`. Returns 404 if the route doesn't exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param projectOrProductUID
+	@param projectOrProductUID ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
 	@param routeUID RouteUID, e.g. `route:cbd20093cba58392c9f9bbdd0cdeb1a0`. List with `GetRoutes`.
 	@return ApiGetRouteRequest
 */
@@ -379,6 +378,210 @@ func (a *RouteAPIService) GetRouteExecute(r ApiGetRouteRequest) (*NotehubRoute, 
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type ApiGetRouteLogsRequest struct {
+	ctx                 context.Context
+	ApiService          *RouteAPIService
+	projectOrProductUID string
+	pageSize            *int32
+	pageNum             *int32
+	cursor              *string
+	routeUID            *string
+	deviceUID           *[]string
+	selectFields        *string
+	compression         *string
+}
+
+// How many results to return per page.
+func (r ApiGetRouteLogsRequest) PageSize(pageSize int32) ApiGetRouteLogsRequest {
+	r.pageSize = &pageSize
+	return r
+}
+
+// Page number, starting at 1. Can&#39;t be combined with &#x60;cursor&#x60;.
+func (r ApiGetRouteLogsRequest) PageNum(pageNum int32) ApiGetRouteLogsRequest {
+	r.pageNum = &pageNum
+	return r
+}
+
+// Read in ascending modification order. Start with &#x60;0&#x60; for the beginning, or a Unix time in microseconds (inclusive), e.g. now minus 30 days. To resume, pass back &#x60;next_cursor&#x60; or &#x60;X-Next-Cursor&#x60; unchanged; its &#x60;.N&#x60; suffix ensures no row repeats or is skipped.
+func (r ApiGetRouteLogsRequest) Cursor(cursor string) ApiGetRouteLogsRequest {
+	r.cursor = &cursor
+	return r
+}
+
+// Only this route&#39;s logs, e.g. &#x60;route:cbd20093cba58392c9f9bbdd0cdeb1a0&#x60;, or a route log&#39;s &#x60;route_uid&#x60;.
+func (r ApiGetRouteLogsRequest) RouteUID(routeUID string) ApiGetRouteLogsRequest {
+	r.routeUID = &routeUID
+	return r
+}
+
+// DeviceUIDs to filter by. Device and DFU calls match substrings, any case.
+func (r ApiGetRouteLogsRequest) DeviceUID(deviceUID []string) ApiGetRouteLogsRequest {
+	r.deviceUID = &deviceUID
+	return r
+}
+
+// Comma-separated fields to keep in each NDJSON or CSV row. Dot paths select nested fields. Returns 400 when sent without an &#x60;Accept&#x60; that asks for NDJSON or CSV.
+func (r ApiGetRouteLogsRequest) SelectFields(selectFields string) ApiGetRouteLogsRequest {
+	r.selectFields = &selectFields
+	return r
+}
+
+// &#x60;gzip&#x60; sends the NDJSON or CSV stream as a gzip file (&#x60;application/gzip&#x60;). Without it, streams use &#x60;Content-Encoding: gzip&#x60; when &#x60;Accept-Encoding&#x60; lists gzip, except for requests with cookies, which are never compressed. The 500 MB limit counts bytes before compression. Returns 400 when sent with cookies, with &#x60;format&#x3D;csv&#x60; on events, or without an &#x60;Accept&#x60; that asks for NDJSON or CSV.
+func (r ApiGetRouteLogsRequest) Compression(compression string) ApiGetRouteLogsRequest {
+	r.compression = &compression
+	return r
+}
+
+func (r ApiGetRouteLogsRequest) Execute() ([]RouteLog, *http.Response, error) {
+	return r.ApiService.GetRouteLogsExecute(r)
+}
+
+/*
+GetRouteLogs List a project's route logs
+
+List a project's route logs: each attempt to send one of its events to a route, with
+status, response and duration. For one route with more filters, use
+`GetRouteLogsByRoute`, and for one event, `GetRouteLogsByEvent`. A route log is removed
+with its event, and cursor reads don't report the removal.
+
+Paginated, newest first, or oldest first with `cursor`. Returns 404 if `routeUID` names
+no route.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param projectOrProductUID ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
+	@return ApiGetRouteLogsRequest
+*/
+func (a *RouteAPIService) GetRouteLogs(ctx context.Context, projectOrProductUID string) ApiGetRouteLogsRequest {
+	return ApiGetRouteLogsRequest{
+		ApiService:          a,
+		ctx:                 ctx,
+		projectOrProductUID: projectOrProductUID,
+	}
+}
+
+// Execute executes the request
+//
+//	@return []RouteLog
+func (a *RouteAPIService) GetRouteLogsExecute(r ApiGetRouteLogsRequest) ([]RouteLog, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue []RouteLog
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "RouteAPIService.GetRouteLogs")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/v1/projects/{projectOrProductUID}/route-logs"
+	localVarPath = strings.Replace(localVarPath, "{"+"projectOrProductUID"+"}", url.PathEscape(parameterValueToString(r.projectOrProductUID, "projectOrProductUID")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 1000
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
+	if r.pageNum != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageNum", r.pageNum, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageNum", defaultValue, "form", "")
+		r.pageNum = &defaultValue
+	}
+	if r.cursor != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "cursor", r.cursor, "form", "")
+	}
+	if r.routeUID != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "routeUID", r.routeUID, "form", "")
+	}
+	if r.deviceUID != nil {
+		t := *r.deviceUID
+		if reflect.TypeOf(t).Kind() == reflect.Slice {
+			s := reflect.ValueOf(t)
+			for i := 0; i < s.Len(); i++ {
+				parameterAddToHeaderOrQuery(localVarQueryParams, "deviceUID", s.Index(i).Interface(), "form", "multi")
+			}
+		} else {
+			parameterAddToHeaderOrQuery(localVarQueryParams, "deviceUID", t, "form", "multi")
+		}
+	}
+	if r.selectFields != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "selectFields", r.selectFields, "form", "")
+	}
+	if r.compression != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "compression", r.compression, "form", "")
+	}
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json", "application/gzip", "application/x-ndjson", "text/csv"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		var v Error
+		err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+		if err != nil {
+			newErr.error = err.Error()
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+		newErr.model = v
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type ApiGetRouteLogsByRouteRequest struct {
 	ctx                 context.Context
 	ApiService          *RouteAPIService
@@ -399,23 +602,25 @@ type ApiGetRouteLogsByRouteRequest struct {
 	responseStatus      *[]string
 }
 
+// How many results to return per page.
 func (r ApiGetRouteLogsByRouteRequest) PageSize(pageSize int32) ApiGetRouteLogsByRouteRequest {
 	r.pageSize = &pageSize
 	return r
 }
 
+// Page number, starting at 1. Can&#39;t be combined with &#x60;cursor&#x60;.
 func (r ApiGetRouteLogsByRouteRequest) PageNum(pageNum int32) ApiGetRouteLogsByRouteRequest {
 	r.pageNum = &pageNum
 	return r
 }
 
-// If supplied, results are returned in ascending order of modification time. A cursor is a timestamp: Unix epoch microseconds (UTC), optionally followed by &#x60;.N&#x60;. To start at a time, pass the bare microsecond value (inclusive; e.g. now minus 30 days); 0 starts from the beginning. To resume, pass next_cursor (or X-Next-Cursor) back unchanged; &#x60;.N&#x60; is the serial of the last row read at that microsecond, so nothing repeats or is skipped.
+// Read in ascending modification order. Start with &#x60;0&#x60; for the beginning, or a Unix time in microseconds (inclusive), e.g. now minus 30 days. To resume, pass back &#x60;next_cursor&#x60; or &#x60;X-Next-Cursor&#x60; unchanged; its &#x60;.N&#x60; suffix ensures no row repeats or is skipped.
 func (r ApiGetRouteLogsByRouteRequest) Cursor(cursor string) ApiGetRouteLogsByRouteRequest {
 	r.cursor = &cursor
 	return r
 }
 
-// A DeviceUID.
+// DeviceUIDs to filter by. Device and DFU calls match substrings, any case.
 func (r ApiGetRouteLogsByRouteRequest) DeviceUID(deviceUID []string) ApiGetRouteLogsByRouteRequest {
 	r.deviceUID = &deviceUID
 	return r
@@ -489,7 +694,7 @@ one event, use `GetRouteLogsByEvent`.
 Paginated. Returns 404 if the route doesn't exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param projectOrProductUID
+	@param projectOrProductUID ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
 	@param routeUID RouteUID, e.g. `route:cbd20093cba58392c9f9bbdd0cdeb1a0`. List with `GetRoutes`.
 	@return ApiGetRouteLogsByRouteRequest
 */
@@ -684,7 +889,7 @@ List a project's routes with their type and label and whether they're disabled, 
 their settings. For a route's settings, use `GetRoute`.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param projectOrProductUID
+	@param projectOrProductUID ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
 	@return ApiGetRoutesRequest
 */
 func (a *RouteAPIService) GetRoutes(ctx context.Context, projectOrProductUID string) ApiGetRoutesRequest {
@@ -801,14 +1006,20 @@ func (r ApiUpdateRouteRequest) Execute() (*NotehubRoute, *http.Response, error) 
 /*
 UpdateRoute Update a route
 
-Change a route's settings. Fields you leave out keep their values, and a secret sent back
-as `(omitted)` is kept, but leaving out `notes` clears it.
+Replace a route's settings with what `GetRoute` returns, with the fields you send merged
+over it. `false`, `0`, `""` and `[]` are ignored, so this can't re-enable a route or clear a
+value or list; but leaving out `notes` clears it. A secret sent back as `(omitted)` is kept,
+except Slack's.
+
+Every update resets settings the API doesn't show: auto-retry, denied fleets, Basic auth
+credentials, proxy caching, and the transform on Slack and S3 routes. A route sending from
+no fleets starts sending from all of them unless you send a non-empty `fleets`.
 
 Requires the Owner or Developer role. Returns 404 if the route doesn't exist, and 400 for
 invalid settings.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param projectOrProductUID
+	@param projectOrProductUID ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
 	@param routeUID RouteUID, e.g. `route:cbd20093cba58392c9f9bbdd0cdeb1a0`. List with `GetRoutes`.
 	@return ApiUpdateRouteRequest
 */

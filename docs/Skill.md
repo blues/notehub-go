@@ -2,16 +2,16 @@
 
 ## Properties
 
-| Name          | Type                            | Description                                                            | Notes |
-| ------------- | ------------------------------- | ---------------------------------------------------------------------- | ----- |
-| **Content**   | **string**                      | Exact UTF-8 document. Always present, including for an empty document. |
-| **CreatedAt** | **time.Time**                   |                                                                        |
-| **Kinds**     | **[]string**                    | Effective stored kinds, independent of document front matter.          |
-| **Links**     | [**SkillLinks**](SkillLinks.md) |                                                                        |
-| **Name**      | **string**                      |                                                                        |
-| **Revision**  | **string**                      | Opaque concurrency token; ETag is this value wrapped in double quotes. |
-| **SizeBytes** | **int64**                       | UTF-8 content byte count.                                              |
-| **UpdatedAt** | **time.Time**                   |                                                                        |
+| Name          | Type                            | Description                                                                            | Notes |
+| ------------- | ------------------------------- | -------------------------------------------------------------------------------------- | ----- |
+| **Content**   | **string**                      | Exact UTF-8 document. Always present, including for an empty document.                 |
+| **CreatedAt** | **time.Time**                   | When the skill was created.                                                            |
+| **Kinds**     | **[]string**                    | Effective stored kinds, independent of document front matter.                          |
+| **Links**     | [**SkillLinks**](SkillLinks.md) |                                                                                        |
+| **Name**      | **string**                      | Skill name, a relative &#x60;.md&#x60; path such as &#x60;references/devices.md&#x60;. |
+| **Revision**  | **string**                      | Opaque concurrency token; ETag is this value wrapped in double quotes.                 |
+| **SizeBytes** | **int64**                       | UTF-8 content byte count.                                                              |
+| **UpdatedAt** | **time.Time**                   | When the skill was last changed.                                                       |
 
 ## Methods
 

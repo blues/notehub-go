@@ -2,25 +2,25 @@
 
 ## Properties
 
-| Name                    | Type                                                               | Description | Notes      |
-| ----------------------- | ------------------------------------------------------------------ | ----------- | ---------- |
-| **ArchiveCountExceeds** | Pointer to **int32**                                               |             | [optional] |
-| **ArchiveEveryMins**    | Pointer to **int32**                                               |             | [optional] |
-| **ArchiveId**           | Pointer to **string**                                              |             | [optional] |
-| **BucketEndpoint**      | Pointer to **string**                                              |             | [optional] |
-| **BucketName**          | Pointer to **string**                                              |             | [optional] |
-| **BucketRegion**        | Pointer to **string**                                              |             | [optional] |
-| **FileAccess**          | Pointer to **string**                                              |             | [optional] |
-| **FileFolder**          | Pointer to **string**                                              |             | [optional] |
-| **FileFormat**          | Pointer to **string**                                              |             | [optional] |
-| **Filter**              | Pointer to [**Filter**](Filter.md)                                 |             | [optional] |
-| **Fleets**              | Pointer to **[]string**                                            |             | [optional] |
-| **KeyId**               | Pointer to **string**                                              |             | [optional] |
-| **KeySecret**           | Pointer to **string**                                              |             | [optional] |
-| **ThrottleMs**          | Pointer to **int32**                                               |             | [optional] |
-| **Timeout**             | Pointer to **int32**                                               |             | [optional] |
-| **Transform**           | Pointer to [**RouteTransformSettings**](RouteTransformSettings.md) |             | [optional] |
-| **Url**                 | Pointer to **string**                                              |             | [optional] |
+| Name                    | Type                                                               | Description                                                                                                                                                                         | Notes      |
+| ----------------------- | ------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- |
+| **ArchiveCountExceeds** | Pointer to **int32**                                               | Upload a folder once it holds this many events. &#x60;0&#x60; uses 1000; max 25000. This or &#x60;archive_every_mins&#x60; is required.                                             | [optional] |
+| **ArchiveEveryMins**    | Pointer to **int32**                                               | Upload a folder once its oldest event is this many minutes old. &#x60;0&#x60; uses 1440 (a day); max 10080.                                                                         | [optional] |
+| **ArchiveId**           | Pointer to **string**                                              | Short name for this archive, e.g. &#x60;airnote&#x60;; available as &#x60;[id]&#x60; in &#x60;file_folder&#x60;. Required.                                                          | [optional] |
+| **BucketEndpoint**      | Pointer to **string**                                              | S3-compatible service endpoint, e.g. for Backblaze B2. Use &#x60;(default)&#x60; for AWS S3. Required.                                                                              | [optional] |
+| **BucketName**          | Pointer to **string**                                              | Bucket to upload to; created if it doesn&#39;t exist. Required.                                                                                                                     | [optional] |
+| **BucketRegion**        | Pointer to **string**                                              | Bucket region, e.g. &#x60;us-east-1&#x60;. Required.                                                                                                                                | [optional] |
+| **FileAccess**          | Pointer to **string**                                              | &#x60;private&#x60; or &#x60;public-read&#x60;. Required, but currently not applied to uploaded files.                                                                              | [optional] |
+| **FileFolder**          | Pointer to **string**                                              | Folder template for uploads, e.g. &#x60;[id]/[year]-[month]/[device]&#x60;. Also supports &#x60;[day]&#x60;, &#x60;[hour]&#x60;, &#x60;[file]&#x60; and &#x60;[sn]&#x60;. Required. | [optional] |
+| **FileFormat**          | Pointer to **string**                                              | Layout of each uploaded file. Required. - &#x60;array&#x60;: a JSON array of events - &#x60;ndjson&#x60;: one JSON event per line                                                   | [optional] |
+| **Filter**              | Pointer to [**Filter**](Filter.md)                                 |                                                                                                                                                                                     | [optional] |
+| **Fleets**              | Pointer to **[]string**                                            | FleetUIDs to send events from. Omit for all fleets; on create, &#x60;[]&#x60; sends none. Unknown UIDs are dropped.                                                                 | [optional] |
+| **KeyId**               | Pointer to **string**                                              | Access key ID with permission to upload to the bucket. Required.                                                                                                                    | [optional] |
+| **KeySecret**           | Pointer to **string**                                              | Secret access key for &#x60;key_id&#x60;. Required. Returned as &#x60;(omitted)&#x60;; send &#x60;(omitted)&#x60; to keep the stored value.                                         | [optional] |
+| **ThrottleMs**          | Pointer to **int32**                                               | Has no effect for this route type.                                                                                                                                                  | [optional] |
+| **Timeout**             | Pointer to **int32**                                               | Seconds to wait for each event to be accepted for archiving. &#x60;0&#x60; or omitted uses 15.                                                                                      | [optional] |
+| **Transform**           | Pointer to [**RouteTransformSettings**](RouteTransformSettings.md) |                                                                                                                                                                                     | [optional] |
+| **Url**                 | Pointer to **string**                                              | Has no effect for this route type.                                                                                                                                                  | [optional] |
 
 ## Methods
 

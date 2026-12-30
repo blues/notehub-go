@@ -25,7 +25,8 @@ type JobDefinitionReportOptions struct {
 	// Include project info in the report
 	AppInfo *bool `json:"app_info,omitempty"`
 	// Include project environment variables in the report
-	AppVars *bool   `json:"app_vars,omitempty"`
+	AppVars *bool `json:"app_vars,omitempty"`
+	// Optional free-form note.
 	Comment *string `json:"comment,omitempty"`
 	// Include device activity data in the report
 	DeviceActivity *bool `json:"device_activity,omitempty"`

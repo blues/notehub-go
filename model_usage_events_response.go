@@ -21,6 +21,7 @@ var _ MappedNullable = &UsageEventsResponse{}
 
 // UsageEventsResponse struct for UsageEventsResponse
 type UsageEventsResponse struct {
+	// One data point per period and group.
 	Data []UsageEventsData `json:"data"`
 	// True if there were more data points than `limit`; only the first `limit` are returned.
 	Truncated            *bool `json:"truncated,omitempty"`

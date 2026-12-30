@@ -55,8 +55,8 @@ Requires the Owner or Developer role. Returns 400 unless the notefile ends in `.
 `.dbs`, or if `payload` isn't valid base64.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param projectOrProductUID
-	@param deviceUID
+	@param projectOrProductUID ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
+	@param deviceUID DeviceUID, e.g. `dev:864475040509284`. List with `GetDevices`.
 	@param notefileID Notefile name, including its extension, e.g. `config.db` or `commands.qi`.
 	@param noteID Note ID within the notefile, e.g. `my_note`. Notes in a `.qi` notefile have IDs like `1:435`.
 	@return ApiAddDbNoteRequest
@@ -183,8 +183,8 @@ Requires the Owner or Developer role. Returns 400 unless the notefile ends in `.
 `.qis`, or if `payload` isn't valid base64.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param projectOrProductUID
-	@param deviceUID
+	@param projectOrProductUID ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
+	@param deviceUID DeviceUID, e.g. `dev:864475040509284`. List with `GetDevices`.
 	@param notefileID Notefile name, including its extension, e.g. `config.db` or `commands.qi`.
 	@return ApiAddQiNoteRequest
 */
@@ -299,8 +299,8 @@ only required for an empty one.
 Requires the Owner or Developer role. Returns 400 if the notefile already exists.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param projectOrProductUID
-	@param deviceUID
+	@param projectOrProductUID ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
+	@param deviceUID DeviceUID, e.g. `dev:864475040509284`. List with `GetDevices`.
 	@param notefileID Notefile name, including its extension, e.g. `config.db` or `commands.qi`.
 	@return ApiCreateNotefileRequest
 */
@@ -409,8 +409,8 @@ syncs again is added back as a new device; to block it instead, use `DisableDevi
 Requires the Owner or Developer role.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param projectOrProductUID
-	@param deviceUID
+	@param projectOrProductUID ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
+	@param deviceUID DeviceUID, e.g. `dev:864475040509284`. List with `GetDevices`.
 	@return ApiDeleteDeviceRequest
 */
 func (a *DeviceAPIService) DeleteDevice(ctx context.Context, projectOrProductUID string, deviceUID string) ApiDeleteDeviceRequest {
@@ -517,8 +517,8 @@ variables with the same name then apply. Deleting a variable that doesn't exist 
 Requires the Owner or Developer role.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param projectOrProductUID
-	@param deviceUID
+	@param projectOrProductUID ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
+	@param deviceUID DeviceUID, e.g. `dev:864475040509284`. List with `GetDevices`.
 	@param key The environment variable key to delete.
 	@return ApiDeleteDeviceEnvironmentVariableRequest
 */
@@ -641,8 +641,8 @@ Delete one note from a notefile on a device. To delete whole notefiles, use
 Requires the Owner or Developer role.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param projectOrProductUID
-	@param deviceUID
+	@param projectOrProductUID ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
+	@param deviceUID DeviceUID, e.g. `dev:864475040509284`. List with `GetDevices`.
 	@param notefileID Notefile name, including its extension, e.g. `config.db` or `commands.qi`.
 	@param noteID Note ID within the notefile, e.g. `my_note`. Notes in a `.qi` notefile have IDs like `1:435`.
 	@return ApiDeleteNoteRequest
@@ -760,8 +760,8 @@ Delete notefiles and all their notes from a device. To delete one note, use `Del
 Requires the Owner or Developer role. Returns 400 if `files` is empty.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param projectOrProductUID
-	@param deviceUID
+	@param projectOrProductUID ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
+	@param deviceUID DeviceUID, e.g. `dev:864475040509284`. List with `GetDevices`.
 	@return ApiDeleteNotefilesRequest
 */
 func (a *DeviceAPIService) DeleteNotefiles(ctx context.Context, projectOrProductUID string, deviceUID string) ApiDeleteNotefilesRequest {
@@ -872,8 +872,8 @@ data stay in the project; undo with `EnableDevice`. Does nothing if it's already
 Requires the Owner or Developer role.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param projectOrProductUID
-	@param deviceUID
+	@param projectOrProductUID ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
+	@param deviceUID DeviceUID, e.g. `dev:864475040509284`. List with `GetDevices`.
 	@return ApiDisableDeviceRequest
 */
 func (a *DeviceAPIService) DisableDevice(ctx context.Context, projectOrProductUID string, deviceUID string) ApiDisableDeviceRequest {
@@ -980,8 +980,8 @@ Requires the Owner or Developer role. Returns 409 if the device's cellular servi
 deactivated; it must be reactivated instead.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param projectOrProductUID
-	@param deviceUID
+	@param projectOrProductUID ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
+	@param deviceUID DeviceUID, e.g. `dev:864475040509284`. List with `GetDevices`.
 	@return ApiEnableDeviceRequest
 */
 func (a *DeviceAPIService) EnableDevice(ctx context.Context, projectOrProductUID string, deviceUID string) ApiEnableDeviceRequest {
@@ -1104,8 +1104,8 @@ With `delete=true`, the note is deleted after it is read, which requires the Own
 Developer role.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param projectOrProductUID
-	@param deviceUID
+	@param projectOrProductUID ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
+	@param deviceUID DeviceUID, e.g. `dev:864475040509284`. List with `GetDevices`.
 	@param notefileID Notefile name, including its extension, e.g. `config.db` or `commands.qi`.
 	@param noteID Note ID within the notefile, e.g. `my_note`. Notes in a `.qi` notefile have IDs like `1:435`.
 	@return ApiGetDbNoteRequest
@@ -1234,8 +1234,8 @@ SIM usage and DFU state. To find devices by tag, serial number or other fields, 
 `GetDevices`.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param projectOrProductUID
-	@param deviceUID
+	@param projectOrProductUID ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
+	@param deviceUID DeviceUID, e.g. `dev:864475040509284`. List with `GetDevices`.
 	@return ApiGetDeviceRequest
 */
 func (a *DeviceAPIService) GetDevice(ctx context.Context, projectOrProductUID string, deviceUID string) ApiGetDeviceRequest {
@@ -1352,8 +1352,8 @@ a tree. Each variable has its precedence and whether it is used or overridden. F
 resolved values, use `GetDeviceEnvironmentVariables`.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param projectOrProductUID
-	@param deviceUID
+	@param projectOrProductUID ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
+	@param deviceUID DeviceUID, e.g. `dev:864475040509284`. List with `GetDevices`.
 	@return ApiGetDeviceEnvironmentHierarchyRequest
 */
 func (a *DeviceAPIService) GetDeviceEnvironmentHierarchy(ctx context.Context, projectOrProductUID string, deviceUID string) ApiGetDeviceEnvironmentHierarchyRequest {
@@ -1463,8 +1463,8 @@ override. To see where each value comes from, use
 `GetDeviceEnvironmentHierarchy`.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param projectOrProductUID
-	@param deviceUID
+	@param projectOrProductUID ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
+	@param deviceUID DeviceUID, e.g. `dev:864475040509284`. List with `GetDevices`.
 	@return ApiGetDeviceEnvironmentVariablesRequest
 */
 func (a *DeviceAPIService) GetDeviceEnvironmentVariables(ctx context.Context, projectOrProductUID string, deviceUID string) ApiGetDeviceEnvironmentVariablesRequest {
@@ -1590,8 +1590,8 @@ Get a device's environment variables using its PIN instead of an API token. Pass
 Returns 401 if the project's device dashboard URL has no `[pin]`, or the PIN is wrong.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param productUID
-	@param deviceUID
+	@param productUID ProductUID, e.g. `com.blues.bridge:sensors`. List with `GetProducts`.
+	@param deviceUID DeviceUID, e.g. `dev:864475040509284`. List with `GetDevices`.
 	@return ApiGetDeviceEnvironmentVariablesByPinRequest
 */
 func (a *DeviceAPIService) GetDeviceEnvironmentVariablesByPin(ctx context.Context, productUID string, deviceUID string) ApiGetDeviceEnvironmentVariablesByPinRequest {
@@ -1735,8 +1735,8 @@ To filter by date, pass both `startDate` and `endDate`; `startDate` alone return
 the same value for both returns every entry.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param projectOrProductUID
-	@param deviceUID
+	@param projectOrProductUID ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
+	@param deviceUID DeviceUID, e.g. `dev:864475040509284`. List with `GetDevices`.
 	@return ApiGetDeviceHealthLogRequest
 */
 func (a *DeviceAPIService) GetDeviceHealthLog(ctx context.Context, projectOrProductUID string, deviceUID string) ApiGetDeviceHealthLogRequest {
@@ -1861,11 +1861,13 @@ type ApiGetDeviceJourneyRequest struct {
 	pageNum             *int32
 }
 
+// How many results to return per page.
 func (r ApiGetDeviceJourneyRequest) PageSize(pageSize int32) ApiGetDeviceJourneyRequest {
 	r.pageSize = &pageSize
 	return r
 }
 
+// Page number, starting at 1. Can&#39;t be combined with &#x60;cursor&#x60;.
 func (r ApiGetDeviceJourneyRequest) PageNum(pageNum int32) ApiGetDeviceJourneyRequest {
 	r.pageNum = &pageNum
 	return r
@@ -1885,8 +1887,8 @@ The events are paginated; `journey.has_more` is true if there are more. Returns 
 journey doesn't exist, and 403 if the organization is suspended.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param projectOrProductUID
-	@param deviceUID
+	@param projectOrProductUID ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
+	@param deviceUID DeviceUID, e.g. `dev:864475040509284`. List with `GetDevices`.
 	@param journeyID Identifier of the journey, taken from the numeric `journey` field in the event body (a Unix timestamp marking the start of the journey).
 	@return ApiGetDeviceJourneyRequest
 */
@@ -2037,8 +2039,8 @@ Returns at most 100; `has_more` is true if there are more. `startDate` and `endD
 on the journey's start. Returns 403 if the organization is suspended.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param projectOrProductUID
-	@param deviceUID
+	@param projectOrProductUID ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
+	@param deviceUID DeviceUID, e.g. `dev:864475040509284`. List with `GetDevices`.
 	@return ApiGetDeviceJourneysRequest
 */
 func (a *DeviceAPIService) GetDeviceJourneys(ctx context.Context, projectOrProductUID string, deviceUID string) ApiGetDeviceJourneysRequest {
@@ -2162,8 +2164,8 @@ Get the most recent event from each of a device's notefiles, sorted by notefile 
 Returns 403 if the organization is suspended.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param projectOrProductUID
-	@param deviceUID
+	@param projectOrProductUID ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
+	@param deviceUID DeviceUID, e.g. `dev:864475040509284`. List with `GetDevices`.
 	@return ApiGetDeviceLatestEventsRequest
 */
 func (a *DeviceAPIService) GetDeviceLatestEvents(ctx context.Context, projectOrProductUID string, deviceUID string) ApiGetDeviceLatestEventsRequest {
@@ -2281,8 +2283,8 @@ expiry. Covers the built-in SIM and any external SIM, but not satellite plans.
 Returns 404 if the device has no cellular or satellite SIM.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param projectOrProductUID
-	@param deviceUID
+	@param projectOrProductUID ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
+	@param deviceUID DeviceUID, e.g. `dev:864475040509284`. List with `GetDevices`.
 	@return ApiGetDevicePlansRequest
 */
 func (a *DeviceAPIService) GetDevicePlans(ctx context.Context, projectOrProductUID string, deviceUID string) ApiGetDevicePlansRequest {
@@ -2398,8 +2400,8 @@ Get one Notecard's public key, in PEM format. For every device in the project, u
 `GetDevicePublicKeys`.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param projectOrProductUID
-	@param deviceUID
+	@param projectOrProductUID ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
+	@param deviceUID DeviceUID, e.g. `dev:864475040509284`. List with `GetDevices`.
 	@return ApiGetDevicePublicKeyRequest
 */
 func (a *DeviceAPIService) GetDevicePublicKey(ctx context.Context, projectOrProductUID string, deviceUID string) ApiGetDevicePublicKeyRequest {
@@ -2506,17 +2508,19 @@ type ApiGetDevicePublicKeysRequest struct {
 	cursor              *string
 }
 
+// How many results to return per page.
 func (r ApiGetDevicePublicKeysRequest) PageSize(pageSize int32) ApiGetDevicePublicKeysRequest {
 	r.pageSize = &pageSize
 	return r
 }
 
+// Page number, starting at 1. Can&#39;t be combined with &#x60;cursor&#x60;.
 func (r ApiGetDevicePublicKeysRequest) PageNum(pageNum int32) ApiGetDevicePublicKeysRequest {
 	r.pageNum = &pageNum
 	return r
 }
 
-// If supplied, results are returned in ascending order of modification time. A cursor is a timestamp: Unix epoch microseconds (UTC), optionally followed by &#x60;.N&#x60;. To start at a time, pass the bare microsecond value (inclusive; e.g. now minus 30 days); 0 starts from the beginning. To resume, pass next_cursor (or X-Next-Cursor) back unchanged; &#x60;.N&#x60; is the serial of the last row read at that microsecond, so nothing repeats or is skipped.
+// Read in ascending modification order. Start with &#x60;0&#x60; for the beginning, or a Unix time in microseconds (inclusive), e.g. now minus 30 days. To resume, pass back &#x60;next_cursor&#x60; or &#x60;X-Next-Cursor&#x60; unchanged; its &#x60;.N&#x60; suffix ensures no row repeats or is skipped.
 func (r ApiGetDevicePublicKeysRequest) Cursor(cursor string) ApiGetDevicePublicKeysRequest {
 	r.cursor = &cursor
 	return r
@@ -2534,7 +2538,7 @@ List the public key of every device in a project. For one device, use `GetDevice
 Paginated. Deleted devices are included only when reading with a `cursor`.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param projectOrProductUID
+	@param projectOrProductUID ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
 	@return ApiGetDevicePublicKeysRequest
 */
 func (a *DeviceAPIService) GetDevicePublicKeys(ctx context.Context, projectOrProductUID string) ApiGetDevicePublicKeysRequest {
@@ -2658,19 +2662,23 @@ type ApiGetDeviceSessionsRequest struct {
 	startDate           *int64
 	endDate             *int64
 	firstSync           *bool
+	selectFields        *string
+	compression         *string
 }
 
+// How many results to return per page.
 func (r ApiGetDeviceSessionsRequest) PageSize(pageSize int32) ApiGetDeviceSessionsRequest {
 	r.pageSize = &pageSize
 	return r
 }
 
+// Page number, starting at 1. Can&#39;t be combined with &#x60;cursor&#x60;.
 func (r ApiGetDeviceSessionsRequest) PageNum(pageNum int32) ApiGetDeviceSessionsRequest {
 	r.pageNum = &pageNum
 	return r
 }
 
-// If supplied, results are returned in ascending order of modification time. A cursor is a timestamp: Unix epoch microseconds (UTC), optionally followed by &#x60;.N&#x60;. To start at a time, pass the bare microsecond value (inclusive; e.g. now minus 30 days); 0 starts from the beginning. To resume, pass next_cursor (or X-Next-Cursor) back unchanged; &#x60;.N&#x60; is the serial of the last row read at that microsecond, so nothing repeats or is skipped.
+// Read in ascending modification order. Start with &#x60;0&#x60; for the beginning, or a Unix time in microseconds (inclusive), e.g. now minus 30 days. To resume, pass back &#x60;next_cursor&#x60; or &#x60;X-Next-Cursor&#x60; unchanged; its &#x60;.N&#x60; suffix ensures no row repeats or is skipped.
 func (r ApiGetDeviceSessionsRequest) Cursor(cursor string) ApiGetDeviceSessionsRequest {
 	r.cursor = &cursor
 	return r
@@ -2694,6 +2702,18 @@ func (r ApiGetDeviceSessionsRequest) FirstSync(firstSync bool) ApiGetDeviceSessi
 	return r
 }
 
+// Comma-separated fields to keep in each NDJSON or CSV row. Dot paths select nested fields. Returns 400 when sent without an &#x60;Accept&#x60; that asks for NDJSON or CSV.
+func (r ApiGetDeviceSessionsRequest) SelectFields(selectFields string) ApiGetDeviceSessionsRequest {
+	r.selectFields = &selectFields
+	return r
+}
+
+// &#x60;gzip&#x60; sends the NDJSON or CSV stream as a gzip file (&#x60;application/gzip&#x60;). Without it, streams use &#x60;Content-Encoding: gzip&#x60; when &#x60;Accept-Encoding&#x60; lists gzip, except for requests with cookies, which are never compressed. The 500 MB limit counts bytes before compression. Returns 400 when sent with cookies, with &#x60;format&#x3D;csv&#x60; on events, or without an &#x60;Accept&#x60; that asks for NDJSON or CSV.
+func (r ApiGetDeviceSessionsRequest) Compression(compression string) ApiGetDeviceSessionsRequest {
+	r.compression = &compression
+	return r
+}
+
 func (r ApiGetDeviceSessionsRequest) Execute() (*GetDeviceSessions200Response, *http.Response, error) {
 	return r.ApiService.GetDeviceSessionsExecute(r)
 }
@@ -2708,8 +2728,8 @@ session began. For every device's sessions, use `GetSessions`.
 Paginated.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param projectOrProductUID
-	@param deviceUID
+	@param projectOrProductUID ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
+	@param deviceUID DeviceUID, e.g. `dev:864475040509284`. List with `GetDevices`.
 	@return ApiGetDeviceSessionsRequest
 */
 func (a *DeviceAPIService) GetDeviceSessions(ctx context.Context, projectOrProductUID string, deviceUID string) ApiGetDeviceSessionsRequest {
@@ -2775,6 +2795,12 @@ func (a *DeviceAPIService) GetDeviceSessionsExecute(r ApiGetDeviceSessionsReques
 		parameterAddToHeaderOrQuery(localVarQueryParams, "firstSync", defaultValue, "form", "")
 		r.firstSync = &defaultValue
 	}
+	if r.selectFields != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "selectFields", r.selectFields, "form", "")
+	}
+	if r.compression != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "compression", r.compression, "form", "")
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -2785,7 +2811,7 @@ func (a *DeviceAPIService) GetDeviceSessionsExecute(r ApiGetDeviceSessionsReques
 	}
 
 	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"application/json"}
+	localVarHTTPHeaderAccepts := []string{"application/json", "application/gzip", "application/x-ndjson", "text/csv"}
 
 	// set Accept header
 	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
@@ -2853,74 +2879,91 @@ type ApiGetDevicesRequest struct {
 	hostFirmware        *[]string
 	productUID          *[]string
 	sku                 *[]string
+	selectFields        *string
+	compression         *string
 }
 
+// How many results to return per page.
 func (r ApiGetDevicesRequest) PageSize(pageSize int32) ApiGetDevicesRequest {
 	r.pageSize = &pageSize
 	return r
 }
 
+// Page number, starting at 1. Can&#39;t be combined with &#x60;cursor&#x60;.
 func (r ApiGetDevicesRequest) PageNum(pageNum int32) ApiGetDevicesRequest {
 	r.pageNum = &pageNum
 	return r
 }
 
-// If supplied, results are returned in ascending order of modification time. A cursor is a timestamp: Unix epoch microseconds (UTC), optionally followed by &#x60;.N&#x60;. To start at a time, pass the bare microsecond value (inclusive; e.g. now minus 30 days); 0 starts from the beginning. To resume, pass next_cursor (or X-Next-Cursor) back unchanged; &#x60;.N&#x60; is the serial of the last row read at that microsecond, so nothing repeats or is skipped.
+// Read in ascending modification order. Start with &#x60;0&#x60; for the beginning, or a Unix time in microseconds (inclusive), e.g. now minus 30 days. To resume, pass back &#x60;next_cursor&#x60; or &#x60;X-Next-Cursor&#x60; unchanged; its &#x60;.N&#x60; suffix ensures no row repeats or is skipped.
 func (r ApiGetDevicesRequest) Cursor(cursor string) ApiGetDevicesRequest {
 	r.cursor = &cursor
 	return r
 }
 
-// A DeviceUID.
+// DeviceUIDs to filter by. Device and DFU calls match substrings, any case.
 func (r ApiGetDevicesRequest) DeviceUID(deviceUID []string) ApiGetDevicesRequest {
 	r.deviceUID = &deviceUID
 	return r
 }
 
-// Tag filter. Matches the whole tag, case-insensitive. Use &#x60;*&#x60; as a wildcard and &#x60;\\*&#x60; to match a literal &#x60;*&#x60;; all other characters, including &#x60;%&#x60; and &#x60;_&#x60;, match literally. For example, &#x60;51*&#x60; matches tags starting with &#x60;51&#x60;.
+// Whole tag, any case. &#x60;*&#x60; is a wildcard and &#x60;\\*&#x60; a literal &#x60;*&#x60;; &#x60;%&#x60; and &#x60;_&#x60; are literal.
 func (r ApiGetDevicesRequest) Tag(tag []string) ApiGetDevicesRequest {
 	r.tag = &tag
 	return r
 }
 
-// Serial number filter. Matches any value containing the filter text. Use &#x60;*&#x60; as a wildcard and &#x60;\\*&#x60; to match a literal &#x60;*&#x60;; all other characters, including &#x60;%&#x60; and &#x60;_&#x60;, match literally.
+// Serial number substring. &#x60;*&#x60; is a wildcard and &#x60;\\*&#x60; a literal &#x60;*&#x60;; &#x60;%&#x60; and &#x60;_&#x60; are literal.
 func (r ApiGetDevicesRequest) SerialNumber(serialNumber []string) ApiGetDevicesRequest {
 	r.serialNumber = &serialNumber
 	return r
 }
 
+// Return only devices in these fleets (FleetUIDs). Repeat for more than one.
 func (r ApiGetDevicesRequest) FleetUID(fleetUID []string) ApiGetDevicesRequest {
 	r.fleetUID = &fleetUID
 	return r
 }
 
-// Firmware version filter. Matches any value containing the filter text. Use &#x60;*&#x60; as a wildcard and &#x60;\\*&#x60; to match a literal &#x60;*&#x60;; all other characters, including &#x60;%&#x60; and &#x60;_&#x60;, match literally.
+// Notecard firmware substring. &#x60;*&#x60; is a wildcard and &#x60;\\*&#x60; a literal &#x60;*&#x60;; &#x60;%&#x60; and &#x60;_&#x60; are literal.
 func (r ApiGetDevicesRequest) NotecardFirmware(notecardFirmware []string) ApiGetDevicesRequest {
 	r.notecardFirmware = &notecardFirmware
 	return r
 }
 
-// Location filter. Matches any value containing the filter text. Use &#x60;*&#x60; as a wildcard and &#x60;\\*&#x60; to match a literal &#x60;*&#x60;; all other characters, including &#x60;%&#x60; and &#x60;_&#x60;, match literally.
+// Location substring. &#x60;*&#x60; is a wildcard and &#x60;\\*&#x60; a literal &#x60;*&#x60;; &#x60;%&#x60; and &#x60;_&#x60; are literal.
 func (r ApiGetDevicesRequest) Location(location []string) ApiGetDevicesRequest {
 	r.location = &location
 	return r
 }
 
-// Host firmware filter. Matches any value containing the filter text. Use &#x60;*&#x60; as a wildcard and &#x60;\\*&#x60; to match a literal &#x60;*&#x60;; all other characters, including &#x60;%&#x60; and &#x60;_&#x60;, match literally.
+// Host firmware version substring. &#x60;*&#x60; is a wildcard and &#x60;\\*&#x60; a literal &#x60;*&#x60;; &#x60;%&#x60; and &#x60;_&#x60; are literal.
 func (r ApiGetDevicesRequest) HostFirmware(hostFirmware []string) ApiGetDevicesRequest {
 	r.hostFirmware = &hostFirmware
 	return r
 }
 
-// ProductUID filter. Matches any value containing the filter text, case-insensitive. Use &#x60;*&#x60; as a wildcard and &#x60;\\*&#x60; to match a literal &#x60;*&#x60;; all other characters, including &#x60;%&#x60; and &#x60;_&#x60;, match literally.
+// ProductUID substring, any case. &#x60;*&#x60; is a wildcard and &#x60;\\*&#x60; a literal &#x60;*&#x60;; &#x60;%&#x60; and &#x60;_&#x60; are literal.
 func (r ApiGetDevicesRequest) ProductUID(productUID []string) ApiGetDevicesRequest {
 	r.productUID = &productUID
 	return r
 }
 
-// SKU filter. Matches any value containing the filter text. Use &#x60;*&#x60; as a wildcard and &#x60;\\*&#x60; to match a literal &#x60;*&#x60;; all other characters, including &#x60;%&#x60; and &#x60;_&#x60;, match literally.
+// SKU substring. &#x60;*&#x60; is a wildcard and &#x60;\\*&#x60; a literal &#x60;*&#x60;; &#x60;%&#x60; and &#x60;_&#x60; are literal.
 func (r ApiGetDevicesRequest) Sku(sku []string) ApiGetDevicesRequest {
 	r.sku = &sku
+	return r
+}
+
+// Comma-separated fields to keep in each NDJSON or CSV row. Dot paths select nested fields. Returns 400 when sent without an &#x60;Accept&#x60; that asks for NDJSON or CSV.
+func (r ApiGetDevicesRequest) SelectFields(selectFields string) ApiGetDevicesRequest {
+	r.selectFields = &selectFields
+	return r
+}
+
+// &#x60;gzip&#x60; sends the NDJSON or CSV stream as a gzip file (&#x60;application/gzip&#x60;). Without it, streams use &#x60;Content-Encoding: gzip&#x60; when &#x60;Accept-Encoding&#x60; lists gzip, except for requests with cookies, which are never compressed. The 500 MB limit counts bytes before compression. Returns 400 when sent with cookies, with &#x60;format&#x3D;csv&#x60; on events, or without an &#x60;Accept&#x60; that asks for NDJSON or CSV.
+func (r ApiGetDevicesRequest) Compression(compression string) ApiGetDevicesRequest {
+	r.compression = &compression
 	return r
 }
 
@@ -2937,7 +2980,7 @@ location and firmware version. For one fleet's devices, use `GetFleetDevices`.
 Paginated.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param projectOrProductUID
+	@param projectOrProductUID ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
 	@return ApiGetDevicesRequest
 */
 func (a *DeviceAPIService) GetDevices(ctx context.Context, projectOrProductUID string) ApiGetDevicesRequest {
@@ -3087,6 +3130,12 @@ func (a *DeviceAPIService) GetDevicesExecute(r ApiGetDevicesRequest) (*GetDevice
 			parameterAddToHeaderOrQuery(localVarQueryParams, "sku", t, "form", "multi")
 		}
 	}
+	if r.selectFields != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "selectFields", r.selectFields, "form", "")
+	}
+	if r.compression != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "compression", r.compression, "form", "")
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -3097,7 +3146,7 @@ func (a *DeviceAPIService) GetDevicesExecute(r ApiGetDevicesRequest) (*GetDevice
 	}
 
 	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"application/json"}
+	localVarHTTPHeaderAccepts := []string{"application/json", "application/gzip", "application/x-ndjson", "text/csv"}
 
 	// set Accept header
 	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
@@ -3165,69 +3214,85 @@ type ApiGetFleetDevicesRequest struct {
 	hostFirmware        *[]string
 	productUID          *[]string
 	sku                 *[]string
+	selectFields        *string
+	compression         *string
 }
 
+// How many results to return per page.
 func (r ApiGetFleetDevicesRequest) PageSize(pageSize int32) ApiGetFleetDevicesRequest {
 	r.pageSize = &pageSize
 	return r
 }
 
+// Page number, starting at 1. Can&#39;t be combined with &#x60;cursor&#x60;.
 func (r ApiGetFleetDevicesRequest) PageNum(pageNum int32) ApiGetFleetDevicesRequest {
 	r.pageNum = &pageNum
 	return r
 }
 
-// If supplied, results are returned in ascending order of modification time. A cursor is a timestamp: Unix epoch microseconds (UTC), optionally followed by &#x60;.N&#x60;. To start at a time, pass the bare microsecond value (inclusive; e.g. now minus 30 days); 0 starts from the beginning. To resume, pass next_cursor (or X-Next-Cursor) back unchanged; &#x60;.N&#x60; is the serial of the last row read at that microsecond, so nothing repeats or is skipped.
+// Read in ascending modification order. Start with &#x60;0&#x60; for the beginning, or a Unix time in microseconds (inclusive), e.g. now minus 30 days. To resume, pass back &#x60;next_cursor&#x60; or &#x60;X-Next-Cursor&#x60; unchanged; its &#x60;.N&#x60; suffix ensures no row repeats or is skipped.
 func (r ApiGetFleetDevicesRequest) Cursor(cursor string) ApiGetFleetDevicesRequest {
 	r.cursor = &cursor
 	return r
 }
 
-// A DeviceUID.
+// DeviceUIDs to filter by. Device and DFU calls match substrings, any case.
 func (r ApiGetFleetDevicesRequest) DeviceUID(deviceUID []string) ApiGetFleetDevicesRequest {
 	r.deviceUID = &deviceUID
 	return r
 }
 
-// Tag filter. Matches the whole tag, case-insensitive. Use &#x60;*&#x60; as a wildcard and &#x60;\\*&#x60; to match a literal &#x60;*&#x60;; all other characters, including &#x60;%&#x60; and &#x60;_&#x60;, match literally. For example, &#x60;51*&#x60; matches tags starting with &#x60;51&#x60;.
+// Whole tag, any case. &#x60;*&#x60; is a wildcard and &#x60;\\*&#x60; a literal &#x60;*&#x60;; &#x60;%&#x60; and &#x60;_&#x60; are literal.
 func (r ApiGetFleetDevicesRequest) Tag(tag []string) ApiGetFleetDevicesRequest {
 	r.tag = &tag
 	return r
 }
 
-// Serial number filter. Matches any value containing the filter text. Use &#x60;*&#x60; as a wildcard and &#x60;\\*&#x60; to match a literal &#x60;*&#x60;; all other characters, including &#x60;%&#x60; and &#x60;_&#x60;, match literally.
+// Serial number substring. &#x60;*&#x60; is a wildcard and &#x60;\\*&#x60; a literal &#x60;*&#x60;; &#x60;%&#x60; and &#x60;_&#x60; are literal.
 func (r ApiGetFleetDevicesRequest) SerialNumber(serialNumber []string) ApiGetFleetDevicesRequest {
 	r.serialNumber = &serialNumber
 	return r
 }
 
-// Firmware version filter. Matches any value containing the filter text. Use &#x60;*&#x60; as a wildcard and &#x60;\\*&#x60; to match a literal &#x60;*&#x60;; all other characters, including &#x60;%&#x60; and &#x60;_&#x60;, match literally.
+// Notecard firmware substring. &#x60;*&#x60; is a wildcard and &#x60;\\*&#x60; a literal &#x60;*&#x60;; &#x60;%&#x60; and &#x60;_&#x60; are literal.
 func (r ApiGetFleetDevicesRequest) NotecardFirmware(notecardFirmware []string) ApiGetFleetDevicesRequest {
 	r.notecardFirmware = &notecardFirmware
 	return r
 }
 
-// Location filter. Matches any value containing the filter text. Use &#x60;*&#x60; as a wildcard and &#x60;\\*&#x60; to match a literal &#x60;*&#x60;; all other characters, including &#x60;%&#x60; and &#x60;_&#x60;, match literally.
+// Location substring. &#x60;*&#x60; is a wildcard and &#x60;\\*&#x60; a literal &#x60;*&#x60;; &#x60;%&#x60; and &#x60;_&#x60; are literal.
 func (r ApiGetFleetDevicesRequest) Location(location []string) ApiGetFleetDevicesRequest {
 	r.location = &location
 	return r
 }
 
-// Host firmware filter. Matches any value containing the filter text. Use &#x60;*&#x60; as a wildcard and &#x60;\\*&#x60; to match a literal &#x60;*&#x60;; all other characters, including &#x60;%&#x60; and &#x60;_&#x60;, match literally.
+// Host firmware version substring. &#x60;*&#x60; is a wildcard and &#x60;\\*&#x60; a literal &#x60;*&#x60;; &#x60;%&#x60; and &#x60;_&#x60; are literal.
 func (r ApiGetFleetDevicesRequest) HostFirmware(hostFirmware []string) ApiGetFleetDevicesRequest {
 	r.hostFirmware = &hostFirmware
 	return r
 }
 
-// ProductUID filter. Matches any value containing the filter text, case-insensitive. Use &#x60;*&#x60; as a wildcard and &#x60;\\*&#x60; to match a literal &#x60;*&#x60;; all other characters, including &#x60;%&#x60; and &#x60;_&#x60;, match literally.
+// ProductUID substring, any case. &#x60;*&#x60; is a wildcard and &#x60;\\*&#x60; a literal &#x60;*&#x60;; &#x60;%&#x60; and &#x60;_&#x60; are literal.
 func (r ApiGetFleetDevicesRequest) ProductUID(productUID []string) ApiGetFleetDevicesRequest {
 	r.productUID = &productUID
 	return r
 }
 
-// SKU filter. Matches any value containing the filter text. Use &#x60;*&#x60; as a wildcard and &#x60;\\*&#x60; to match a literal &#x60;*&#x60;; all other characters, including &#x60;%&#x60; and &#x60;_&#x60;, match literally.
+// SKU substring. &#x60;*&#x60; is a wildcard and &#x60;\\*&#x60; a literal &#x60;*&#x60;; &#x60;%&#x60; and &#x60;_&#x60; are literal.
 func (r ApiGetFleetDevicesRequest) Sku(sku []string) ApiGetFleetDevicesRequest {
 	r.sku = &sku
+	return r
+}
+
+// Comma-separated fields to keep in each NDJSON or CSV row. Dot paths select nested fields. Returns 400 when sent without an &#x60;Accept&#x60; that asks for NDJSON or CSV.
+func (r ApiGetFleetDevicesRequest) SelectFields(selectFields string) ApiGetFleetDevicesRequest {
+	r.selectFields = &selectFields
+	return r
+}
+
+// &#x60;gzip&#x60; sends the NDJSON or CSV stream as a gzip file (&#x60;application/gzip&#x60;). Without it, streams use &#x60;Content-Encoding: gzip&#x60; when &#x60;Accept-Encoding&#x60; lists gzip, except for requests with cookies, which are never compressed. The 500 MB limit counts bytes before compression. Returns 400 when sent with cookies, with &#x60;format&#x3D;csv&#x60; on events, or without an &#x60;Accept&#x60; that asks for NDJSON or CSV.
+func (r ApiGetFleetDevicesRequest) Compression(compression string) ApiGetFleetDevicesRequest {
+	r.compression = &compression
 	return r
 }
 
@@ -3244,8 +3309,8 @@ fleets instead, use `GetDeviceFleets`.
 Paginated. Returns 404 if the fleet doesn't exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param projectOrProductUID
-	@param fleetUID
+	@param projectOrProductUID ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
+	@param fleetUID FleetUID, e.g. `fleet:1042ddc5-3b2c-4cec-b1fb-d3040538094d`. List with `GetFleets`.
 	@return ApiGetFleetDevicesRequest
 */
 func (a *DeviceAPIService) GetFleetDevices(ctx context.Context, projectOrProductUID string, fleetUID string) ApiGetFleetDevicesRequest {
@@ -3386,6 +3451,12 @@ func (a *DeviceAPIService) GetFleetDevicesExecute(r ApiGetFleetDevicesRequest) (
 			parameterAddToHeaderOrQuery(localVarQueryParams, "sku", t, "form", "multi")
 		}
 	}
+	if r.selectFields != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "selectFields", r.selectFields, "form", "")
+	}
+	if r.compression != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "compression", r.compression, "form", "")
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -3396,7 +3467,7 @@ func (a *DeviceAPIService) GetFleetDevicesExecute(r ApiGetFleetDevicesRequest) (
 	}
 
 	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"application/json"}
+	localVarHTTPHeaderAccepts := []string{"application/json", "application/gzip", "application/x-ndjson", "text/csv"}
 
 	// set Accept header
 	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
@@ -3492,8 +3563,8 @@ With `delete=true`, the returned notes are deleted, which requires the Owner or 
 role. Returns 400 if `notefileID` has no valid notefile extension.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param projectOrProductUID
-	@param deviceUID
+	@param projectOrProductUID ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
+	@param deviceUID DeviceUID, e.g. `dev:864475040509284`. List with `GetDevices`.
 	@param notefileID Notefile name, including its extension, e.g. `config.db` or `commands.qi`.
 	@return ApiGetNotefileRequest
 */
@@ -3615,19 +3686,23 @@ type ApiGetSessionsRequest struct {
 	firstSync           *bool
 	deviceUID           *[]string
 	fleetUID            *[]string
+	selectFields        *string
+	compression         *string
 }
 
+// How many results to return per page.
 func (r ApiGetSessionsRequest) PageSize(pageSize int32) ApiGetSessionsRequest {
 	r.pageSize = &pageSize
 	return r
 }
 
+// Page number, starting at 1. Can&#39;t be combined with &#x60;cursor&#x60;.
 func (r ApiGetSessionsRequest) PageNum(pageNum int32) ApiGetSessionsRequest {
 	r.pageNum = &pageNum
 	return r
 }
 
-// If supplied, results are returned in ascending order of modification time. A cursor is a timestamp: Unix epoch microseconds (UTC), optionally followed by &#x60;.N&#x60;. To start at a time, pass the bare microsecond value (inclusive; e.g. now minus 30 days); 0 starts from the beginning. To resume, pass next_cursor (or X-Next-Cursor) back unchanged; &#x60;.N&#x60; is the serial of the last row read at that microsecond, so nothing repeats or is skipped.
+// Read in ascending modification order. Start with &#x60;0&#x60; for the beginning, or a Unix time in microseconds (inclusive), e.g. now minus 30 days. To resume, pass back &#x60;next_cursor&#x60; or &#x60;X-Next-Cursor&#x60; unchanged; its &#x60;.N&#x60; suffix ensures no row repeats or is skipped.
 func (r ApiGetSessionsRequest) Cursor(cursor string) ApiGetSessionsRequest {
 	r.cursor = &cursor
 	return r
@@ -3651,14 +3726,27 @@ func (r ApiGetSessionsRequest) FirstSync(firstSync bool) ApiGetSessionsRequest {
 	return r
 }
 
-// A DeviceUID.
+// DeviceUIDs to filter by. Device and DFU calls match substrings, any case.
 func (r ApiGetSessionsRequest) DeviceUID(deviceUID []string) ApiGetSessionsRequest {
 	r.deviceUID = &deviceUID
 	return r
 }
 
+// Return only devices in these fleets (FleetUIDs). Repeat for more than one.
 func (r ApiGetSessionsRequest) FleetUID(fleetUID []string) ApiGetSessionsRequest {
 	r.fleetUID = &fleetUID
+	return r
+}
+
+// Comma-separated fields to keep in each NDJSON or CSV row. Dot paths select nested fields. Returns 400 when sent without an &#x60;Accept&#x60; that asks for NDJSON or CSV.
+func (r ApiGetSessionsRequest) SelectFields(selectFields string) ApiGetSessionsRequest {
+	r.selectFields = &selectFields
+	return r
+}
+
+// &#x60;gzip&#x60; sends the NDJSON or CSV stream as a gzip file (&#x60;application/gzip&#x60;). Without it, streams use &#x60;Content-Encoding: gzip&#x60; when &#x60;Accept-Encoding&#x60; lists gzip, except for requests with cookies, which are never compressed. The 500 MB limit counts bytes before compression. Returns 400 when sent with cookies, with &#x60;format&#x3D;csv&#x60; on events, or without an &#x60;Accept&#x60; that asks for NDJSON or CSV.
+func (r ApiGetSessionsRequest) Compression(compression string) ApiGetSessionsRequest {
+	r.compression = &compression
 	return r
 }
 
@@ -3676,7 +3764,7 @@ match any of their values; `fleetUID` matches the fleets recorded on the session
 Paginated.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param projectOrProductUID
+	@param projectOrProductUID ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
 	@return ApiGetSessionsRequest
 */
 func (a *DeviceAPIService) GetSessions(ctx context.Context, projectOrProductUID string) ApiGetSessionsRequest {
@@ -3762,6 +3850,12 @@ func (a *DeviceAPIService) GetSessionsExecute(r ApiGetSessionsRequest) (*GetDevi
 			parameterAddToHeaderOrQuery(localVarQueryParams, "fleetUID", t, "form", "multi")
 		}
 	}
+	if r.selectFields != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "selectFields", r.selectFields, "form", "")
+	}
+	if r.compression != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "compression", r.compression, "form", "")
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -3772,7 +3866,7 @@ func (a *DeviceAPIService) GetSessionsExecute(r ApiGetSessionsRequest) (*GetDevi
 	}
 
 	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"application/json"}
+	localVarHTTPHeaderAccepts := []string{"application/json", "application/gzip", "application/x-ndjson", "text/csv"}
 
 	// set Accept header
 	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
@@ -3858,8 +3952,8 @@ them. Most system notefiles (names starting with `_`) are left out. For one note
 `GetNotefile`.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param projectOrProductUID
-	@param deviceUID
+	@param projectOrProductUID ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
+	@param deviceUID DeviceUID, e.g. `dev:864475040509284`. List with `GetDevices`.
 	@return ApiListNotefilesRequest
 */
 func (a *DeviceAPIService) ListNotefiles(ctx context.Context, projectOrProductUID string, deviceUID string) ApiListNotefilesRequest {
@@ -3999,8 +4093,8 @@ Requires the Owner or Developer role. Returns 404 if `product_uid` doesn't exist
 if it belongs to another project or `deviceUID` isn't a valid Notecard DeviceUID.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param projectOrProductUID
-	@param deviceUID
+	@param projectOrProductUID ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
+	@param deviceUID DeviceUID, e.g. `dev:864475040509284`. List with `GetDevices`.
 	@return ApiProvisionDeviceRequest
 */
 func (a *DeviceAPIService) ProvisionDevice(ctx context.Context, projectOrProductUID string, deviceUID string) ApiProvisionDeviceRequest {
@@ -4131,8 +4225,8 @@ host, Notecard or modem firmware update.
 Requires the Owner or Developer role. Returns 400 if a note's key isn't a variable.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param projectOrProductUID
-	@param deviceUID
+	@param projectOrProductUID ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
+	@param deviceUID DeviceUID, e.g. `dev:864475040509284`. List with `GetDevices`.
 	@return ApiSetDeviceEnvironmentVariablesRequest
 */
 func (a *DeviceAPIService) SetDeviceEnvironmentVariables(ctx context.Context, projectOrProductUID string, deviceUID string) ApiSetDeviceEnvironmentVariablesRequest {
@@ -4270,8 +4364,8 @@ of `""` or `-` deletes that variable.
 Returns 401 if the project's device dashboard URL has no `[pin]`, or the PIN is wrong.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param productUID
-	@param deviceUID
+	@param productUID ProductUID, e.g. `com.blues.bridge:sensors`. List with `GetProducts`.
+	@param deviceUID DeviceUID, e.g. `dev:864475040509284`. List with `GetDevices`.
 	@return ApiSetDeviceEnvironmentVariablesByPinRequest
 */
 func (a *DeviceAPIService) SetDeviceEnvironmentVariablesByPin(ctx context.Context, productUID string, deviceUID string) ApiSetDeviceEnvironmentVariablesByPinRequest {
@@ -4407,8 +4501,8 @@ use `AddQiNote` instead.
 Requires the Owner or Developer role. Returns 400 if the body has a `type` field.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param projectOrProductUID
-	@param deviceUID
+	@param projectOrProductUID ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
+	@param deviceUID DeviceUID, e.g. `dev:864475040509284`. List with `GetDevices`.
 	@return ApiSignalDeviceRequest
 */
 func (a *DeviceAPIService) SignalDevice(ctx context.Context, projectOrProductUID string, deviceUID string) ApiSignalDeviceRequest {
@@ -4541,8 +4635,8 @@ Requires the Owner or Developer role. Returns 400 unless the notefile ends in `.
 `.dbs`, or if `payload` isn't valid base64.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param projectOrProductUID
-	@param deviceUID
+	@param projectOrProductUID ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
+	@param deviceUID DeviceUID, e.g. `dev:864475040509284`. List with `GetDevices`.
 	@param notefileID Notefile name, including its extension, e.g. `config.db` or `commands.qi`.
 	@param noteID Note ID within the notefile, e.g. `my_note`. Notes in a `.qi` notefile have IDs like `1:435`.
 	@return ApiUpdateDbNoteRequest

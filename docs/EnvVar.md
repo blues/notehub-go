@@ -2,13 +2,13 @@
 
 ## Properties
 
-| Name           | Type                  | Description                                                      | Notes      |
-| -------------- | --------------------- | ---------------------------------------------------------------- | ---------- |
-| **Key**        | Pointer to **string** |                                                                  | [optional] |
-| **Note**       | Pointer to **string** | Optional free-form text for annotating the environment variable. | [optional] |
-| **Precedence** | Pointer to **int32**  |                                                                  | [optional] |
-| **Used**       | Pointer to **bool**   |                                                                  | [optional] |
-| **Value**      | Pointer to **string** |                                                                  | [optional] |
+| Name           | Type                  | Description                                                                                     | Notes      |
+| -------------- | --------------------- | ----------------------------------------------------------------------------------------------- | ---------- |
+| **Key**        | Pointer to **string** | Variable name.                                                                                  | [optional] |
+| **Note**       | Pointer to **string** | Optional free-form text for annotating the environment variable.                                | [optional] |
+| **Precedence** | Pointer to **int32**  | Precedence of this value; a smaller number wins.                                                | [optional] |
+| **Used**       | Pointer to **bool**   | True if this value is the one the device uses; false if a higher-precedence value overrides it. | [optional] |
+| **Value**      | Pointer to **string** | Variable value.                                                                                 | [optional] |
 
 ## Methods
 

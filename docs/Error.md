@@ -2,14 +2,14 @@
 
 ## Properties
 
-| Name        | Type                                  | Description                                             | Notes      |
-| ----------- | ------------------------------------- | ------------------------------------------------------- | ---------- |
-| **Code**    | **int32**                             | The HTTP error code associated with the error.          |
-| **Debug**   | Pointer to **string**                 |                                                         | [optional] |
-| **Details** | Pointer to **map[string]interface{}** |                                                         | [optional] |
-| **Err**     | **string**                            | Human readable error message.                           |
-| **Request** | Pointer to **string**                 |                                                         | [optional] |
-| **Status**  | **string**                            | Machine readable representation of the HTTP error code. |
+| Name        | Type                                  | Description                                                                              | Notes      |
+| ----------- | ------------------------------------- | ---------------------------------------------------------------------------------------- | ---------- |
+| **Code**    | **int32**                             | The HTTP error code associated with the error.                                           |
+| **Debug**   | Pointer to **string**                 | Extra information to help debug the error.                                               | [optional] |
+| **Details** | Pointer to **map[string]interface{}** | More detail about the error, such as the &#x60;transaction_id&#x60; to quote to support. | [optional] |
+| **Err**     | **string**                            | Human readable error message.                                                            |
+| **Request** | Pointer to **string**                 | The request path that caused the error.                                                  | [optional] |
+| **Status**  | **string**                            | Machine readable representation of the HTTP error code.                                  |
 
 ## Methods
 

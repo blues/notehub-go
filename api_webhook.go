@@ -52,8 +52,8 @@ is note-shaped: `file`, `body`, an optional base64 `payload`, and other event fi
 Requires the Owner or Developer role. Returns 400 if there's no `body` or `payload`.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param productUID
-	@param deviceUID
+	@param productUID ProductUID, e.g. `com.blues.bridge:sensors`. List with `GetProducts`.
+	@param deviceUID DeviceUID, e.g. `dev:864475040509284`. List with `GetDevices`.
 	@return ApiCreateLegacyWebhookEventRequest
 */
 func (a *WebhookAPIService) CreateLegacyWebhookEvent(ctx context.Context, productUID string, deviceUID string) ApiCreateLegacyWebhookEventRequest {
@@ -166,14 +166,13 @@ CreateWebhook Create a webhook
 
 Create an inbound webhook that outside services post to with `CreateWebhookEventByProduct`.
 Its events go to the notefile `<webhookUID>.qo` unless its JSONata `transform` sets `file`.
-Use a lower-case ID; the event endpoints look it up in lower case.
 
 Requires the Owner or Developer role. Returns 409 if the ID is taken, and 400 if it has characters other than
 letters, digits, `-` and `_`.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param projectOrProductUID
-	@param webhookUID Webhook ID, e.g. `ttn-uplink`. Use lower case. List with `GetWebhooks`.
+	@param projectOrProductUID ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
+	@param webhookUID Webhook ID, e.g. `ttn-uplink`. List with `GetWebhooks`.
 	@return ApiCreateWebhookRequest
 */
 func (a *WebhookAPIService) CreateWebhook(ctx context.Context, projectOrProductUID string, webhookUID string) ApiCreateWebhookRequest {
@@ -293,9 +292,9 @@ sub-prefix, so `dev:abc` becomes `dev:ext:abc`, not an existing Notecard.
 Requires the Owner or Developer role. Returns 400 if the transform fails, and 500 if the webhook is disabled.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param productUID
-	@param webhookUID Webhook ID, e.g. `ttn-uplink`. Use lower case. List with `GetWebhooks`.
-	@param deviceUID
+	@param productUID ProductUID, e.g. `com.blues.bridge:sensors`. List with `GetProducts`.
+	@param webhookUID Webhook ID, e.g. `ttn-uplink`. List with `GetWebhooks`.
+	@param deviceUID DeviceUID, e.g. `dev:864475040509284`. List with `GetDevices`.
 	@return ApiCreateWebhookDeviceEventByProductRequest
 */
 func (a *WebhookAPIService) CreateWebhookDeviceEventByProduct(ctx context.Context, productUID string, webhookUID string, deviceUID string) ApiCreateWebhookDeviceEventByProductRequest {
@@ -417,8 +416,8 @@ Requires the Owner or Developer role. Returns 400 if the transform fails or sets
 and 500 if the webhook is disabled.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param productUID
-	@param webhookUID Webhook ID, e.g. `ttn-uplink`. Use lower case. List with `GetWebhooks`.
+	@param productUID ProductUID, e.g. `com.blues.bridge:sensors`. List with `GetProducts`.
+	@param webhookUID Webhook ID, e.g. `ttn-uplink`. List with `GetWebhooks`.
 	@return ApiCreateWebhookEventByProductRequest
 */
 func (a *WebhookAPIService) CreateWebhookEventByProduct(ctx context.Context, productUID string, webhookUID string) ApiCreateWebhookEventByProductRequest {
@@ -529,8 +528,8 @@ transform; to stop accepting them, set `disabled` with `UpdateWebhook` instead.
 Requires the Owner or Developer role. Returns 404 if the webhook doesn't exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param projectOrProductUID
-	@param webhookUID Webhook ID, e.g. `ttn-uplink`. Use lower case. List with `GetWebhooks`.
+	@param projectOrProductUID ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
+	@param webhookUID Webhook ID, e.g. `ttn-uplink`. List with `GetWebhooks`.
 	@return ApiDeleteWebhookRequest
 */
 func (a *WebhookAPIService) DeleteWebhook(ctx context.Context, projectOrProductUID string, webhookUID string) ApiDeleteWebhookRequest {
@@ -635,8 +634,8 @@ Get one webhook's transform and whether it's disabled.
 Requires the Owner or Developer role. Returns 404 if the webhook doesn't exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param projectOrProductUID
-	@param webhookUID Webhook ID, e.g. `ttn-uplink`. Use lower case. List with `GetWebhooks`.
+	@param projectOrProductUID ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
+	@param webhookUID Webhook ID, e.g. `ttn-uplink`. List with `GetWebhooks`.
 	@return ApiGetWebhookRequest
 */
 func (a *WebhookAPIService) GetWebhook(ctx context.Context, projectOrProductUID string, webhookUID string) ApiGetWebhookRequest {
@@ -734,125 +733,6 @@ func (a *WebhookAPIService) GetWebhookExecute(r ApiGetWebhookRequest) (*WebhookS
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApiGetWebhookSettingsByProductRequest struct {
-	ctx        context.Context
-	ApiService *WebhookAPIService
-	productUID string
-	webhookUID string
-}
-
-func (r ApiGetWebhookSettingsByProductRequest) Execute() (*WebhookSettings, *http.Response, error) {
-	return r.ApiService.GetWebhookSettingsByProductExecute(r)
-}
-
-/*
-GetWebhookSettingsByProduct Get a webhook by ProductUID
-
-Get one webhook's settings, like `GetWebhook`, but addressed by ProductUID instead of the
-project.
-
-Requires the Owner or Developer role. Returns 500, not 404, if the webhook doesn't exist.
-
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param productUID
-	@param webhookUID Webhook ID, e.g. `ttn-uplink`. Use lower case. List with `GetWebhooks`.
-	@return ApiGetWebhookSettingsByProductRequest
-*/
-func (a *WebhookAPIService) GetWebhookSettingsByProduct(ctx context.Context, productUID string, webhookUID string) ApiGetWebhookSettingsByProductRequest {
-	return ApiGetWebhookSettingsByProductRequest{
-		ApiService: a,
-		ctx:        ctx,
-		productUID: productUID,
-		webhookUID: webhookUID,
-	}
-}
-
-// Execute executes the request
-//
-//	@return WebhookSettings
-func (a *WebhookAPIService) GetWebhookSettingsByProductExecute(r ApiGetWebhookSettingsByProductRequest) (*WebhookSettings, *http.Response, error) {
-	var (
-		localVarHTTPMethod  = http.MethodGet
-		localVarPostBody    interface{}
-		formFiles           []formFile
-		localVarReturnValue *WebhookSettings
-	)
-
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "WebhookAPIService.GetWebhookSettingsByProduct")
-	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
-	}
-
-	localVarPath := localBasePath + "/v1/products/{productUID}/webhooks/{webhookUID}/settings"
-	localVarPath = strings.Replace(localVarPath, "{"+"productUID"+"}", url.PathEscape(parameterValueToString(r.productUID, "productUID")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"webhookUID"+"}", url.PathEscape(parameterValueToString(r.webhookUID, "webhookUID")), -1)
-
-	localVarHeaderParams := make(map[string]string)
-	localVarQueryParams := url.Values{}
-	localVarFormParams := url.Values{}
-
-	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
-
-	// set Content-Type header
-	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
-	if localVarHTTPContentType != "" {
-		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
-	}
-
-	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"application/json"}
-
-	// set Accept header
-	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
-	if localVarHTTPHeaderAccept != "" {
-		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
-	}
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
-	if err != nil {
-		return localVarReturnValue, nil, err
-	}
-
-	localVarHTTPResponse, err := a.client.callAPI(req)
-	if err != nil || localVarHTTPResponse == nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
-	localVarHTTPResponse.Body.Close()
-	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
-	if err != nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		var v Error
-		err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-		if err != nil {
-			newErr.error = err.Error()
-			return localVarReturnValue, localVarHTTPResponse, newErr
-		}
-		newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-		newErr.model = v
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-	if err != nil {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: err.Error(),
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	return localVarReturnValue, localVarHTTPResponse, nil
-}
-
 type ApiGetWebhooksRequest struct {
 	ctx                 context.Context
 	ApiService          *WebhookAPIService
@@ -872,7 +752,7 @@ inbound webhook lets an outside service post data that Notehub turns into events
 Requires the Owner or Developer role.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param projectOrProductUID
+	@param projectOrProductUID ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
 	@return ApiGetWebhooksRequest
 */
 func (a *WebhookAPIService) GetWebhooks(ctx context.Context, projectOrProductUID string) ApiGetWebhooksRequest {
@@ -996,8 +876,8 @@ it, both to close and reopen, or neither to update the open session.
 Requires the Owner or Developer role. Returns 400 when updating with no session open.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param productUID
-	@param deviceUID
+	@param productUID ProductUID, e.g. `com.blues.bridge:sensors`. List with `GetProducts`.
+	@param deviceUID DeviceUID, e.g. `dev:864475040509284`. List with `GetDevices`.
 	@return ApiUpdateLegacyWebhookSessionRequest
 */
 func (a *WebhookAPIService) UpdateLegacyWebhookSession(ctx context.Context, productUID string, deviceUID string) ApiUpdateLegacyWebhookSessionRequest {
@@ -1111,8 +991,8 @@ a missing `transform` is cleared and a missing `disabled` enables the webhook.
 Requires the Owner or Developer role.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param projectOrProductUID
-	@param webhookUID Webhook ID, e.g. `ttn-uplink`. Use lower case. List with `GetWebhooks`.
+	@param projectOrProductUID ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
+	@param webhookUID Webhook ID, e.g. `ttn-uplink`. List with `GetWebhooks`.
 	@return ApiUpdateWebhookRequest
 */
 func (a *WebhookAPIService) UpdateWebhook(ctx context.Context, projectOrProductUID string, webhookUID string) ApiUpdateWebhookRequest {
@@ -1139,125 +1019,6 @@ func (a *WebhookAPIService) UpdateWebhookExecute(r ApiUpdateWebhookRequest) (*ht
 
 	localVarPath := localBasePath + "/v1/projects/{projectOrProductUID}/webhooks/{webhookUID}"
 	localVarPath = strings.Replace(localVarPath, "{"+"projectOrProductUID"+"}", url.PathEscape(parameterValueToString(r.projectOrProductUID, "projectOrProductUID")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"webhookUID"+"}", url.PathEscape(parameterValueToString(r.webhookUID, "webhookUID")), -1)
-
-	localVarHeaderParams := make(map[string]string)
-	localVarQueryParams := url.Values{}
-	localVarFormParams := url.Values{}
-	if r.webhookSettings == nil {
-		return nil, reportError("webhookSettings is required and must be specified")
-	}
-
-	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{"application/json"}
-
-	// set Content-Type header
-	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
-	if localVarHTTPContentType != "" {
-		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
-	}
-
-	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"application/json"}
-
-	// set Accept header
-	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
-	if localVarHTTPHeaderAccept != "" {
-		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
-	}
-	// body params
-	localVarPostBody = r.webhookSettings
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
-	if err != nil {
-		return nil, err
-	}
-
-	localVarHTTPResponse, err := a.client.callAPI(req)
-	if err != nil || localVarHTTPResponse == nil {
-		return localVarHTTPResponse, err
-	}
-
-	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
-	localVarHTTPResponse.Body.Close()
-	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
-	if err != nil {
-		return localVarHTTPResponse, err
-	}
-
-	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		var v Error
-		err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-		if err != nil {
-			newErr.error = err.Error()
-			return localVarHTTPResponse, newErr
-		}
-		newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-		newErr.model = v
-		return localVarHTTPResponse, newErr
-	}
-
-	return localVarHTTPResponse, nil
-}
-
-type ApiUpdateWebhookSettingsByProductRequest struct {
-	ctx             context.Context
-	ApiService      *WebhookAPIService
-	productUID      string
-	webhookUID      string
-	webhookSettings *WebhookSettings
-}
-
-func (r ApiUpdateWebhookSettingsByProductRequest) WebhookSettings(webhookSettings WebhookSettings) ApiUpdateWebhookSettingsByProductRequest {
-	r.webhookSettings = &webhookSettings
-	return r
-}
-
-func (r ApiUpdateWebhookSettingsByProductRequest) Execute() (*http.Response, error) {
-	return r.ApiService.UpdateWebhookSettingsByProductExecute(r)
-}
-
-/*
-UpdateWebhookSettingsByProduct Update a webhook by ProductUID
-
-Replace a webhook's settings, like `UpdateWebhook`, but addressed by ProductUID. Creates the
-webhook if it doesn't exist.
-
-Requires the Owner or Developer role. Returns 400 if the ID has characters other than letters, digits, `-` and
-`_`.
-
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param productUID
-	@param webhookUID Webhook ID, e.g. `ttn-uplink`. Use lower case. List with `GetWebhooks`.
-	@return ApiUpdateWebhookSettingsByProductRequest
-*/
-func (a *WebhookAPIService) UpdateWebhookSettingsByProduct(ctx context.Context, productUID string, webhookUID string) ApiUpdateWebhookSettingsByProductRequest {
-	return ApiUpdateWebhookSettingsByProductRequest{
-		ApiService: a,
-		ctx:        ctx,
-		productUID: productUID,
-		webhookUID: webhookUID,
-	}
-}
-
-// Execute executes the request
-func (a *WebhookAPIService) UpdateWebhookSettingsByProductExecute(r ApiUpdateWebhookSettingsByProductRequest) (*http.Response, error) {
-	var (
-		localVarHTTPMethod = http.MethodPut
-		localVarPostBody   interface{}
-		formFiles          []formFile
-	)
-
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "WebhookAPIService.UpdateWebhookSettingsByProduct")
-	if err != nil {
-		return nil, &GenericOpenAPIError{error: err.Error()}
-	}
-
-	localVarPath := localBasePath + "/v1/products/{productUID}/webhooks/{webhookUID}/settings"
-	localVarPath = strings.Replace(localVarPath, "{"+"productUID"+"}", url.PathEscape(parameterValueToString(r.productUID, "productUID")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"webhookUID"+"}", url.PathEscape(parameterValueToString(r.webhookUID, "webhookUID")), -1)
 
 	localVarHeaderParams := make(map[string]string)

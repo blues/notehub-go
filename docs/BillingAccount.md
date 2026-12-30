@@ -2,11 +2,11 @@
 
 ## Properties
 
-| Name     | Type                                            | Description | Notes |
-| -------- | ----------------------------------------------- | ----------- | ----- |
-| **Name** | **string**                                      |             |
-| **Role** | [**BillingAccountRole**](BillingAccountRole.md) |             |
-| **Uid**  | **string**                                      |             |
+| Name     | Type                                            | Description        | Notes |
+| -------- | ----------------------------------------------- | ------------------ | ----- |
+| **Name** | **string**                                      | Organization name. |
+| **Role** | [**BillingAccountRole**](BillingAccountRole.md) |                    |
+| **Uid**  | **string**                                      | Organization UID.  |
 
 ## Methods
 

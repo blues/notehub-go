@@ -167,7 +167,7 @@ Delete one of a project's description records.
 Requires the Owner or Developer role. Returns 404 if the record doesn't exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param projectOrProductUID
+	@param projectOrProductUID ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
 	@param descriptionName Record name, 1-128 letters, digits, `.`, `_` or `-`, e.g. `_health.qo`.
 	@return ApiDeleteProjectDescriptionRequest
 */
@@ -411,7 +411,7 @@ was stored with. For the metadata of every record, use `ListProjectDescriptions`
 Returns 404 if the record doesn't exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param projectOrProductUID
+	@param projectOrProductUID ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
 	@param descriptionName Record name, 1-128 letters, digits, `.`, `_` or `-`, e.g. `_health.qo`.
 	@return ApiGetProjectDescriptionRequest
 */
@@ -650,7 +650,7 @@ Markdown, JSON or plain text, that explains the project's data. For Blues' platf
 use `ListGlobalDescriptions`.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param projectOrProductUID
+	@param projectOrProductUID ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
 	@return ApiListProjectDescriptionsRequest
 */
 func (a *DescriptionAPIService) ListProjectDescriptions(ctx context.Context, projectOrProductUID string) ApiListProjectDescriptionsRequest {
@@ -925,7 +925,7 @@ Requires the Owner or Developer role. Returns 400 if the content is over 10 MB o
 isn't valid.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param projectOrProductUID
+	@param projectOrProductUID ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
 	@param descriptionName Record name, 1-128 letters, digits, `.`, `_` or `-`, e.g. `_health.qo`.
 	@return ApiSetProjectDescriptionRequest
 */

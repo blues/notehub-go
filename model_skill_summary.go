@@ -23,16 +23,19 @@ var _ MappedNullable = &SkillSummary{}
 // SkillSummary Skill metadata, with content only when includeContent=true.
 type SkillSummary struct {
 	// Exact Markdown when includeContent=true; present even when empty. Otherwise omitted.
-	Content   *string   `json:"content,omitempty"`
+	Content *string `json:"content,omitempty"`
+	// When the skill was created.
 	CreatedAt time.Time `json:"created_at"`
 	// Effective stored kinds, independent of document front matter.
 	Kinds []string   `json:"kinds"`
 	Links SkillLinks `json:"links"`
-	Name  string     `json:"name"`
+	// Skill name, a relative `.md` path such as `references/devices.md`.
+	Name string `json:"name"`
 	// Opaque concurrency token; ETag is this value wrapped in double quotes.
 	Revision string `json:"revision"`
 	// UTF-8 content byte count.
-	SizeBytes            int64     `json:"size_bytes"`
+	SizeBytes int64 `json:"size_bytes"`
+	// When the skill was last changed.
 	UpdatedAt            time.Time `json:"updated_at"`
 	AdditionalProperties map[string]interface{}
 }

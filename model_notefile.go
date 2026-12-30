@@ -22,7 +22,8 @@ var _ MappedNullable = &Notefile{}
 // Notefile struct for Notefile
 type Notefile struct {
 	// Notefile id (e.g., \"test.qi\", \"config.db\").
-	Id    string `json:"id"`
+	Id string `json:"id"`
+	// The notes in the notefile. Empty for `.qo` notefiles.
 	Notes []Note `json:"notes"`
 	// The notefile's body template, if it has one.
 	Template             *string `json:"template,omitempty"`

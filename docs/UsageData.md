@@ -5,12 +5,12 @@
 | Name                      | Type                 | Description                                               | Notes      |
 | ------------------------- | -------------------- | --------------------------------------------------------- | ---------- |
 | **BillableBytesTotal**    | Pointer to **int64** | Total billable bytes (only for packet-based protocols)    | [optional] |
-| **DownlinkBytes**         | Pointer to **int64** |                                                           | [optional] |
+| **DownlinkBytes**         | Pointer to **int64** | Bytes the devices received in the period.                 | [optional] |
 | **DownlinkBytesBillable** | Pointer to **int64** | Billable downlink bytes (only for packet-based protocols) | [optional] |
 | **DownlinkPackets**       | Pointer to **int64** | Downlink packets (only for packet-based protocols)        | [optional] |
-| **Period**                | **time.Time**        |                                                           |
-| **TotalBytes**            | **int64**            |                                                           |
-| **UplinkBytes**           | Pointer to **int64** |                                                           | [optional] |
+| **Period**                | **time.Time**        | Start of the period this data point covers.               |
+| **TotalBytes**            | **int64**            | Bytes sent and received in the period.                    |
+| **UplinkBytes**           | Pointer to **int64** | Bytes the devices sent in the period.                     | [optional] |
 | **UplinkBytesBillable**   | Pointer to **int64** | Billable uplink bytes (only for packet-based protocols)   | [optional] |
 | **UplinkPackets**         | Pointer to **int64** | Uplink packets (only for packet-based protocols)          | [optional] |
 

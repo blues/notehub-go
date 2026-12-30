@@ -22,14 +22,10 @@ var _ MappedNullable = &CreatedRepository{}
 type CreatedRepository struct {
 	FleetUids []string `json:"fleet_uids,omitempty"`
 	// Repository name.
-	Name *string `json:"name,omitempty"`
-	// The repository key, for `X-Repository-Key` and as the database password. Returned only here, never to a scoped token.
-	Password    *string  `json:"password,omitempty"`
+	Name        *string  `json:"name,omitempty"`
 	ProjectUids []string `json:"project_uids,omitempty"`
 	// Repository UID, e.g. `repo:2606f411-dea6-44a0-9743-1130f57d77d8`.
-	Uid *string `json:"uid,omitempty"`
-	// Read-only database user that goes with `password`.
-	User                 *string `json:"user,omitempty"`
+	Uid                  *string `json:"uid,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -116,38 +112,6 @@ func (o *CreatedRepository) SetName(v string) {
 	o.Name = &v
 }
 
-// GetPassword returns the Password field value if set, zero value otherwise.
-func (o *CreatedRepository) GetPassword() string {
-	if o == nil || IsNil(o.Password) {
-		var ret string
-		return ret
-	}
-	return *o.Password
-}
-
-// GetPasswordOk returns a tuple with the Password field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *CreatedRepository) GetPasswordOk() (*string, bool) {
-	if o == nil || IsNil(o.Password) {
-		return nil, false
-	}
-	return o.Password, true
-}
-
-// HasPassword returns a boolean if a field has been set.
-func (o *CreatedRepository) HasPassword() bool {
-	if o != nil && !IsNil(o.Password) {
-		return true
-	}
-
-	return false
-}
-
-// SetPassword gets a reference to the given string and assigns it to the Password field.
-func (o *CreatedRepository) SetPassword(v string) {
-	o.Password = &v
-}
-
 // GetProjectUids returns the ProjectUids field value if set, zero value otherwise.
 func (o *CreatedRepository) GetProjectUids() []string {
 	if o == nil || IsNil(o.ProjectUids) {
@@ -212,38 +176,6 @@ func (o *CreatedRepository) SetUid(v string) {
 	o.Uid = &v
 }
 
-// GetUser returns the User field value if set, zero value otherwise.
-func (o *CreatedRepository) GetUser() string {
-	if o == nil || IsNil(o.User) {
-		var ret string
-		return ret
-	}
-	return *o.User
-}
-
-// GetUserOk returns a tuple with the User field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *CreatedRepository) GetUserOk() (*string, bool) {
-	if o == nil || IsNil(o.User) {
-		return nil, false
-	}
-	return o.User, true
-}
-
-// HasUser returns a boolean if a field has been set.
-func (o *CreatedRepository) HasUser() bool {
-	if o != nil && !IsNil(o.User) {
-		return true
-	}
-
-	return false
-}
-
-// SetUser gets a reference to the given string and assigns it to the User field.
-func (o *CreatedRepository) SetUser(v string) {
-	o.User = &v
-}
-
 func (o CreatedRepository) MarshalJSON() ([]byte, error) {
 	toSerialize, err := o.ToMap()
 	if err != nil {
@@ -260,17 +192,11 @@ func (o CreatedRepository) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Name) {
 		toSerialize["name"] = o.Name
 	}
-	if !IsNil(o.Password) {
-		toSerialize["password"] = o.Password
-	}
 	if !IsNil(o.ProjectUids) {
 		toSerialize["project_uids"] = o.ProjectUids
 	}
 	if !IsNil(o.Uid) {
 		toSerialize["uid"] = o.Uid
-	}
-	if !IsNil(o.User) {
-		toSerialize["user"] = o.User
 	}
 
 	for key, value := range o.AdditionalProperties {
@@ -296,10 +222,8 @@ func (o *CreatedRepository) UnmarshalJSON(data []byte) (err error) {
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "fleet_uids")
 		delete(additionalProperties, "name")
-		delete(additionalProperties, "password")
 		delete(additionalProperties, "project_uids")
 		delete(additionalProperties, "uid")
-		delete(additionalProperties, "user")
 		o.AdditionalProperties = additionalProperties
 	}
 

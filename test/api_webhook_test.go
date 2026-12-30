@@ -109,21 +109,6 @@ func Test_notehub_WebhookAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test WebhookAPIService GetWebhookSettingsByProduct", func(t *testing.T) {
-
-		t.Skip("skip test") // remove to run test
-
-		var productUID string
-		var webhookUID string
-
-		resp, httpRes, err := apiClient.WebhookAPI.GetWebhookSettingsByProduct(context.Background(), productUID, webhookUID).Execute()
-
-		require.Nil(t, err)
-		require.NotNil(t, resp)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
 	t.Run("Test WebhookAPIService GetWebhooks", func(t *testing.T) {
 
 		t.Skip("skip test") // remove to run test
@@ -160,20 +145,6 @@ func Test_notehub_WebhookAPIService(t *testing.T) {
 		var webhookUID string
 
 		httpRes, err := apiClient.WebhookAPI.UpdateWebhook(context.Background(), projectOrProductUID, webhookUID).Execute()
-
-		require.Nil(t, err)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
-	t.Run("Test WebhookAPIService UpdateWebhookSettingsByProduct", func(t *testing.T) {
-
-		t.Skip("skip test") // remove to run test
-
-		var productUID string
-		var webhookUID string
-
-		httpRes, err := apiClient.WebhookAPI.UpdateWebhookSettingsByProduct(context.Background(), productUID, webhookUID).Execute()
 
 		require.Nil(t, err)
 		assert.Equal(t, 200, httpRes.StatusCode)

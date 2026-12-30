@@ -18,13 +18,13 @@ import (
 // checks if the Filter type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &Filter{}
 
-// Filter Filter applied to route data. Controls which notefiles are sent through the route.
+// Filter Which notefiles' events the route sends. Omitted sends events from every notefile.
 type Filter struct {
-	// List of notefile names or patterns to filter on.
+	// Notefile names to include or exclude, e.g. `sensors.qo`. Names must match exactly; wildcards aren't supported.
 	Files []string `json:"files,omitempty"`
-	// Whether system notefiles should be included.
+	// If true, system notefiles such as `_session.qo`, `_health.qo` and `_log.qo` are also included or excluded, per `type`.
 	SystemNotefiles *bool `json:"system_notefiles,omitempty"`
-	// Type of filter to apply (corresponds to `hublib.NotefileFilterType`).
+	// How `files` is applied. Omitted means `all`, even if `files` is set. - `all`: every notefile; `files` and `system_notefiles` are ignored - `include`: only the notefiles in `files` - `exclude`: every notefile except those in `files`
 	Type                 *string `json:"type,omitempty"`
 	AdditionalProperties map[string]interface{}
 }

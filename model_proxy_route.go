@@ -20,12 +20,17 @@ var _ MappedNullable = &ProxyRoute{}
 
 // ProxyRoute struct for ProxyRoute
 type ProxyRoute struct {
-	Alias       *string                 `json:"alias,omitempty"`
-	Fleets      []string                `json:"fleets,omitempty"`
-	HttpHeaders *map[string]string      `json:"http_headers,omitempty"`
-	Timeout     *int32                  `json:"timeout,omitempty"`
-	Transform   *RouteTransformSettings `json:"transform,omitempty"`
-	Url         *string                 `json:"url,omitempty"`
+	// Name Notecards pass as `route` in `web.get`, `web.post` and other `web.*` requests to use this route. Required.
+	Alias *string `json:"alias,omitempty"`
+	// Has no effect: any device in the project can use the alias.
+	Fleets []string `json:"fleets,omitempty"`
+	// HTTP headers added to each proxied request; values may contain placeholders. A `User-Agent` here replaces the default.
+	HttpHeaders *map[string]string `json:"http_headers,omitempty"`
+	// Seconds to wait for the destination to respond. `0` or omitted uses 15.
+	Timeout   *int32                  `json:"timeout,omitempty"`
+	Transform *RouteTransformSettings `json:"transform,omitempty"`
+	// Base URL for `web.*` requests; the request's `name` is appended. Required.
+	Url *string `json:"url,omitempty"`
 }
 
 // NewProxyRoute instantiates a new ProxyRoute object

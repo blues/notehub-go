@@ -5,7 +5,7 @@
 | Name                | Type                    | Description                                                           | Notes      |
 | ------------------- | ----------------------- | --------------------------------------------------------------------- | ---------- |
 | **AllDevices**      | Pointer to **bool**     | Select all devices in the project                                     | [optional] |
-| **Comment**         | Pointer to **string**   |                                                                       | [optional] |
+| **Comment**         | Pointer to **string**   | Optional free-form note.                                              | [optional] |
 | **Devices**         | Pointer to **[]string** | Specific DeviceUIDs to include                                        | [optional] |
 | **DevicesBySn**     | Pointer to **[]string** | Serial number patterns to match (supports glob wildcards *, ?, [...]) | [optional] |
 | **DevicesInFleets** | Pointer to **[]string** | FleetUIDs whose devices should be included                            | [optional] |

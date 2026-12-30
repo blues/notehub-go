@@ -4,15 +4,15 @@
 
 | Name                    | Type                            | Description                                                                        | Notes      |
 | ----------------------- | ------------------------------- | ---------------------------------------------------------------------------------- | ---------- |
-| **Device**              | Pointer to **string**           |                                                                                    | [optional] |
+| **Device**              | Pointer to **string**           | DeviceUID, when grouped by device.                                                 | [optional] |
 | **FirstSyncSessions**   | **int64**                       | Number of first sync sessions in this period                                       |
-| **Fleet**               | Pointer to **string**           |                                                                                    | [optional] |
-| **Period**              | **time.Time**                   |                                                                                    |
-| **Sessions**            | **int64**                       |                                                                                    |
+| **Fleet**               | Pointer to **string**           | FleetUID, when grouped by fleet.                                                   | [optional] |
+| **Period**              | **time.Time**                   | Start of the period this data point covers.                                        |
+| **Sessions**            | **int64**                       | Number of sessions in the period.                                                  |
 | **SessionsByTransport** | Pointer to **map[string]int64** | Count of sessions grouped by transport type prefix (e.g. cell, wifi, ntn, lorawan) | [optional] |
 | **TlsSessions**         | Pointer to **NullableInt64**    | Number of TLS sessions in this period                                              | [optional] |
-| **TotalBytes**          | **int64**                       |                                                                                    |
-| **TotalDevices**        | **int64**                       |                                                                                    |
+| **TotalBytes**          | **int64**                       | Bytes sent and received in those sessions.                                         |
+| **TotalDevices**        | **int64**                       | Number of devices with sessions in the period.                                     |
 
 ## Methods
 

@@ -2,14 +2,14 @@
 
 ## Properties
 
-| Name            | Type                                                               | Description | Notes      |
-| --------------- | ------------------------------------------------------------------ | ----------- | ---------- |
-| **Alias**       | Pointer to **string**                                              |             | [optional] |
-| **Fleets**      | Pointer to **[]string**                                            |             | [optional] |
-| **HttpHeaders** | Pointer to **map[string]string**                                   |             | [optional] |
-| **Timeout**     | Pointer to **int32**                                               |             | [optional] |
-| **Transform**   | Pointer to [**RouteTransformSettings**](RouteTransformSettings.md) |             | [optional] |
-| **Url**         | Pointer to **string**                                              |             | [optional] |
+| Name            | Type                                                               | Description                                                                                                                                             | Notes      |
+| --------------- | ------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- |
+| **Alias**       | Pointer to **string**                                              | Name Notecards pass as &#x60;route&#x60; in &#x60;web.get&#x60;, &#x60;web.post&#x60; and other &#x60;web.*&#x60; requests to use this route. Required. | [optional] |
+| **Fleets**      | Pointer to **[]string**                                            | Has no effect: any device in the project can use the alias.                                                                                             | [optional] |
+| **HttpHeaders** | Pointer to **map[string]string**                                   | HTTP headers added to each proxied request; values may contain placeholders. A &#x60;User-Agent&#x60; here replaces the default.                        | [optional] |
+| **Timeout**     | Pointer to **int32**                                               | Seconds to wait for the destination to respond. &#x60;0&#x60; or omitted uses 15.                                                                       | [optional] |
+| **Transform**   | Pointer to [**RouteTransformSettings**](RouteTransformSettings.md) |                                                                                                                                                         | [optional] |
+| **Url**         | Pointer to **string**                                              | Base URL for &#x60;web.*&#x60; requests; the request&#39;s &#x60;name&#x60; is appended. Required.                                                      | [optional] |
 
 ## Methods
 

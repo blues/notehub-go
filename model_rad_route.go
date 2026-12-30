@@ -18,15 +18,22 @@ import (
 // checks if the RadRoute type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &RadRoute{}
 
-// RadRoute struct for RadRoute
+// RadRoute Settings for RadNote routes to RadResponder or MissionEdge. Only `_air.qo` events are sent (`_track.qo` for the mobile equipment survey).
 type RadRoute struct {
-	ClientId     *string  `json:"client_id,omitempty"`
-	ClientSecret *string  `json:"client_secret,omitempty"`
-	DataFeedKey  *string  `json:"data_feed_key,omitempty"`
-	EventId      *int32   `json:"event_id,omitempty"`
-	Fleets       []string `json:"fleets,omitempty"`
-	TestApi      *bool    `json:"test_api,omitempty"`
-	ThrottleMs   *int32   `json:"throttle_ms,omitempty"`
+	// OAuth2 client ID for the RadResponder API. Required.
+	ClientId *string `json:"client_id,omitempty"`
+	// OAuth2 client secret for the RadResponder API. Required. Returned as `(omitted)`; send `(omitted)` to keep the stored value.
+	ClientSecret *string `json:"client_secret,omitempty"`
+	// RadResponder data feed key. Required for `radnote-radresp-fixed-survey` and `radnote-missionedge-fixed-survey`.
+	DataFeedKey *string `json:"data_feed_key,omitempty"`
+	// RadResponder event ID the surveys belong to. Required for `radnote-radresp-field-survey` and `radnote-radresp-mobile-equipment-survey`.
+	EventId *int32 `json:"event_id,omitempty"`
+	// FleetUIDs to send events from. Omit for all fleets; on create, `[]` sends none. Unknown UIDs are dropped.
+	Fleets []string `json:"fleets,omitempty"`
+	// If true, send to RadResponder's testing API instead of production.
+	TestApi *bool `json:"test_api,omitempty"`
+	// Minimum milliseconds between deliveries on this route; extra events wait their turn. `0` or omitted means no limit.
+	ThrottleMs *int32 `json:"throttle_ms,omitempty"`
 }
 
 // NewRadRoute instantiates a new RadRoute object

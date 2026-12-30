@@ -6,7 +6,7 @@
 | ------------ | --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- |
 | **Endpoint** | Pointer to **string** | The templated path of the endpoint the requests were made against, with path parameters left unsubstituted. Empty if the endpoint could not be resolved for these requests. | [optional] |
 | **Method**   | Pointer to **string** | The HTTP method of the requests counted in this data point. Empty if the endpoint could not be resolved for these requests.                                                 | [optional] |
-| **Period**   | **time.Time**         |                                                                                                                                                                             |
+| **Period**   | **time.Time**         | Start of the period this data point covers.                                                                                                                                 |
 | **Requests** | **int64**             | Number of billable API requests in this period.                                                                                                                             |
 
 ## Methods

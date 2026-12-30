@@ -5,7 +5,7 @@
 | Name         | Type                  | Description                                                         | Notes      |
 | ------------ | --------------------- | ------------------------------------------------------------------- | ---------- |
 | **Id**       | **string**            | Notefile id (e.g., \&quot;test.qi\&quot;, \&quot;config.db\&quot;). |
-| **Notes**    | [**[]Note**](Note.md) |                                                                     |
+| **Notes**    | [**[]Note**](Note.md) | The notes in the notefile. Empty for &#x60;.qo&#x60; notefiles.     |
 | **Template** | Pointer to **string** | The notefile&#39;s body template, if it has one.                    | [optional] |
 
 ## Methods

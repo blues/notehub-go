@@ -2,18 +2,18 @@
 
 ## Properties
 
-| Name           | Type                                                               | Description | Notes      |
-| -------------- | ------------------------------------------------------------------ | ----------- | ---------- |
-| **Bearer**     | Pointer to **string**                                              |             | [optional] |
-| **Blocks**     | Pointer to **string**                                              |             | [optional] |
-| **Channel**    | Pointer to **string**                                              |             | [optional] |
-| **Filter**     | Pointer to [**Filter**](Filter.md)                                 |             | [optional] |
-| **Fleets**     | Pointer to **[]string**                                            |             | [optional] |
-| **Text**       | Pointer to **string**                                              |             | [optional] |
-| **ThrottleMs** | Pointer to **int32**                                               |             | [optional] |
-| **Timeout**    | Pointer to **int32**                                               |             | [optional] |
-| **Transform**  | Pointer to [**RouteTransformSettings**](RouteTransformSettings.md) |             | [optional] |
-| **WebhookUrl** | Pointer to **string**                                              |             | [optional] |
+| Name           | Type                                                               | Description                                                                                                                                                          | Notes      |
+| -------------- | ------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- |
+| **Bearer**     | Pointer to **string**                                              | Slack token used to call &#x60;chat.postMessage&#x60;. Required for &#x60;slack-bearer&#x60;. Returned as &#x60;(omitted)&#x60;; must be sent again on every update. | [optional] |
+| **Blocks**     | Pointer to **string**                                              | Block Kit JSON: a blocks array or Block Kit Builder&#39;s &#x60;{\&quot;blocks\&quot;: [...]}&#x60; object, with placeholders filled in.                             | [optional] |
+| **Channel**    | Pointer to **string**                                              | Slack channel to post to; placeholders are filled in per event. Required for &#x60;slack-bearer&#x60;; ignored by &#x60;slack-webhook&#x60;.                         | [optional] |
+| **Filter**     | Pointer to [**Filter**](Filter.md)                                 |                                                                                                                                                                      | [optional] |
+| **Fleets**     | Pointer to **[]string**                                            | FleetUIDs to send events from. Omit for all fleets; on create, &#x60;[]&#x60; sends none. Unknown UIDs are dropped.                                                  | [optional] |
+| **Text**       | Pointer to **string**                                              | Message text; placeholders such as &#x60;[.body.temp]&#x60; are filled in per event. &#x60;text&#x60; or &#x60;blocks&#x60; is required.                             | [optional] |
+| **ThrottleMs** | Pointer to **int32**                                               | Has no effect for this route type.                                                                                                                                   | [optional] |
+| **Timeout**    | Pointer to **int32**                                               | Seconds to wait for the destination to respond. &#x60;0&#x60; or omitted uses 15.                                                                                    | [optional] |
+| **Transform**  | Pointer to [**RouteTransformSettings**](RouteTransformSettings.md) |                                                                                                                                                                      | [optional] |
+| **WebhookUrl** | Pointer to **string**                                              | Slack incoming webhook URL. Required for &#x60;slack-webhook&#x60;. Returned as &#x60;(omitted)&#x60;; must be sent again on every update.                           | [optional] |
 
 ## Methods
 

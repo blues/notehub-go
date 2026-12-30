@@ -2,14 +2,14 @@
 
 ## Properties
 
-| Name           | Type                                                               | Description | Notes      |
-| -------------- | ------------------------------------------------------------------ | ----------- | ---------- |
-| **Filter**     | Pointer to [**Filter**](Filter.md)                                 |             | [optional] |
-| **Fleets**     | Pointer to **[]string**                                            |             | [optional] |
-| **Region**     | Pointer to **string**                                              |             | [optional] |
-| **ThrottleMs** | Pointer to **int32**                                               |             | [optional] |
-| **Timeout**    | Pointer to **int32**                                               |             | [optional] |
-| **Transform**  | Pointer to [**RouteTransformSettings**](RouteTransformSettings.md) |             | [optional] |
+| Name           | Type                                                               | Description                                                                                                                   | Notes      |
+| -------------- | ------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------- | ---------- |
+| **Filter**     | Pointer to [**Filter**](Filter.md)                                 |                                                                                                                               | [optional] |
+| **Fleets**     | Pointer to **[]string**                                            | FleetUIDs to send events from. Omit for all fleets; on create, &#x60;[]&#x60; sends none. Unknown UIDs are dropped.           | [optional] |
+| **Region**     | Pointer to **string**                                              | Blynk server region: &#x60;&lt;region&gt;&#x60; in &#x60;https://&lt;region&gt;.blynk.cloud&#x60;. Required.                  | [optional] |
+| **ThrottleMs** | Pointer to **int32**                                               | Minimum milliseconds between deliveries on this route; extra events wait their turn. &#x60;0&#x60; or omitted means no limit. | [optional] |
+| **Timeout**    | Pointer to **int32**                                               | Seconds to wait for the destination to respond. &#x60;0&#x60; or omitted uses 15.                                             | [optional] |
+| **Transform**  | Pointer to [**RouteTransformSettings**](RouteTransformSettings.md) |                                                                                                                               | [optional] |
 
 ## Methods
 

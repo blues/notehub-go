@@ -2,12 +2,12 @@
 
 ## Properties
 
-| Name             | Type                  | Description | Notes      |
-| ---------------- | --------------------- | ----------- | ---------- |
-| **Email**        | Pointer to **string** |             | [optional] |
-| **Name**         | Pointer to **string** |             | [optional] |
-| **Organization** | Pointer to **string** |             | [optional] |
-| **Role**         | Pointer to **string** |             | [optional] |
+| Name             | Type                  | Description                      | Notes      |
+| ---------------- | --------------------- | -------------------------------- | ---------- |
+| **Email**        | Pointer to **string** | Contact&#39;s email address.     | [optional] |
+| **Name**         | Pointer to **string** | Contact&#39;s name.              | [optional] |
+| **Organization** | Pointer to **string** | Contact&#39;s organization.      | [optional] |
+| **Role**         | Pointer to **string** | Contact&#39;s role or job title. | [optional] |
 
 ## Methods
 

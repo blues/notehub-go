@@ -46,25 +46,28 @@ type ApiGetEventsRequest struct {
 	sessionUID          *[]string
 	eventUID            *[]string
 	selectFields        *string
+	compression         *string
 }
 
+// How many results to return per page.
 func (r ApiGetEventsRequest) PageSize(pageSize int32) ApiGetEventsRequest {
 	r.pageSize = &pageSize
 	return r
 }
 
+// Page number, starting at 1. Can&#39;t be combined with &#x60;cursor&#x60;.
 func (r ApiGetEventsRequest) PageNum(pageNum int32) ApiGetEventsRequest {
 	r.pageNum = &pageNum
 	return r
 }
 
-// If supplied, results are returned in ascending order of modification time. A cursor is a timestamp: Unix epoch microseconds (UTC), optionally followed by &#x60;.N&#x60;. To start at a time, pass the bare microsecond value (inclusive; e.g. now minus 30 days); 0 starts from the beginning. To resume, pass next_cursor (or X-Next-Cursor) back unchanged; &#x60;.N&#x60; is the serial of the last row read at that microsecond, so nothing repeats or is skipped.
+// Read in ascending modification order. Start with &#x60;0&#x60; for the beginning, or a Unix time in microseconds (inclusive), e.g. now minus 30 days. To resume, pass back &#x60;next_cursor&#x60; or &#x60;X-Next-Cursor&#x60; unchanged; its &#x60;.N&#x60; suffix ensures no row repeats or is skipped.
 func (r ApiGetEventsRequest) Cursor(cursor string) ApiGetEventsRequest {
 	r.cursor = &cursor
 	return r
 }
 
-// A DeviceUID.
+// DeviceUIDs to filter by. Device and DFU calls match substrings, any case.
 func (r ApiGetEventsRequest) DeviceUID(deviceUID []string) ApiGetEventsRequest {
 	r.deviceUID = &deviceUID
 	return r
@@ -76,11 +79,13 @@ func (r ApiGetEventsRequest) SensorUID(sensorUID []string) ApiGetEventsRequest {
 	return r
 }
 
+// Field to sort results by.
 func (r ApiGetEventsRequest) SortBy(sortBy string) ApiGetEventsRequest {
 	r.sortBy = &sortBy
 	return r
 }
 
+// Sort direction: &#x60;asc&#x60; or &#x60;desc&#x60;.
 func (r ApiGetEventsRequest) SortOrder(sortOrder string) ApiGetEventsRequest {
 	r.sortOrder = &sortOrder
 	return r
@@ -116,7 +121,7 @@ func (r ApiGetEventsRequest) Files(files string) ApiGetEventsRequest {
 	return r
 }
 
-// Response format. - &#x60;json&#x60;: a JSON object with &#x60;events&#x60; - &#x60;csv&#x60;: CSV, with the columns in &#x60;selectFields&#x60;
+// Response format. - &#x60;json&#x60;: a JSON object with &#x60;events&#x60;, unless &#x60;Accept&#x60; asks for NDJSON or CSV - &#x60;csv&#x60;: CSV, with the columns in &#x60;selectFields&#x60;
 func (r ApiGetEventsRequest) Format(format string) ApiGetEventsRequest {
 	r.format = &format
 	return r
@@ -152,6 +157,12 @@ func (r ApiGetEventsRequest) SelectFields(selectFields string) ApiGetEventsReque
 	return r
 }
 
+// &#x60;gzip&#x60; sends the NDJSON or CSV stream as a gzip file (&#x60;application/gzip&#x60;). Without it, streams use &#x60;Content-Encoding: gzip&#x60; when &#x60;Accept-Encoding&#x60; lists gzip, except for requests with cookies, which are never compressed. The 500 MB limit counts bytes before compression. Returns 400 when sent with cookies, with &#x60;format&#x3D;csv&#x60; on events, or without an &#x60;Accept&#x60; that asks for NDJSON or CSV.
+func (r ApiGetEventsRequest) Compression(compression string) ApiGetEventsRequest {
+	r.compression = &compression
+	return r
+}
+
 func (r ApiGetEventsRequest) Execute() (*GetEvents200Response, *http.Response, error) {
 	return r.ApiService.GetEventsExecute(r)
 }
@@ -167,7 +178,7 @@ Paginated. Returns 403 if the organization is suspended, and 500 if the query ti
 narrow the filters and retry.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param projectOrProductUID
+	@param projectOrProductUID ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
 	@return ApiGetEventsRequest
 */
 func (a *EventAPIService) GetEvents(ctx context.Context, projectOrProductUID string) ApiGetEventsRequest {
@@ -327,6 +338,9 @@ func (a *EventAPIService) GetEventsExecute(r ApiGetEventsRequest) (*GetEvents200
 	if r.selectFields != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "selectFields", r.selectFields, "form", "")
 	}
+	if r.compression != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "compression", r.compression, "form", "")
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -337,7 +351,7 @@ func (a *EventAPIService) GetEventsExecute(r ApiGetEventsRequest) (*GetEvents200
 	}
 
 	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"application/json", "text/csv"}
+	localVarHTTPHeaderAccepts := []string{"application/json", "application/gzip", "application/x-ndjson", "text/csv"}
 
 	// set Accept header
 	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
@@ -411,25 +425,28 @@ type ApiGetFleetEventsRequest struct {
 	sessionUID          *[]string
 	eventUID            *[]string
 	selectFields        *string
+	compression         *string
 }
 
+// How many results to return per page.
 func (r ApiGetFleetEventsRequest) PageSize(pageSize int32) ApiGetFleetEventsRequest {
 	r.pageSize = &pageSize
 	return r
 }
 
+// Page number, starting at 1. Can&#39;t be combined with &#x60;cursor&#x60;.
 func (r ApiGetFleetEventsRequest) PageNum(pageNum int32) ApiGetFleetEventsRequest {
 	r.pageNum = &pageNum
 	return r
 }
 
-// If supplied, results are returned in ascending order of modification time. A cursor is a timestamp: Unix epoch microseconds (UTC), optionally followed by &#x60;.N&#x60;. To start at a time, pass the bare microsecond value (inclusive; e.g. now minus 30 days); 0 starts from the beginning. To resume, pass next_cursor (or X-Next-Cursor) back unchanged; &#x60;.N&#x60; is the serial of the last row read at that microsecond, so nothing repeats or is skipped.
+// Read in ascending modification order. Start with &#x60;0&#x60; for the beginning, or a Unix time in microseconds (inclusive), e.g. now minus 30 days. To resume, pass back &#x60;next_cursor&#x60; or &#x60;X-Next-Cursor&#x60; unchanged; its &#x60;.N&#x60; suffix ensures no row repeats or is skipped.
 func (r ApiGetFleetEventsRequest) Cursor(cursor string) ApiGetFleetEventsRequest {
 	r.cursor = &cursor
 	return r
 }
 
-// A DeviceUID.
+// DeviceUIDs to filter by. Device and DFU calls match substrings, any case.
 func (r ApiGetFleetEventsRequest) DeviceUID(deviceUID []string) ApiGetFleetEventsRequest {
 	r.deviceUID = &deviceUID
 	return r
@@ -441,11 +458,13 @@ func (r ApiGetFleetEventsRequest) SensorUID(sensorUID []string) ApiGetFleetEvent
 	return r
 }
 
+// Field to sort results by.
 func (r ApiGetFleetEventsRequest) SortBy(sortBy string) ApiGetFleetEventsRequest {
 	r.sortBy = &sortBy
 	return r
 }
 
+// Sort direction: &#x60;asc&#x60; or &#x60;desc&#x60;.
 func (r ApiGetFleetEventsRequest) SortOrder(sortOrder string) ApiGetFleetEventsRequest {
 	r.sortOrder = &sortOrder
 	return r
@@ -481,7 +500,7 @@ func (r ApiGetFleetEventsRequest) Files(files string) ApiGetFleetEventsRequest {
 	return r
 }
 
-// Response format. - &#x60;json&#x60;: a JSON object with &#x60;events&#x60; - &#x60;csv&#x60;: CSV, with the columns in &#x60;selectFields&#x60;
+// Response format. - &#x60;json&#x60;: a JSON object with &#x60;events&#x60;, unless &#x60;Accept&#x60; asks for NDJSON or CSV - &#x60;csv&#x60;: CSV, with the columns in &#x60;selectFields&#x60;
 func (r ApiGetFleetEventsRequest) Format(format string) ApiGetFleetEventsRequest {
 	r.format = &format
 	return r
@@ -511,6 +530,12 @@ func (r ApiGetFleetEventsRequest) SelectFields(selectFields string) ApiGetFleetE
 	return r
 }
 
+// &#x60;gzip&#x60; sends the NDJSON or CSV stream as a gzip file (&#x60;application/gzip&#x60;). Without it, streams use &#x60;Content-Encoding: gzip&#x60; when &#x60;Accept-Encoding&#x60; lists gzip, except for requests with cookies, which are never compressed. The 500 MB limit counts bytes before compression. Returns 400 when sent with cookies, with &#x60;format&#x3D;csv&#x60; on events, or without an &#x60;Accept&#x60; that asks for NDJSON or CSV.
+func (r ApiGetFleetEventsRequest) Compression(compression string) ApiGetFleetEventsRequest {
+	r.compression = &compression
+	return r
+}
+
 func (r ApiGetFleetEventsRequest) Execute() (*GetEvents200Response, *http.Response, error) {
 	return r.ApiService.GetFleetEventsExecute(r)
 }
@@ -525,8 +550,8 @@ Paginated. Returns 403 if the organization is suspended, and 500 if the query ti
 narrow the filters and retry.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param projectOrProductUID
-	@param fleetUID
+	@param projectOrProductUID ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
+	@param fleetUID FleetUID, e.g. `fleet:1042ddc5-3b2c-4cec-b1fb-d3040538094d`. List with `GetFleets`.
 	@return ApiGetFleetEventsRequest
 */
 func (a *EventAPIService) GetFleetEvents(ctx context.Context, projectOrProductUID string, fleetUID string) ApiGetFleetEventsRequest {
@@ -677,6 +702,9 @@ func (a *EventAPIService) GetFleetEventsExecute(r ApiGetFleetEventsRequest) (*Ge
 	if r.selectFields != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "selectFields", r.selectFields, "form", "")
 	}
+	if r.compression != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "compression", r.compression, "form", "")
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -687,7 +715,7 @@ func (a *EventAPIService) GetFleetEventsExecute(r ApiGetFleetEventsRequest) (*Ge
 	}
 
 	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"application/json", "text/csv"}
+	localVarHTTPHeaderAccepts := []string{"application/json", "application/gzip", "application/x-ndjson", "text/csv"}
 
 	// set Accept header
 	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
@@ -759,7 +787,7 @@ body and duration. For a route's logs across events, use `GetRouteLogsByRoute`.
 Returns 404 if the event doesn't exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param projectOrProductUID
+	@param projectOrProductUID ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
 	@param eventUID EventUID, e.g. `4506f411-dea6-44a0-9743-1130f57d7747`.
 	@return ApiGetRouteLogsByEventRequest
 */

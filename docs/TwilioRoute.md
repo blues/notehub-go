@@ -2,17 +2,17 @@
 
 ## Properties
 
-| Name           | Type                               | Description | Notes      |
-| -------------- | ---------------------------------- | ----------- | ---------- |
-| **AccountSid** | Pointer to **string**              |             | [optional] |
-| **AuthToken**  | Pointer to **string**              |             | [optional] |
-| **Filter**     | Pointer to [**Filter**](Filter.md) |             | [optional] |
-| **Fleets**     | Pointer to **[]string**            |             | [optional] |
-| **From**       | Pointer to **string**              |             | [optional] |
-| **Message**    | Pointer to **string**              |             | [optional] |
-| **ThrottleMs** | Pointer to **int32**               |             | [optional] |
-| **Timeout**    | Pointer to **int32**               |             | [optional] |
-| **To**         | Pointer to **string**              |             | [optional] |
+| Name           | Type                               | Description                                                                                                                                     | Notes      |
+| -------------- | ---------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- | ---------- |
+| **AccountSid** | Pointer to **string**              | Twilio Account SID. Required.                                                                                                                   | [optional] |
+| **AuthToken**  | Pointer to **string**              | Twilio auth token. Required. Returned as &#x60;(omitted)&#x60;; send &#x60;(omitted)&#x60; to keep the stored value.                            | [optional] |
+| **Filter**     | Pointer to [**Filter**](Filter.md) |                                                                                                                                                 | [optional] |
+| **Fleets**     | Pointer to **[]string**            | FleetUIDs to send events from. Omit for all fleets; on create, &#x60;[]&#x60; sends none. Unknown UIDs are dropped.                             | [optional] |
+| **From**       | Pointer to **string**              | Sending number in E.164 format, e.g. &#x60;+15551234567&#x60;, or a placeholder filled in per event. Required; must differ from &#x60;to&#x60;. | [optional] |
+| **Message**    | Pointer to **string**              | SMS text; placeholders such as &#x60;[.body.temp]&#x60; are filled in per event. A delivery fails if the text is empty.                         | [optional] |
+| **ThrottleMs** | Pointer to **int32**               | Minimum milliseconds between deliveries on this route; extra events wait their turn. &#x60;0&#x60; or omitted means no limit.                   | [optional] |
+| **Timeout**    | Pointer to **int32**               | Seconds to wait for the destination to respond. &#x60;0&#x60; or omitted uses 15.                                                               | [optional] |
+| **To**         | Pointer to **string**              | Recipient number in E.164 format, e.g. &#x60;+15551234567&#x60;, or a placeholder such as &#x60;[$phone]&#x60; filled in per event. Required.   | [optional] |
 
 ## Methods
 

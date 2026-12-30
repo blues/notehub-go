@@ -2,65 +2,65 @@
 
 ## Properties
 
-| Name                 | Type                                             | Description                                                                         | Notes      |
-| -------------------- | ------------------------------------------------ | ----------------------------------------------------------------------------------- | ---------- |
-| **Apn**              | Pointer to **string**                            |                                                                                     | [optional] |
-| **Bars**             | Pointer to **int32**                             |                                                                                     | [optional] |
-| **Bearer**           | Pointer to **string**                            |                                                                                     | [optional] |
-| **Bssid**            | Pointer to **string**                            |                                                                                     | [optional] |
-| **Cell**             | Pointer to **string**                            | Cell ID where the session originated and quality (\&quot;mcc,mnc,lac,cellid\&quot;) | [optional] |
-| **Continuous**       | Pointer to **bool**                              | Was this a continuous connection?                                                   | [optional] |
-| **Device**           | Pointer to **string**                            | DeviceUID                                                                           | [optional] |
-| **Events**           | Pointer to **int64**                             | Number of events routed                                                             | [optional] |
-| **FailedConnects**   | Pointer to **int64**                             | Number of failed connection attempts in the prior session                           | [optional] |
-| **Fleets**           | Pointer to **[]string**                          | Array of FleetUIDs                                                                  | [optional] |
-| **HpCyclesData**     | Pointer to **int64**                             |                                                                                     | [optional] |
-| **HpCyclesGps**      | Pointer to **int64**                             |                                                                                     | [optional] |
-| **HpCyclesTotal**    | Pointer to **int64**                             |                                                                                     | [optional] |
-| **HpSecsData**       | Pointer to **int64**                             |                                                                                     | [optional] |
-| **HpSecsGps**        | Pointer to **int64**                             |                                                                                     | [optional] |
-| **HpSecsTotal**      | Pointer to **int64**                             | Total number of seconds in high power mode                                          | [optional] |
-| **Iccid**            | Pointer to **string**                            |                                                                                     | [optional] |
-| **Ip**               | Pointer to **string**                            |                                                                                     | [optional] |
-| **Moved**            | Pointer to **int64**                             |                                                                                     | [optional] |
-| **Orientation**      | Pointer to **string**                            |                                                                                     | [optional] |
-| **PenaltySecs**      | Pointer to **int64**                             | Number of seconds in penalty in the prior session                                   | [optional] |
-| **Period**           | Pointer to [**DeviceUsage**](DeviceUsage.md)     |                                                                                     | [optional] |
-| **PowerCharging**    | Pointer to **bool**                              |                                                                                     | [optional] |
-| **PowerMah**         | Pointer to **float64**                           |                                                                                     | [optional] |
-| **PowerPrimary**     | Pointer to **bool**                              |                                                                                     | [optional] |
-| **PowerUsb**         | Pointer to **bool**                              |                                                                                     | [optional] |
-| **Product**          | Pointer to **string**                            | ProductUID                                                                          | [optional] |
-| **Rat**              | Pointer to **string**                            |                                                                                     | [optional] |
-| **Rsrp**             | Pointer to **int32**                             |                                                                                     | [optional] |
-| **Rsrq**             | Pointer to **int32**                             |                                                                                     | [optional] |
-| **Rssi**             | Pointer to **int32**                             |                                                                                     | [optional] |
-| **Scan**             | Pointer to **string**                            |                                                                                     | [optional] |
-| **Session**          | Pointer to **string**                            | SessionUID                                                                          | [optional] |
-| **SessionBegan**     | Pointer to **int64**                             | UNIX timestamp of session start                                                     | [optional] |
-| **SessionEnded**     | Pointer to **int64**                             | UNIX timestamp of session end                                                       | [optional] |
-| **Sinr**             | Pointer to **int32**                             |                                                                                     | [optional] |
-| **Sn**               | Pointer to **string**                            | Device Serial Number                                                                | [optional] |
-| **Ssid**             | Pointer to **string**                            |                                                                                     | [optional] |
-| **Temp**             | Pointer to **float64**                           |                                                                                     | [optional] |
-| **Tls**              | Pointer to **bool**                              | Was TLS used?                                                                       | [optional] |
-| **Tower**            | Pointer to [**TowerLocation**](TowerLocation.md) |                                                                                     | [optional] |
-| **Transport**        | Pointer to **string**                            | Type of network transport                                                           | [optional] |
-| **Tri**              | Pointer to [**TowerLocation**](TowerLocation.md) |                                                                                     | [optional] |
-| **Triangulate**      | Pointer to **map[string]interface{}**            |                                                                                     | [optional] |
-| **UsageActual**      | Pointer to **bool**                              |                                                                                     | [optional] |
-| **Voltage**          | Pointer to **float64**                           |                                                                                     | [optional] |
-| **When**             | Pointer to **int64**                             | Last known capture time of a note routed through this session in Unix timestamp     | [optional] |
-| **Where**            | Pointer to **string**                            | Open Location Code from last GPS location                                           | [optional] |
-| **WhereCountry**     | Pointer to **string**                            |                                                                                     | [optional] |
-| **WhereLat**         | Pointer to **float64**                           |                                                                                     | [optional] |
-| **WhereLocation**    | Pointer to **string**                            |                                                                                     | [optional] |
-| **WhereLon**         | Pointer to **float64**                           |                                                                                     | [optional] |
-| **WhereTimezone**    | Pointer to **string**                            |                                                                                     | [optional] |
-| **WhereWhen**        | Pointer to **int64**                             | Unix timestamp of last GPS location                                                 | [optional] |
-| **WhySessionClosed** | Pointer to **string**                            | Reason for session closing                                                          | [optional] |
-| **WhySessionOpened** | Pointer to **string**                            | Reason for session opening                                                          | [optional] |
-| **Work**             | Pointer to **int64**                             | Unix timestamp of the last time work was done for this session                      | [optional] |
+| Name                 | Type                                             | Description                                                                                                                     | Notes      |
+| -------------------- | ------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------- | ---------- |
+| **Apn**              | Pointer to **string**                            | Cellular access point name (APN) used for the session.                                                                          | [optional] |
+| **Bars**             | Pointer to **int32**                             | Signal strength in bars, as the Notecard reported it.                                                                           | [optional] |
+| **Bearer**           | Pointer to **string**                            | Type of network connection the Notecard reported.                                                                               | [optional] |
+| **Bssid**            | Pointer to **string**                            | BSSID of the Wi-Fi access point, for a Wi-Fi session.                                                                           | [optional] |
+| **Cell**             | Pointer to **string**                            | Cell ID where the session originated and quality (\&quot;mcc,mnc,lac,cellid\&quot;)                                             | [optional] |
+| **Continuous**       | Pointer to **bool**                              | Was this a continuous connection?                                                                                               | [optional] |
+| **Device**           | Pointer to **string**                            | DeviceUID                                                                                                                       | [optional] |
+| **Events**           | Pointer to **int64**                             | Number of events routed                                                                                                         | [optional] |
+| **FailedConnects**   | Pointer to **int64**                             | Number of failed connection attempts in the prior session                                                                       | [optional] |
+| **Fleets**           | Pointer to **[]string**                          | Array of FleetUIDs                                                                                                              | [optional] |
+| **HpCyclesData**     | Pointer to **int64**                             | Number of high-power cycles for data, as of the start of the session.                                                           | [optional] |
+| **HpCyclesGps**      | Pointer to **int64**                             | Number of high-power cycles for GPS, as of the start of the session.                                                            | [optional] |
+| **HpCyclesTotal**    | Pointer to **int64**                             | Number of high-power cycles in total, as of the start of the session.                                                           | [optional] |
+| **HpSecsData**       | Pointer to **int64**                             | Seconds in high-power mode for data, as of the start of the session.                                                            | [optional] |
+| **HpSecsGps**        | Pointer to **int64**                             | Seconds in high-power mode for GPS, as of the start of the session.                                                             | [optional] |
+| **HpSecsTotal**      | Pointer to **int64**                             | Total number of seconds in high power mode                                                                                      | [optional] |
+| **Iccid**            | Pointer to **string**                            | ICCID of the SIM used for the session.                                                                                          | [optional] |
+| **Ip**               | Pointer to **string**                            | IP address the Notecard had during the session.                                                                                 | [optional] |
+| **Moved**            | Pointer to **int64**                             |                                                                                                                                 | [optional] |
+| **Orientation**      | Pointer to **string**                            | Orientation the Notecard reported, such as &#x60;face-up&#x60;.                                                                 | [optional] |
+| **PenaltySecs**      | Pointer to **int64**                             | Number of seconds in penalty in the prior session                                                                               | [optional] |
+| **Period**           | Pointer to [**DeviceUsage**](DeviceUsage.md)     |                                                                                                                                 | [optional] |
+| **PowerCharging**    | Pointer to **bool**                              | True if the Notecard reported that its battery is charging.                                                                     | [optional] |
+| **PowerMah**         | Pointer to **float64**                           | Power used, in mAh, as measured by a Mojo.                                                                                      | [optional] |
+| **PowerPrimary**     | Pointer to **bool**                              | True if the Notecard reported that it&#39;s on its primary power source.                                                        | [optional] |
+| **PowerUsb**         | Pointer to **bool**                              | True if the Notecard reported that it&#39;s powered over USB.                                                                   | [optional] |
+| **Product**          | Pointer to **string**                            | ProductUID                                                                                                                      | [optional] |
+| **Rat**              | Pointer to **string**                            | Radio access technology the Notecard used, such as LTE-M or NB-IoT.                                                             | [optional] |
+| **Rsrp**             | Pointer to **int32**                             | Reference signal received power (RSRP) the Notecard reported, in dBm.                                                           | [optional] |
+| **Rsrq**             | Pointer to **int32**                             | Reference signal received quality (RSRQ) the Notecard reported, in dB.                                                          | [optional] |
+| **Rssi**             | Pointer to **int32**                             | Received signal strength indicator (RSSI) the Notecard reported, in dBm.                                                        | [optional] |
+| **Scan**             | Pointer to **string**                            | Raw results of the Notecard&#39;s cell tower and Wi-Fi access point scan, used for triangulation.                               | [optional] |
+| **Session**          | Pointer to **string**                            | SessionUID                                                                                                                      | [optional] |
+| **SessionBegan**     | Pointer to **int64**                             | UNIX timestamp of session start                                                                                                 | [optional] |
+| **SessionEnded**     | Pointer to **int64**                             | UNIX timestamp of session end                                                                                                   | [optional] |
+| **Sinr**             | Pointer to **int32**                             | Signal-to-interference-plus-noise ratio (SINR) the Notecard reported, in dB.                                                    | [optional] |
+| **Sn**               | Pointer to **string**                            | Device Serial Number                                                                                                            | [optional] |
+| **Ssid**             | Pointer to **string**                            | Name (SSID) of the Wi-Fi network, for a Wi-Fi session.                                                                          | [optional] |
+| **Temp**             | Pointer to **float64**                           | Temperature the Notecard reported, in degrees Celsius.                                                                          | [optional] |
+| **Tls**              | Pointer to **bool**                              | Was TLS used?                                                                                                                   | [optional] |
+| **Tower**            | Pointer to [**TowerLocation**](TowerLocation.md) |                                                                                                                                 | [optional] |
+| **Transport**        | Pointer to **string**                            | Type of network transport                                                                                                       | [optional] |
+| **Tri**              | Pointer to [**TowerLocation**](TowerLocation.md) |                                                                                                                                 | [optional] |
+| **Triangulate**      | Pointer to **map[string]interface{}**            | Triangulation data the Notecard sent from its tower and Wi-Fi scan.                                                             | [optional] |
+| **UsageActual**      | Pointer to **bool**                              | True if the session&#39;s usage figures are actual counts from the device rather than estimates.                                | [optional] |
+| **Voltage**          | Pointer to **float64**                           | Supply voltage the Notecard reported, in volts.                                                                                 | [optional] |
+| **When**             | Pointer to **int64**                             | Last known capture time of a note routed through this session in Unix timestamp                                                 | [optional] |
+| **Where**            | Pointer to **string**                            | Open Location Code from last GPS location                                                                                       | [optional] |
+| **WhereCountry**     | Pointer to **string**                            | Country code for &#x60;where_lat&#x60; and &#x60;where_lon&#x60;.                                                               | [optional] |
+| **WhereLat**         | Pointer to **float64**                           | Latitude of the Notecard&#39;s latest known location: the one it reported when the session opened, or a newer one from a note.  | [optional] |
+| **WhereLocation**    | Pointer to **string**                            | Place name for &#x60;where_lat&#x60; and &#x60;where_lon&#x60;.                                                                 | [optional] |
+| **WhereLon**         | Pointer to **float64**                           | Longitude of the Notecard&#39;s latest known location: the one it reported when the session opened, or a newer one from a note. | [optional] |
+| **WhereTimezone**    | Pointer to **string**                            | Time zone for &#x60;where_lat&#x60; and &#x60;where_lon&#x60;.                                                                  | [optional] |
+| **WhereWhen**        | Pointer to **int64**                             | Unix timestamp of last GPS location                                                                                             | [optional] |
+| **WhySessionClosed** | Pointer to **string**                            | Reason for session closing                                                                                                      | [optional] |
+| **WhySessionOpened** | Pointer to **string**                            | Reason for session opening                                                                                                      | [optional] |
+| **Work**             | Pointer to **int64**                             | Unix timestamp of the last time work was done for this session                                                                  | [optional] |
 
 ## Methods
 

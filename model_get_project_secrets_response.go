@@ -21,6 +21,7 @@ var _ MappedNullable = &GetProjectSecretsResponse{}
 
 // GetProjectSecretsResponse struct for GetProjectSecretsResponse
 type GetProjectSecretsResponse struct {
+	// The project's secrets, without their values.
 	Secrets              []ProjectSecret `json:"secrets"`
 	AdditionalProperties map[string]interface{}
 }

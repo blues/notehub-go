@@ -52,8 +52,8 @@ fleets. Fleets it's already in are skipped, so a retry is safe.
 Requires the Owner or Developer role. Returns 400 if a fleet doesn't exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param projectOrProductUID
-	@param deviceUID
+	@param projectOrProductUID ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
+	@param deviceUID DeviceUID, e.g. `dev:864475040509284`. List with `GetDevices`.
 	@return ApiAddDeviceToFleetsRequest
 */
 func (a *ProjectAPIService) AddDeviceToFleets(ctx context.Context, projectOrProductUID string, deviceUID string) ApiAddDeviceToFleetsRequest {
@@ -184,7 +184,7 @@ Requires the Owner role (400 otherwise), a verified email address (401 otherwise
 permission to create projects in the target organization (403 otherwise).
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param projectOrProductUID
+	@param projectOrProductUID ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
 	@return ApiCloneProjectRequest
 */
 func (a *ProjectAPIService) CloneProject(ctx context.Context, projectOrProductUID string) ApiCloneProjectRequest {
@@ -311,7 +311,7 @@ Create a fleet in the project. Connectivity assurance is on unless
 Requires the Owner or Developer role. Returns 400 if `label` is missing or empty.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param projectOrProductUID
+	@param projectOrProductUID ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
 	@return ApiCreateFleetRequest
 */
 func (a *ProjectAPIService) CreateFleet(ctx context.Context, projectOrProductUID string) ApiCreateFleetRequest {
@@ -440,7 +440,7 @@ Requires the Owner or Developer role and a verified email address (400 otherwise
 `product_uid` is invalid or already taken.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param projectOrProductUID
+	@param projectOrProductUID ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
 	@return ApiCreateProductRequest
 */
 func (a *ProjectAPIService) CreateProduct(ctx context.Context, projectOrProductUID string) ApiCreateProductRequest {
@@ -691,7 +691,7 @@ Requires the Owner or Developer role. Returns 409 if the name is taken, and 400 
 invalid.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param projectOrProductUID
+	@param projectOrProductUID ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
 	@return ApiCreateProjectSecretRequest
 */
 func (a *ProjectAPIService) CreateProjectSecret(ctx context.Context, projectOrProductUID string) ApiCreateProjectSecretRequest {
@@ -841,8 +841,8 @@ isn't in are ignored, so a retry is safe.
 Requires the Owner or Developer role.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param projectOrProductUID
-	@param deviceUID
+	@param projectOrProductUID ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
+	@param deviceUID DeviceUID, e.g. `dev:864475040509284`. List with `GetDevices`.
 	@return ApiDeleteDeviceFromFleetsRequest
 */
 func (a *ProjectAPIService) DeleteDeviceFromFleets(ctx context.Context, projectOrProductUID string, deviceUID string) ApiDeleteDeviceFromFleetsRequest {
@@ -967,7 +967,7 @@ Requires the Owner or Developer role. Returns 404 if the file doesn't exist, and
 sub-project, whose parent manages host firmware.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param projectOrProductUID
+	@param projectOrProductUID ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
 	@param firmwareType
 	@param filename
 	@return ApiDeleteFirmwareRequest
@@ -1079,8 +1079,8 @@ Requires the Owner or Developer role. Returns 400 if the fleet does not exist, i
 a retry.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param projectOrProductUID
-	@param fleetUID
+	@param projectOrProductUID ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
+	@param fleetUID FleetUID, e.g. `fleet:1042ddc5-3b2c-4cec-b1fb-d3040538094d`. List with `GetFleets`.
 	@return ApiDeleteFleetRequest
 */
 func (a *ProjectAPIService) DeleteFleet(ctx context.Context, projectOrProductUID string, fleetUID string) ApiDeleteFleetRequest {
@@ -1187,8 +1187,8 @@ Requires the Owner or Developer role. Returns 404 if the fleet or the variable d
 exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param projectOrProductUID
-	@param fleetUID
+	@param projectOrProductUID ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
+	@param fleetUID FleetUID, e.g. `fleet:1042ddc5-3b2c-4cec-b1fb-d3040538094d`. List with `GetFleets`.
 	@param key Name of the environment variable to delete.
 	@return ApiDeleteFleetEnvironmentVariableRequest
 */
@@ -1309,8 +1309,8 @@ prefix.
 Requires the Owner or Developer role. Returns 404 if the project has no such ProductUID.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param projectOrProductUID
-	@param productUID
+	@param projectOrProductUID ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
+	@param productUID ProductUID, e.g. `com.blues.bridge:sensors`. List with `GetProducts`.
 	@return ApiDeleteProductRequest
 */
 func (a *ProjectAPIService) DeleteProduct(ctx context.Context, projectOrProductUID string, productUID string) ApiDeleteProductRequest {
@@ -1415,7 +1415,7 @@ through the API.
 Requires the Owner or Developer role. Returns 200 with no body.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param projectOrProductUID
+	@param projectOrProductUID ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
 	@return ApiDeleteProjectRequest
 */
 func (a *ProjectAPIService) DeleteProject(ctx context.Context, projectOrProductUID string) ApiDeleteProjectRequest {
@@ -1519,7 +1519,7 @@ doesn't exist still succeeds.
 Requires the Owner or Developer role.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param projectOrProductUID
+	@param projectOrProductUID ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
 	@param key Name of the environment variable to delete.
 	@return ApiDeleteProjectEnvironmentVariableRequest
 */
@@ -1638,7 +1638,7 @@ it.
 Requires the Owner or Developer role. Returns 404 if the secret doesn't exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param projectOrProductUID
+	@param projectOrProductUID ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
 	@param secretName Name of the secret, as listed by `GetProjectSecrets`.
 	@return ApiDeleteProjectSecretRequest
 */
@@ -1756,7 +1756,7 @@ Requires the Owner or Developer role. Returns 400 for a sub-project, whose paren
 transformation applies.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param projectOrProductUID
+	@param projectOrProductUID ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
 	@return ApiDisableGlobalEventTransformationRequest
 */
 func (a *ProjectAPIService) DisableGlobalEventTransformation(ctx context.Context, projectOrProductUID string) ApiDisableGlobalEventTransformationRequest {
@@ -1861,7 +1861,7 @@ Notecard firmware can't be downloaded (400).
 Requires the Owner or Developer role. Returns 404 if the file doesn't exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param projectOrProductUID
+	@param projectOrProductUID ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
 	@param firmwareType Which firmware: `host` (the host microcontroller's) or `notecard`.
 	@param filename
 	@return ApiDownloadFirmwareRequest
@@ -1983,7 +1983,7 @@ Requires the Owner or Developer role. Returns 400 for a sub-project, whose paren
 transformation applies.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param projectOrProductUID
+	@param projectOrProductUID ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
 	@return ApiEnableGlobalEventTransformationRequest
 */
 func (a *ProjectAPIService) EnableGlobalEventTransformation(ctx context.Context, projectOrProductUID string) ApiEnableGlobalEventTransformationRequest {
@@ -2085,7 +2085,7 @@ with role-based authentication. The External ID is created on the first call and
 same after that.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param projectOrProductUID
+	@param projectOrProductUID ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
 	@return ApiGetAWSRoleConfigRequest
 */
 func (a *ProjectAPIService) GetAWSRoleConfig(ctx context.Context, projectOrProductUID string) ApiGetAWSRoleConfigRequest {
@@ -2202,8 +2202,8 @@ requested for it, newest first. For just the latest update, use `GetDeviceDfuSta
 Returns 400 if the device isn't in the project.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param projectOrProductUID
-	@param deviceUID
+	@param projectOrProductUID ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
+	@param deviceUID DeviceUID, e.g. `dev:864475040509284`. List with `GetDevices`.
 	@param firmwareType Which firmware: `host` (the host microcontroller's) or `notecard`.
 	@return ApiGetDeviceDfuHistoryRequest
 */
@@ -2326,8 +2326,8 @@ Includes whether an update is in progress. For every past update, use
 Returns 400 if the device isn't in the project.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param projectOrProductUID
-	@param deviceUID
+	@param projectOrProductUID ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
+	@param deviceUID DeviceUID, e.g. `dev:864475040509284`. List with `GetDevices`.
 	@param firmwareType Which firmware: `host` (the host microcontroller's) or `notecard`.
 	@return ApiGetDeviceDfuStatusRequest
 */
@@ -2448,8 +2448,8 @@ For a fleet's full details use `GetFleet`.
 Returns 404 if the device isn't in the project.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param projectOrProductUID
-	@param deviceUID
+	@param projectOrProductUID ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
+	@param deviceUID DeviceUID, e.g. `dev:864475040509284`. List with `GetDevices`.
 	@return ApiGetDeviceFleetsRequest
 */
 func (a *ProjectAPIService) GetDeviceFleets(ctx context.Context, projectOrProductUID string, deviceUID string) ApiGetDeviceFleetsRequest {
@@ -2568,80 +2568,85 @@ type ApiGetDevicesDfuHistoryRequest struct {
 	sku                 *[]string
 }
 
+// How many results to return per page.
 func (r ApiGetDevicesDfuHistoryRequest) PageSize(pageSize int32) ApiGetDevicesDfuHistoryRequest {
 	r.pageSize = &pageSize
 	return r
 }
 
+// Page number, starting at 1. Can&#39;t be combined with &#x60;cursor&#x60;.
 func (r ApiGetDevicesDfuHistoryRequest) PageNum(pageNum int32) ApiGetDevicesDfuHistoryRequest {
 	r.pageNum = &pageNum
 	return r
 }
 
-// If supplied, results are returned in ascending order of modification time. A cursor is a timestamp: Unix epoch microseconds (UTC), optionally followed by &#x60;.N&#x60;. To start at a time, pass the bare microsecond value (inclusive; e.g. now minus 30 days); 0 starts from the beginning. To resume, pass next_cursor (or X-Next-Cursor) back unchanged; &#x60;.N&#x60; is the serial of the last row read at that microsecond, so nothing repeats or is skipped.
+// Read in ascending modification order. Start with &#x60;0&#x60; for the beginning, or a Unix time in microseconds (inclusive), e.g. now minus 30 days. To resume, pass back &#x60;next_cursor&#x60; or &#x60;X-Next-Cursor&#x60; unchanged; its &#x60;.N&#x60; suffix ensures no row repeats or is skipped.
 func (r ApiGetDevicesDfuHistoryRequest) Cursor(cursor string) ApiGetDevicesDfuHistoryRequest {
 	r.cursor = &cursor
 	return r
 }
 
+// Field to sort results by.
 func (r ApiGetDevicesDfuHistoryRequest) SortBy(sortBy string) ApiGetDevicesDfuHistoryRequest {
 	r.sortBy = &sortBy
 	return r
 }
 
+// Sort direction: &#x60;asc&#x60; or &#x60;desc&#x60;.
 func (r ApiGetDevicesDfuHistoryRequest) SortOrder(sortOrder string) ApiGetDevicesDfuHistoryRequest {
 	r.sortOrder = &sortOrder
 	return r
 }
 
-// A DeviceUID.
+// DeviceUIDs to filter by. Device and DFU calls match substrings, any case.
 func (r ApiGetDevicesDfuHistoryRequest) DeviceUID(deviceUID []string) ApiGetDevicesDfuHistoryRequest {
 	r.deviceUID = &deviceUID
 	return r
 }
 
-// Tag filter. Matches the whole tag, case-insensitive. Use &#x60;*&#x60; as a wildcard and &#x60;\\*&#x60; to match a literal &#x60;*&#x60;; all other characters, including &#x60;%&#x60; and &#x60;_&#x60;, match literally. For example, &#x60;51*&#x60; matches tags starting with &#x60;51&#x60;.
+// Whole tag, any case. &#x60;*&#x60; is a wildcard and &#x60;\\*&#x60; a literal &#x60;*&#x60;; &#x60;%&#x60; and &#x60;_&#x60; are literal.
 func (r ApiGetDevicesDfuHistoryRequest) Tag(tag []string) ApiGetDevicesDfuHistoryRequest {
 	r.tag = &tag
 	return r
 }
 
-// Serial number filter. Matches any value containing the filter text. Use &#x60;*&#x60; as a wildcard and &#x60;\\*&#x60; to match a literal &#x60;*&#x60;; all other characters, including &#x60;%&#x60; and &#x60;_&#x60;, match literally.
+// Serial number substring. &#x60;*&#x60; is a wildcard and &#x60;\\*&#x60; a literal &#x60;*&#x60;; &#x60;%&#x60; and &#x60;_&#x60; are literal.
 func (r ApiGetDevicesDfuHistoryRequest) SerialNumber(serialNumber []string) ApiGetDevicesDfuHistoryRequest {
 	r.serialNumber = &serialNumber
 	return r
 }
 
+// Limit results to this fleet (FleetUID).
 func (r ApiGetDevicesDfuHistoryRequest) FleetUID(fleetUID string) ApiGetDevicesDfuHistoryRequest {
 	r.fleetUID = &fleetUID
 	return r
 }
 
-// Firmware version filter. Matches any value containing the filter text. Use &#x60;*&#x60; as a wildcard and &#x60;\\*&#x60; to match a literal &#x60;*&#x60;; all other characters, including &#x60;%&#x60; and &#x60;_&#x60;, match literally.
+// Notecard firmware substring. &#x60;*&#x60; is a wildcard and &#x60;\\*&#x60; a literal &#x60;*&#x60;; &#x60;%&#x60; and &#x60;_&#x60; are literal.
 func (r ApiGetDevicesDfuHistoryRequest) NotecardFirmware(notecardFirmware []string) ApiGetDevicesDfuHistoryRequest {
 	r.notecardFirmware = &notecardFirmware
 	return r
 }
 
-// Location filter. Matches any value containing the filter text. Use &#x60;*&#x60; as a wildcard and &#x60;\\*&#x60; to match a literal &#x60;*&#x60;; all other characters, including &#x60;%&#x60; and &#x60;_&#x60;, match literally.
+// Location substring. &#x60;*&#x60; is a wildcard and &#x60;\\*&#x60; a literal &#x60;*&#x60;; &#x60;%&#x60; and &#x60;_&#x60; are literal.
 func (r ApiGetDevicesDfuHistoryRequest) Location(location []string) ApiGetDevicesDfuHistoryRequest {
 	r.location = &location
 	return r
 }
 
-// Host firmware filter. Matches any value containing the filter text. Use &#x60;*&#x60; as a wildcard and &#x60;\\*&#x60; to match a literal &#x60;*&#x60;; all other characters, including &#x60;%&#x60; and &#x60;_&#x60;, match literally.
+// Host firmware version substring. &#x60;*&#x60; is a wildcard and &#x60;\\*&#x60; a literal &#x60;*&#x60;; &#x60;%&#x60; and &#x60;_&#x60; are literal.
 func (r ApiGetDevicesDfuHistoryRequest) HostFirmware(hostFirmware []string) ApiGetDevicesDfuHistoryRequest {
 	r.hostFirmware = &hostFirmware
 	return r
 }
 
-// ProductUID filter. Matches any value containing the filter text, case-insensitive. Use &#x60;*&#x60; as a wildcard and &#x60;\\*&#x60; to match a literal &#x60;*&#x60;; all other characters, including &#x60;%&#x60; and &#x60;_&#x60;, match literally.
+// ProductUID substring, any case. &#x60;*&#x60; is a wildcard and &#x60;\\*&#x60; a literal &#x60;*&#x60;; &#x60;%&#x60; and &#x60;_&#x60; are literal.
 func (r ApiGetDevicesDfuHistoryRequest) ProductUID(productUID []string) ApiGetDevicesDfuHistoryRequest {
 	r.productUID = &productUID
 	return r
 }
 
-// SKU filter. Matches any value containing the filter text. Use &#x60;*&#x60; as a wildcard and &#x60;\\*&#x60; to match a literal &#x60;*&#x60;; all other characters, including &#x60;%&#x60; and &#x60;_&#x60;, match literally.
+// SKU substring. &#x60;*&#x60; is a wildcard and &#x60;\\*&#x60; a literal &#x60;*&#x60;; &#x60;%&#x60; and &#x60;_&#x60; are literal.
 func (r ApiGetDevicesDfuHistoryRequest) Sku(sku []string) ApiGetDevicesDfuHistoryRequest {
 	r.sku = &sku
 	return r
@@ -2662,7 +2667,7 @@ Paginated, by page or `cursor`. With a `cursor`, changes made through fleet or p
 firmware settings don't appear until the device itself is next updated.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param projectOrProductUID
+	@param projectOrProductUID ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
 	@param firmwareType Which firmware: `host` (the host microcontroller's) or `notecard`.
 	@return ApiGetDevicesDfuHistoryRequest
 */
@@ -2904,80 +2909,85 @@ type ApiGetDevicesDfuStatusRequest struct {
 	sku                 *[]string
 }
 
+// How many results to return per page.
 func (r ApiGetDevicesDfuStatusRequest) PageSize(pageSize int32) ApiGetDevicesDfuStatusRequest {
 	r.pageSize = &pageSize
 	return r
 }
 
+// Page number, starting at 1. Can&#39;t be combined with &#x60;cursor&#x60;.
 func (r ApiGetDevicesDfuStatusRequest) PageNum(pageNum int32) ApiGetDevicesDfuStatusRequest {
 	r.pageNum = &pageNum
 	return r
 }
 
-// If supplied, results are returned in ascending order of modification time. A cursor is a timestamp: Unix epoch microseconds (UTC), optionally followed by &#x60;.N&#x60;. To start at a time, pass the bare microsecond value (inclusive; e.g. now minus 30 days); 0 starts from the beginning. To resume, pass next_cursor (or X-Next-Cursor) back unchanged; &#x60;.N&#x60; is the serial of the last row read at that microsecond, so nothing repeats or is skipped.
+// Read in ascending modification order. Start with &#x60;0&#x60; for the beginning, or a Unix time in microseconds (inclusive), e.g. now minus 30 days. To resume, pass back &#x60;next_cursor&#x60; or &#x60;X-Next-Cursor&#x60; unchanged; its &#x60;.N&#x60; suffix ensures no row repeats or is skipped.
 func (r ApiGetDevicesDfuStatusRequest) Cursor(cursor string) ApiGetDevicesDfuStatusRequest {
 	r.cursor = &cursor
 	return r
 }
 
+// Field to sort results by.
 func (r ApiGetDevicesDfuStatusRequest) SortBy(sortBy string) ApiGetDevicesDfuStatusRequest {
 	r.sortBy = &sortBy
 	return r
 }
 
+// Sort direction: &#x60;asc&#x60; or &#x60;desc&#x60;.
 func (r ApiGetDevicesDfuStatusRequest) SortOrder(sortOrder string) ApiGetDevicesDfuStatusRequest {
 	r.sortOrder = &sortOrder
 	return r
 }
 
-// A DeviceUID.
+// DeviceUIDs to filter by. Device and DFU calls match substrings, any case.
 func (r ApiGetDevicesDfuStatusRequest) DeviceUID(deviceUID []string) ApiGetDevicesDfuStatusRequest {
 	r.deviceUID = &deviceUID
 	return r
 }
 
-// Tag filter. Matches the whole tag, case-insensitive. Use &#x60;*&#x60; as a wildcard and &#x60;\\*&#x60; to match a literal &#x60;*&#x60;; all other characters, including &#x60;%&#x60; and &#x60;_&#x60;, match literally. For example, &#x60;51*&#x60; matches tags starting with &#x60;51&#x60;.
+// Whole tag, any case. &#x60;*&#x60; is a wildcard and &#x60;\\*&#x60; a literal &#x60;*&#x60;; &#x60;%&#x60; and &#x60;_&#x60; are literal.
 func (r ApiGetDevicesDfuStatusRequest) Tag(tag []string) ApiGetDevicesDfuStatusRequest {
 	r.tag = &tag
 	return r
 }
 
-// Serial number filter. Matches any value containing the filter text. Use &#x60;*&#x60; as a wildcard and &#x60;\\*&#x60; to match a literal &#x60;*&#x60;; all other characters, including &#x60;%&#x60; and &#x60;_&#x60;, match literally.
+// Serial number substring. &#x60;*&#x60; is a wildcard and &#x60;\\*&#x60; a literal &#x60;*&#x60;; &#x60;%&#x60; and &#x60;_&#x60; are literal.
 func (r ApiGetDevicesDfuStatusRequest) SerialNumber(serialNumber []string) ApiGetDevicesDfuStatusRequest {
 	r.serialNumber = &serialNumber
 	return r
 }
 
+// Limit results to this fleet (FleetUID).
 func (r ApiGetDevicesDfuStatusRequest) FleetUID(fleetUID string) ApiGetDevicesDfuStatusRequest {
 	r.fleetUID = &fleetUID
 	return r
 }
 
-// Firmware version filter. Matches any value containing the filter text. Use &#x60;*&#x60; as a wildcard and &#x60;\\*&#x60; to match a literal &#x60;*&#x60;; all other characters, including &#x60;%&#x60; and &#x60;_&#x60;, match literally.
+// Notecard firmware substring. &#x60;*&#x60; is a wildcard and &#x60;\\*&#x60; a literal &#x60;*&#x60;; &#x60;%&#x60; and &#x60;_&#x60; are literal.
 func (r ApiGetDevicesDfuStatusRequest) NotecardFirmware(notecardFirmware []string) ApiGetDevicesDfuStatusRequest {
 	r.notecardFirmware = &notecardFirmware
 	return r
 }
 
-// Location filter. Matches any value containing the filter text. Use &#x60;*&#x60; as a wildcard and &#x60;\\*&#x60; to match a literal &#x60;*&#x60;; all other characters, including &#x60;%&#x60; and &#x60;_&#x60;, match literally.
+// Location substring. &#x60;*&#x60; is a wildcard and &#x60;\\*&#x60; a literal &#x60;*&#x60;; &#x60;%&#x60; and &#x60;_&#x60; are literal.
 func (r ApiGetDevicesDfuStatusRequest) Location(location []string) ApiGetDevicesDfuStatusRequest {
 	r.location = &location
 	return r
 }
 
-// Host firmware filter. Matches any value containing the filter text. Use &#x60;*&#x60; as a wildcard and &#x60;\\*&#x60; to match a literal &#x60;*&#x60;; all other characters, including &#x60;%&#x60; and &#x60;_&#x60;, match literally.
+// Host firmware version substring. &#x60;*&#x60; is a wildcard and &#x60;\\*&#x60; a literal &#x60;*&#x60;; &#x60;%&#x60; and &#x60;_&#x60; are literal.
 func (r ApiGetDevicesDfuStatusRequest) HostFirmware(hostFirmware []string) ApiGetDevicesDfuStatusRequest {
 	r.hostFirmware = &hostFirmware
 	return r
 }
 
-// ProductUID filter. Matches any value containing the filter text, case-insensitive. Use &#x60;*&#x60; as a wildcard and &#x60;\\*&#x60; to match a literal &#x60;*&#x60;; all other characters, including &#x60;%&#x60; and &#x60;_&#x60;, match literally.
+// ProductUID substring, any case. &#x60;*&#x60; is a wildcard and &#x60;\\*&#x60; a literal &#x60;*&#x60;; &#x60;%&#x60; and &#x60;_&#x60; are literal.
 func (r ApiGetDevicesDfuStatusRequest) ProductUID(productUID []string) ApiGetDevicesDfuStatusRequest {
 	r.productUID = &productUID
 	return r
 }
 
-// SKU filter. Matches any value containing the filter text. Use &#x60;*&#x60; as a wildcard and &#x60;\\*&#x60; to match a literal &#x60;*&#x60;; all other characters, including &#x60;%&#x60; and &#x60;_&#x60;, match literally.
+// SKU substring. &#x60;*&#x60; is a wildcard and &#x60;\\*&#x60; a literal &#x60;*&#x60;; &#x60;%&#x60; and &#x60;_&#x60; are literal.
 func (r ApiGetDevicesDfuStatusRequest) Sku(sku []string) ApiGetDevicesDfuStatusRequest {
 	r.sku = &sku
 	return r
@@ -2997,7 +3007,7 @@ Paginated, by page or `cursor`. With a `cursor`, changes made through fleet or p
 firmware settings don't appear until the device itself is next updated.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param projectOrProductUID
+	@param projectOrProductUID ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
 	@param firmwareType Which firmware: `host` (the host microcontroller's) or `notecard`.
 	@return ApiGetDevicesDfuStatusRequest
 */
@@ -3299,7 +3309,7 @@ Text filters match substrings, and unpublished Notecard builds are left out unle
 `unpublished` is `true`. Not paginated.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param projectOrProductUID
+	@param projectOrProductUID ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
 	@return ApiGetFirmwareInfoRequest
 */
 func (a *ProjectAPIService) GetFirmwareInfo(ctx context.Context, projectOrProductUID string) ApiGetFirmwareInfoRequest {
@@ -3450,8 +3460,8 @@ Get one fleet's label, smart rule, watchdog and environment variables. Doesn't i
 Returns 404 if the fleet doesn't exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param projectOrProductUID
-	@param fleetUID
+	@param projectOrProductUID ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
+	@param fleetUID FleetUID, e.g. `fleet:1042ddc5-3b2c-4cec-b1fb-d3040538094d`. List with `GetFleets`.
 	@return ApiGetFleetRequest
 */
 func (a *ProjectAPIService) GetFleet(ctx context.Context, projectOrProductUID string, fleetUID string) ApiGetFleetRequest {
@@ -3561,8 +3571,8 @@ variable has its precedence and whether it is used or overridden.
 Returns 500 if the fleet doesn't exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param projectOrProductUID
-	@param fleetUID
+	@param projectOrProductUID ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
+	@param fleetUID FleetUID, e.g. `fleet:1042ddc5-3b2c-4cec-b1fb-d3040538094d`. List with `GetFleets`.
 	@return ApiGetFleetEnvironmentHierarchyRequest
 */
 func (a *ProjectAPIService) GetFleetEnvironmentHierarchy(ctx context.Context, projectOrProductUID string, fleetUID string) ApiGetFleetEnvironmentHierarchyRequest {
@@ -3672,8 +3682,8 @@ variables, and device variables override them.
 Returns 404 if the fleet doesn't exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param projectOrProductUID
-	@param fleetUID
+	@param projectOrProductUID ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
+	@param fleetUID FleetUID, e.g. `fleet:1042ddc5-3b2c-4cec-b1fb-d3040538094d`. List with `GetFleets`.
 	@return ApiGetFleetEnvironmentVariablesRequest
 */
 func (a *ProjectAPIService) GetFleetEnvironmentVariables(ctx context.Context, projectOrProductUID string, fleetUID string) ApiGetFleetEnvironmentVariablesRequest {
@@ -3788,7 +3798,7 @@ List the project's fleets with each one's label, smart rule, watchdog and enviro
 variables. Doesn't include `smart_rule_enabled`. Not paginated.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param projectOrProductUID
+	@param projectOrProductUID ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
 	@return ApiGetFleetsRequest
 */
 func (a *ProjectAPIService) GetFleets(ctx context.Context, projectOrProductUID string) ApiGetFleetsRequest {
@@ -3901,7 +3911,7 @@ List the project's Notefiles, each with the event `body` fields Notehub has seen
 their JSON types. Inferred from received events.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param projectOrProductUID
+	@param projectOrProductUID ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
 	@return ApiGetNotefileSchemasRequest
 */
 func (a *ProjectAPIService) GetNotefileSchemas(ctx context.Context, projectOrProductUID string) ApiGetNotefileSchemasRequest {
@@ -4007,7 +4017,7 @@ devices start disabled. UIDs here include the `product:` prefix; `CreateProduct`
 them without it. Not paginated.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param projectOrProductUID
+	@param projectOrProductUID ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
 	@return ApiGetProductsRequest
 */
 func (a *ProjectAPIService) GetProducts(ctx context.Context, projectOrProductUID string) ApiGetProductsRequest {
@@ -4120,7 +4130,7 @@ Get a project's label, creation time, contacts, and the caller's `role` in it. A
 ProductUID in place of the ProjectUID.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param projectOrProductUID
+	@param projectOrProductUID ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
 	@return ApiGetProjectRequest
 */
 func (a *ProjectAPIService) GetProject(ctx context.Context, projectOrProductUID string) ApiGetProjectRequest {
@@ -4347,7 +4357,7 @@ and device hierarchy operations use the same format; for plain key/value pairs, 
 `GetProjectEnvironmentVariables`.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param projectOrProductUID
+	@param projectOrProductUID ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
 	@return ApiGetProjectEnvironmentHierarchyRequest
 */
 func (a *ProjectAPIService) GetProjectEnvironmentHierarchy(ctx context.Context, projectOrProductUID string) ApiGetProjectEnvironmentHierarchyRequest {
@@ -4453,7 +4463,7 @@ variables override these; for what a device actually sees, use
 `GetDeviceEnvironmentVariables`.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param projectOrProductUID
+	@param projectOrProductUID ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
 	@return ApiGetProjectEnvironmentVariablesRequest
 */
 func (a *ProjectAPIService) GetProjectEnvironmentVariables(ctx context.Context, projectOrProductUID string) ApiGetProjectEnvironmentVariablesRequest {
@@ -4566,7 +4576,7 @@ List the project's members with each one's name and role. Emails are filled in o
 the caller is an Owner. Not paginated.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param projectOrProductUID
+	@param projectOrProductUID ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
 	@return ApiGetProjectMembersRequest
 */
 func (a *ProjectAPIService) GetProjectMembers(ctx context.Context, projectOrProductUID string) ApiGetProjectMembersRequest {
@@ -4679,7 +4689,7 @@ List the project's secrets by name, with who created and last changed each one a
 Values are never returned.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param projectOrProductUID
+	@param projectOrProductUID ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
 	@return ApiGetProjectSecretsRequest
 */
 func (a *ProjectAPIService) GetProjectSecrets(ctx context.Context, projectOrProductUID string) ApiGetProjectSecretsRequest {
@@ -4902,54 +4912,55 @@ type ApiPerformDfuActionRequest struct {
 	dfuActionRequest    *DfuActionRequest
 }
 
-// A DeviceUID.
+// DeviceUIDs to filter by. Device and DFU calls match substrings, any case.
 func (r ApiPerformDfuActionRequest) DeviceUID(deviceUID []string) ApiPerformDfuActionRequest {
 	r.deviceUID = &deviceUID
 	return r
 }
 
-// Tag filter. Matches the whole tag, case-insensitive. Use &#x60;*&#x60; as a wildcard and &#x60;\\*&#x60; to match a literal &#x60;*&#x60;; all other characters, including &#x60;%&#x60; and &#x60;_&#x60;, match literally. For example, &#x60;51*&#x60; matches tags starting with &#x60;51&#x60;.
+// Whole tag, any case. &#x60;*&#x60; is a wildcard and &#x60;\\*&#x60; a literal &#x60;*&#x60;; &#x60;%&#x60; and &#x60;_&#x60; are literal.
 func (r ApiPerformDfuActionRequest) Tag(tag []string) ApiPerformDfuActionRequest {
 	r.tag = &tag
 	return r
 }
 
-// Serial number filter. Matches any value containing the filter text. Use &#x60;*&#x60; as a wildcard and &#x60;\\*&#x60; to match a literal &#x60;*&#x60;; all other characters, including &#x60;%&#x60; and &#x60;_&#x60;, match literally.
+// Serial number substring. &#x60;*&#x60; is a wildcard and &#x60;\\*&#x60; a literal &#x60;*&#x60;; &#x60;%&#x60; and &#x60;_&#x60; are literal.
 func (r ApiPerformDfuActionRequest) SerialNumber(serialNumber []string) ApiPerformDfuActionRequest {
 	r.serialNumber = &serialNumber
 	return r
 }
 
+// Limit results to this fleet (FleetUID).
 func (r ApiPerformDfuActionRequest) FleetUID(fleetUID string) ApiPerformDfuActionRequest {
 	r.fleetUID = &fleetUID
 	return r
 }
 
-// Firmware version filter. Matches any value containing the filter text. Use &#x60;*&#x60; as a wildcard and &#x60;\\*&#x60; to match a literal &#x60;*&#x60;; all other characters, including &#x60;%&#x60; and &#x60;_&#x60;, match literally.
+// Notecard firmware substring. &#x60;*&#x60; is a wildcard and &#x60;\\*&#x60; a literal &#x60;*&#x60;; &#x60;%&#x60; and &#x60;_&#x60; are literal.
 func (r ApiPerformDfuActionRequest) NotecardFirmware(notecardFirmware []string) ApiPerformDfuActionRequest {
 	r.notecardFirmware = &notecardFirmware
 	return r
 }
 
-// Location filter. Matches any value containing the filter text. Use &#x60;*&#x60; as a wildcard and &#x60;\\*&#x60; to match a literal &#x60;*&#x60;; all other characters, including &#x60;%&#x60; and &#x60;_&#x60;, match literally.
+// Location substring. &#x60;*&#x60; is a wildcard and &#x60;\\*&#x60; a literal &#x60;*&#x60;; &#x60;%&#x60; and &#x60;_&#x60; are literal.
 func (r ApiPerformDfuActionRequest) Location(location []string) ApiPerformDfuActionRequest {
 	r.location = &location
 	return r
 }
 
-// Host firmware filter. Matches any value containing the filter text. Use &#x60;*&#x60; as a wildcard and &#x60;\\*&#x60; to match a literal &#x60;*&#x60;; all other characters, including &#x60;%&#x60; and &#x60;_&#x60;, match literally.
+// Host firmware version substring. &#x60;*&#x60; is a wildcard and &#x60;\\*&#x60; a literal &#x60;*&#x60;; &#x60;%&#x60; and &#x60;_&#x60; are literal.
 func (r ApiPerformDfuActionRequest) HostFirmware(hostFirmware []string) ApiPerformDfuActionRequest {
 	r.hostFirmware = &hostFirmware
 	return r
 }
 
-// ProductUID filter. Matches any value containing the filter text, case-insensitive. Use &#x60;*&#x60; as a wildcard and &#x60;\\*&#x60; to match a literal &#x60;*&#x60;; all other characters, including &#x60;%&#x60; and &#x60;_&#x60;, match literally.
+// ProductUID substring, any case. &#x60;*&#x60; is a wildcard and &#x60;\\*&#x60; a literal &#x60;*&#x60;; &#x60;%&#x60; and &#x60;_&#x60; are literal.
 func (r ApiPerformDfuActionRequest) ProductUID(productUID []string) ApiPerformDfuActionRequest {
 	r.productUID = &productUID
 	return r
 }
 
-// SKU filter. Matches any value containing the filter text. Use &#x60;*&#x60; as a wildcard and &#x60;\\*&#x60; to match a literal &#x60;*&#x60;; all other characters, including &#x60;%&#x60; and &#x60;_&#x60;, match literally.
+// SKU substring. &#x60;*&#x60; is a wildcard and &#x60;\\*&#x60; a literal &#x60;*&#x60;; &#x60;%&#x60; and &#x60;_&#x60; are literal.
 func (r ApiPerformDfuActionRequest) Sku(sku []string) ApiPerformDfuActionRequest {
 	r.sku = &sku
 	return r
@@ -4972,11 +4983,11 @@ Start or cancel a host or Notecard firmware update on every device matching the 
 With no filters, that is every device in the project. `update` sets each device's `_fw` or
 `_fwc` variable to `filename`.
 
-Requires the Owner or Developer role. `update` returns 404 if the file isn't found, and can
-return 400 if a matching device already has an update in progress.
+Requires the Owner or Developer role. `update` returns 404 if the file isn't found, and 400
+if any matching device already has an update in progress.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param projectOrProductUID
+	@param projectOrProductUID ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
 	@param firmwareType Which firmware: `host` (the host microcontroller's) or `notecard`.
 	@param action - `update`: start updating to the firmware in `filename` - `cancel`: cancel any update in progress
 	@return ApiPerformDfuActionRequest
@@ -5188,8 +5199,8 @@ Requires the Owner or Developer role. Returns 404 if the fleet doesn't exist, an
 note's key isn't a variable.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param projectOrProductUID
-	@param fleetUID
+	@param projectOrProductUID ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
+	@param fleetUID FleetUID, e.g. `fleet:1042ddc5-3b2c-4cec-b1fb-d3040538094d`. List with `GetFleets`.
 	@return ApiSetFleetEnvironmentVariablesRequest
 */
 func (a *ProjectAPIService) SetFleetEnvironmentVariables(ctx context.Context, projectOrProductUID string, fleetUID string) ApiSetFleetEnvironmentVariablesRequest {
@@ -5321,7 +5332,7 @@ Requires the Owner or Developer role. Returns 400 if it doesn't compile, or for 
 sub-project, which uses its parent's.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param projectOrProductUID
+	@param projectOrProductUID ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
 	@return ApiSetGlobalEventTransformationRequest
 */
 func (a *ProjectAPIService) SetGlobalEventTransformation(ctx context.Context, projectOrProductUID string) ApiSetGlobalEventTransformationRequest {
@@ -5436,7 +5447,7 @@ Notecard or modem firmware update.
 Requires the Owner or Developer role. Returns 400 if a note's key isn't a variable.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param projectOrProductUID
+	@param projectOrProductUID ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
 	@return ApiSetProjectEnvironmentVariablesRequest
 */
 func (a *ProjectAPIService) SetProjectEnvironmentVariables(ctx context.Context, projectOrProductUID string) ApiSetProjectEnvironmentVariablesRequest {
@@ -5563,7 +5574,7 @@ Requires the Owner or Developer role. Returns 400 for a sub-project, whose paren
 host firmware, and 404 if the file doesn't exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param projectOrProductUID
+	@param projectOrProductUID ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
 	@param firmwareType
 	@param filename
 	@return ApiUpdateFirmwareRequest
@@ -5699,8 +5710,8 @@ Requires the Owner or Developer role. Returns 400 for an unknown fleet or `label
 and for a bad DeviceUID after saving the other changes.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param projectOrProductUID
-	@param fleetUID
+	@param projectOrProductUID ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
+	@param fleetUID FleetUID, e.g. `fleet:1042ddc5-3b2c-4cec-b1fb-d3040538094d`. List with `GetFleets`.
 	@return ApiUpdateFleetRequest
 */
 func (a *ProjectAPIService) UpdateFleet(ctx context.Context, projectOrProductUID string, fleetUID string) ApiUpdateFleetRequest {
@@ -5829,7 +5840,7 @@ new value from then on.
 Requires the Owner or Developer role. Returns 404 if the secret doesn't exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param projectOrProductUID
+	@param projectOrProductUID ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
 	@param secretName Name of the secret, as listed by `GetProjectSecrets`.
 	@return ApiUpdateProjectSecretRequest
 */
@@ -5988,7 +5999,7 @@ parent manages it, and 500 for a wrong file type or a file over the limit: 1.5 M
 firmware, 2 MB for `notecard-s3-*` and 1 MB for other Notecard firmware.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param projectOrProductUID
+	@param projectOrProductUID ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
 	@param firmwareType Which firmware: `host` (the host microcontroller's) or `notecard`.
 	@param filename Name to store the file under. Notehub adds `$` and a timestamp before the extension, except for a Notecard firmware name that already contains `$`.
 	@return ApiUploadFirmwareRequest

@@ -18,14 +18,18 @@ import (
 // checks if the BlynkRoute type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &BlynkRoute{}
 
-// BlynkRoute struct for BlynkRoute
+// BlynkRoute Settings for a Blynk route. Each device needs a `blynk_device_token` environment variable.
 type BlynkRoute struct {
-	Filter     *Filter                 `json:"filter,omitempty"`
-	Fleets     []string                `json:"fleets,omitempty"`
-	Region     *string                 `json:"region,omitempty"`
-	ThrottleMs *int32                  `json:"throttle_ms,omitempty"`
-	Timeout    *int32                  `json:"timeout,omitempty"`
-	Transform  *RouteTransformSettings `json:"transform,omitempty"`
+	Filter *Filter `json:"filter,omitempty"`
+	// FleetUIDs to send events from. Omit for all fleets; on create, `[]` sends none. Unknown UIDs are dropped.
+	Fleets []string `json:"fleets,omitempty"`
+	// Blynk server region: `<region>` in `https://<region>.blynk.cloud`. Required.
+	Region *string `json:"region,omitempty"`
+	// Minimum milliseconds between deliveries on this route; extra events wait their turn. `0` or omitted means no limit.
+	ThrottleMs *int32 `json:"throttle_ms,omitempty"`
+	// Seconds to wait for the destination to respond. `0` or omitted uses 15.
+	Timeout   *int32                  `json:"timeout,omitempty"`
+	Transform *RouteTransformSettings `json:"transform,omitempty"`
 }
 
 // NewBlynkRoute instantiates a new BlynkRoute object

@@ -20,6 +20,7 @@ var _ MappedNullable = &BatchJobRequests{}
 
 // BatchJobRequests Operations to apply to a device
 type BatchJobRequests struct {
+	// Optional free-form note.
 	Comment *string `json:"comment,omitempty"`
 	// Disable connectivity assurance for the device
 	ConnectivityAssuranceDisable *bool `json:"connectivity_assurance_disable,omitempty"`

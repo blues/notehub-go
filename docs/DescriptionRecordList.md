@@ -2,9 +2,9 @@
 
 ## Properties
 
-| Name             | Type                                            | Description | Notes |
-| ---------------- | ----------------------------------------------- | ----------- | ----- |
-| **Descriptions** | [**[]DescriptionRecord**](DescriptionRecord.md) |             |
+| Name             | Type                                            | Description                                           | Notes |
+| ---------------- | ----------------------------------------------- | ----------------------------------------------------- | ----- |
+| **Descriptions** | [**[]DescriptionRecord**](DescriptionRecord.md) | Metadata for each description record, sorted by name. |
 
 ## Methods
 

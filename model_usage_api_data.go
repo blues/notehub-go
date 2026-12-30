@@ -25,7 +25,8 @@ type UsageApiData struct {
 	// The templated path of the endpoint the requests were made against, with path parameters left unsubstituted. Empty if the endpoint could not be resolved for these requests.
 	Endpoint *string `json:"endpoint,omitempty"`
 	// The HTTP method of the requests counted in this data point. Empty if the endpoint could not be resolved for these requests.
-	Method *string   `json:"method,omitempty"`
+	Method *string `json:"method,omitempty"`
+	// Start of the period this data point covers.
 	Period time.Time `json:"period"`
 	// Number of billable API requests in this period.
 	Requests             int64 `json:"requests"`

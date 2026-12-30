@@ -2,16 +2,16 @@
 
 ## Properties
 
-| Name                   | Type                                                               | Description                                      | Notes      |
-| ---------------------- | ------------------------------------------------------------------ | ------------------------------------------------ | ---------- |
-| **DisableHttpHeaders** | Pointer to **bool**                                                |                                                  | [optional] |
-| **Filter**             | Pointer to [**Filter**](Filter.md)                                 |                                                  | [optional] |
-| **Fleets**             | Pointer to **[]string**                                            | If non-empty, applies only to the listed fleets. | [optional] |
-| **HttpHeaders**        | Pointer to **map[string]string**                                   |                                                  | [optional] |
-| **ThrottleMs**         | Pointer to **int32**                                               |                                                  | [optional] |
-| **Timeout**            | Pointer to **int32**                                               |                                                  | [optional] |
-| **Transform**          | Pointer to [**RouteTransformSettings**](RouteTransformSettings.md) |                                                  | [optional] |
-| **Url**                | Pointer to **string**                                              |                                                  | [optional] |
+| Name                   | Type                                                               | Description                                                                                                                                  | Notes      |
+| ---------------------- | ------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------- | ---------- |
+| **DisableHttpHeaders** | Pointer to **bool**                                                | If true, &#x60;http_headers&#x60; are not sent.                                                                                              | [optional] |
+| **Filter**             | Pointer to [**Filter**](Filter.md)                                 |                                                                                                                                              | [optional] |
+| **Fleets**             | Pointer to **[]string**                                            | FleetUIDs to send events from. Omit for all fleets; on create, &#x60;[]&#x60; sends none. Unknown UIDs are dropped.                          | [optional] |
+| **HttpHeaders**        | Pointer to **map[string]string**                                   | Extra HTTP headers to send; values may contain placeholders. A &#x60;Content-Type&#x60; or &#x60;User-Agent&#x60; here replaces the default. | [optional] |
+| **ThrottleMs**         | Pointer to **int32**                                               | Minimum milliseconds between deliveries on this route; extra events wait their turn. &#x60;0&#x60; or omitted means no limit.                | [optional] |
+| **Timeout**            | Pointer to **int32**                                               | Seconds to wait for the destination to respond. &#x60;0&#x60; or omitted uses 15.                                                            | [optional] |
+| **Transform**          | Pointer to [**RouteTransformSettings**](RouteTransformSettings.md) |                                                                                                                                              | [optional] |
+| **Url**                | Pointer to **string**                                              | URL each event is POSTed to. Placeholders such as &#x60;[device]&#x60; are filled in per event. Required.                                    | [optional] |
 
 ## Methods
 

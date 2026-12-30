@@ -24,7 +24,7 @@ type WebhookSettings struct {
 	Disabled *bool `json:"disabled,omitempty"`
 	// Webhook ID, also the default notefile name (`<id>.qo`). Letters, digits, `-` and `_`.
 	Id *string `json:"id,omitempty"`
-	// JSONata expression applied to the event, with the post under `body`. Its output replaces the event and must set `body`. `$doNotRoute()` drops it.
+	// JSONata run on the event, with the post in `body`. Its output must set `body` and replaces the event (`when` kept if unset). `$doNotRoute()` drops it.
 	Transform            *string `json:"transform,omitempty"`
 	AdditionalProperties map[string]interface{}
 }

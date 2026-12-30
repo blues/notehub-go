@@ -20,13 +20,18 @@ var _ MappedNullable = &ThingworxRoute{}
 
 // ThingworxRoute struct for ThingworxRoute
 type ThingworxRoute struct {
-	AppKey     *string                 `json:"app_key,omitempty"`
-	Filter     *Filter                 `json:"filter,omitempty"`
-	Fleets     []string                `json:"fleets,omitempty"`
-	ThrottleMs *int32                  `json:"throttle_ms,omitempty"`
-	Timeout    *int32                  `json:"timeout,omitempty"`
-	Transform  *RouteTransformSettings `json:"transform,omitempty"`
-	Url        *string                 `json:"url,omitempty"`
+	// ThingWorx application key, sent in the `appKey` header. Required. Returned as `(omitted)`; send `(omitted)` to keep the stored value.
+	AppKey *string `json:"app_key,omitempty"`
+	Filter *Filter `json:"filter,omitempty"`
+	// FleetUIDs to send events from. Omit for all fleets; on create, `[]` sends none. Unknown UIDs are dropped.
+	Fleets []string `json:"fleets,omitempty"`
+	// Minimum milliseconds between deliveries on this route; extra events wait their turn. `0` or omitted means no limit.
+	ThrottleMs *int32 `json:"throttle_ms,omitempty"`
+	// Seconds to wait for the destination to respond. `0` or omitted uses 15.
+	Timeout   *int32                  `json:"timeout,omitempty"`
+	Transform *RouteTransformSettings `json:"transform,omitempty"`
+	// ThingWorx URL that events are POSTed to. Required.
+	Url *string `json:"url,omitempty"`
 }
 
 // NewThingworxRoute instantiates a new ThingworxRoute object

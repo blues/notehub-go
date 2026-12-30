@@ -94,7 +94,7 @@ import (
 )
 
 func main() {
-	projectOrProductUID := "app:2606f411-dea6-44a0-9743-1130f57d77d8" // string |
+	projectOrProductUID := "app:2606f411-dea6-44a0-9743-1130f57d77d8" // string | ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
 	descriptionName := "_health.qo" // string | Record name, 1-128 letters, digits, `.`, `_` or `-`, e.g. `_health.qo`.
 
 	configuration := openapiclient.NewConfiguration()
@@ -112,7 +112,7 @@ func main() {
 | Name                    | Type                | Description                                                                                                     | Notes |
 | ----------------------- | ------------------- | --------------------------------------------------------------------------------------------------------------- | ----- |
 | **ctx**                 | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.                                     |
-| **projectOrProductUID** | **string**          |                                                                                                                 |
+| **projectOrProductUID** | **string**          | ProjectUID, e.g. &#x60;app:2606f411-dea6-44a0-9743-1130f57d77d8&#x60;, or one of the project&#39;s ProductUIDs. |
 | **descriptionName**     | **string**          | Record name, 1-128 letters, digits, &#x60;.&#x60;, &#x60;_&#x60; or &#x60;-&#x60;, e.g. &#x60;_health.qo&#x60;. |
 
 ### Other Parameters
@@ -222,7 +222,7 @@ import (
 )
 
 func main() {
-	projectOrProductUID := "app:2606f411-dea6-44a0-9743-1130f57d77d8" // string |
+	projectOrProductUID := "app:2606f411-dea6-44a0-9743-1130f57d77d8" // string | ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
 	descriptionName := "_health.qo" // string | Record name, 1-128 letters, digits, `.`, `_` or `-`, e.g. `_health.qo`.
 
 	configuration := openapiclient.NewConfiguration()
@@ -242,7 +242,7 @@ func main() {
 | Name                    | Type                | Description                                                                                                     | Notes |
 | ----------------------- | ------------------- | --------------------------------------------------------------------------------------------------------------- | ----- |
 | **ctx**                 | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.                                     |
-| **projectOrProductUID** | **string**          |                                                                                                                 |
+| **projectOrProductUID** | **string**          | ProjectUID, e.g. &#x60;app:2606f411-dea6-44a0-9743-1130f57d77d8&#x60;, or one of the project&#39;s ProductUIDs. |
 | **descriptionName**     | **string**          | Record name, 1-128 letters, digits, &#x60;.&#x60;, &#x60;_&#x60; or &#x60;-&#x60;, e.g. &#x60;_health.qo&#x60;. |
 
 ### Other Parameters
@@ -345,7 +345,7 @@ import (
 )
 
 func main() {
-	projectOrProductUID := "app:2606f411-dea6-44a0-9743-1130f57d77d8" // string |
+	projectOrProductUID := "app:2606f411-dea6-44a0-9743-1130f57d77d8" // string | ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -361,10 +361,10 @@ func main() {
 
 ### Path Parameters
 
-| Name                    | Type                | Description                                                                 | Notes |
-| ----------------------- | ------------------- | --------------------------------------------------------------------------- | ----- |
-| **ctx**                 | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc. |
-| **projectOrProductUID** | **string**          |                                                                             |
+| Name                    | Type                | Description                                                                                                     | Notes |
+| ----------------------- | ------------------- | --------------------------------------------------------------------------------------------------------------- | ----- |
+| **ctx**                 | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.                                     |
+| **projectOrProductUID** | **string**          | ProjectUID, e.g. &#x60;app:2606f411-dea6-44a0-9743-1130f57d77d8&#x60;, or one of the project&#39;s ProductUIDs. |
 
 ### Other Parameters
 
@@ -476,7 +476,7 @@ import (
 )
 
 func main() {
-	projectOrProductUID := "app:2606f411-dea6-44a0-9743-1130f57d77d8" // string |
+	projectOrProductUID := "app:2606f411-dea6-44a0-9743-1130f57d77d8" // string | ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
 	descriptionName := "_health.qo" // string | Record name, 1-128 letters, digits, `.`, `_` or `-`, e.g. `_health.qo`.
 	body := os.NewFile(1234, "some_file") // *os.File | The document to store, up to 10 MB. Send its Content-Type, such as `text/markdown`; Markdown isn't detected.
 
@@ -497,7 +497,7 @@ func main() {
 | Name                    | Type                | Description                                                                                                     | Notes |
 | ----------------------- | ------------------- | --------------------------------------------------------------------------------------------------------------- | ----- |
 | **ctx**                 | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.                                     |
-| **projectOrProductUID** | **string**          |                                                                                                                 |
+| **projectOrProductUID** | **string**          | ProjectUID, e.g. &#x60;app:2606f411-dea6-44a0-9743-1130f57d77d8&#x60;, or one of the project&#39;s ProductUIDs. |
 | **descriptionName**     | **string**          | Record name, 1-128 letters, digits, &#x60;.&#x60;, &#x60;_&#x60; or &#x60;-&#x60;, e.g. &#x60;_health.qo&#x60;. |
 
 ### Other Parameters

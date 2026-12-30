@@ -2,9 +2,9 @@
 
 ## Properties
 
-| Name        | Type                                    | Description | Notes |
-| ----------- | --------------------------------------- | ----------- | ----- |
-| **Secrets** | [**[]ProjectSecret**](ProjectSecret.md) |             |
+| Name        | Type                                    | Description                                      | Notes |
+| ----------- | --------------------------------------- | ------------------------------------------------ | ----- |
+| **Secrets** | [**[]ProjectSecret**](ProjectSecret.md) | The project&#39;s secrets, without their values. |
 
 ## Methods
 

@@ -21,6 +21,7 @@ var _ MappedNullable = &RepositoryListResponse{}
 
 // RepositoryListResponse struct for RepositoryListResponse
 type RepositoryListResponse struct {
+	// The repositories, without archive stats.
 	Repositories         []Repository `json:"repositories"`
 	AdditionalProperties map[string]interface{}
 }

@@ -2,9 +2,9 @@
 
 ## Properties
 
-| Name             | Type                              | Description | Notes |
-| ---------------- | --------------------------------- | ----------- | ----- |
-| **Repositories** | [**[]Repository**](Repository.md) |             |
+| Name             | Type                              | Description                              | Notes |
+| ---------------- | --------------------------------- | ---------------------------------------- | ----- |
+| **Repositories** | [**[]Repository**](Repository.md) | The repositories, without archive stats. |
 
 ## Methods
 

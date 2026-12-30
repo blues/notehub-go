@@ -2,19 +2,19 @@
 
 ## Properties
 
-| Name                  | Type                                        | Description | Notes      |
-| --------------------- | ------------------------------------------- | ----------- | ---------- |
-| **AppLabel**          | Pointer to **string**                       |             | [optional] |
-| **AppUid**            | Pointer to **string**                       |             | [optional] |
-| **Children**          | [**[]EnvTreeJsonNode**](EnvTreeJsonNode.md) |             |
-| **DeviceUid**         | Pointer to **string**                       |             | [optional] |
-| **FleetLabel**        | Pointer to **string**                       |             | [optional] |
-| **FleetUid**          | Pointer to **string**                       |             | [optional] |
-| **InheritedVarCount** | **int32**                                   |             |
-| **Type**              | **string**                                  |             |
-| **Url**               | Pointer to **string**                       |             | [optional] |
-| **VarCount**          | **int32**                                   |             |
-| **Variables**         | [**[]EnvVar**](EnvVar.md)                   |             |
+| Name                  | Type                                        | Description                                                                                                                     | Notes      |
+| --------------------- | ------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- | ---------- |
+| **AppLabel**          | Pointer to **string**                       | Project name, for a project level.                                                                                              | [optional] |
+| **AppUid**            | Pointer to **string**                       | ProjectUID, for a project level.                                                                                                | [optional] |
+| **Children**          | [**[]EnvTreeJsonNode**](EnvTreeJsonNode.md) | Nodes this one inherits from; its own variables override theirs.                                                                |
+| **DeviceUid**         | Pointer to **string**                       | DeviceUID, for a device level.                                                                                                  | [optional] |
+| **FleetLabel**        | Pointer to **string**                       | Fleet name, for a fleet level.                                                                                                  | [optional] |
+| **FleetUid**          | Pointer to **string**                       | FleetUID, for a fleet level.                                                                                                    | [optional] |
+| **InheritedVarCount** | **int32**                                   | How many of those come from the nodes under it, which this one inherits from.                                                   |
+| **Type**              | **string**                                  | What this level of the hierarchy is, such as &#x60;app_vars&#x60; (project), &#x60;fleet_vars&#x60; or &#x60;device_vars&#x60;. |
+| **Url**               | Pointer to **string**                       | Path to this level&#39;s environment variables page in the Notehub UI.                                                          | [optional] |
+| **VarCount**          | **int32**                                   | Number of variables in this node and all nodes under it, including overridden ones.                                             |
+| **Variables**         | [**[]EnvVar**](EnvVar.md)                   | The variables set at this level.                                                                                                |
 
 ## Methods
 

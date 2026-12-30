@@ -44,12 +44,6 @@ func NewNotehubRouteSummary() *NotehubRouteSummary {
 	this := NotehubRouteSummary{}
 	var disabled bool = false
 	this.Disabled = &disabled
-	var label string = "success route"
-	this.Label = &label
-	var type_ string = "http"
-	this.Type = &type_
-	var uid string = "route:8d65a087d5d290ce5bdf03aeff2becc0"
-	this.Uid = &uid
 	return &this
 }
 
@@ -60,12 +54,6 @@ func NewNotehubRouteSummaryWithDefaults() *NotehubRouteSummary {
 	this := NotehubRouteSummary{}
 	var disabled bool = false
 	this.Disabled = &disabled
-	var label string = "success route"
-	this.Label = &label
-	var type_ string = "http"
-	this.Type = &type_
-	var uid string = "route:8d65a087d5d290ce5bdf03aeff2becc0"
-	this.Uid = &uid
 	return &this
 }
 

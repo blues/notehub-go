@@ -18,17 +18,24 @@ import (
 // checks if the SnowflakeRoute type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &SnowflakeRoute{}
 
-// SnowflakeRoute struct for SnowflakeRoute
+// SnowflakeRoute Settings for a Snowflake route. `transform.format` must be `jsonata` with `transform.jsonata` set; its output is posted to the Snowflake SQL API.
 type SnowflakeRoute struct {
-	AccountName      *string                 `json:"account_name,omitempty"`
-	Filter           *Filter                 `json:"filter,omitempty"`
-	Fleets           []string                `json:"fleets,omitempty"`
-	OrganizationName *string                 `json:"organization_name,omitempty"`
-	Pem              *string                 `json:"pem,omitempty"`
-	PrivateKeyName   *string                 `json:"private_key_name,omitempty"`
-	Timeout          *int32                  `json:"timeout,omitempty"`
-	Transform        *RouteTransformSettings `json:"transform,omitempty"`
-	UserName         *string                 `json:"user_name,omitempty"`
+	// Snowflake account name within the organization. Required.
+	AccountName *string `json:"account_name,omitempty"`
+	Filter      *Filter `json:"filter,omitempty"`
+	// FleetUIDs to send events from. Omit for all fleets; on create, `[]` sends none. Unknown UIDs are dropped.
+	Fleets []string `json:"fleets,omitempty"`
+	// Snowflake organization name; with `account_name` it forms `https://<org>-<account>.snowflakecomputing.com`. Required.
+	OrganizationName *string `json:"organization_name,omitempty"`
+	// The user's unencrypted PKCS#8 RSA private key, in PEM format. Required on create. Returned as `(omitted)`; send `(omitted)` to keep the stored value.
+	Pem *string `json:"pem,omitempty"`
+	// Label for the private key, such as its file name. Display only.
+	PrivateKeyName *string `json:"private_key_name,omitempty"`
+	// Seconds to wait for the destination to respond. `0` or omitted uses 15.
+	Timeout   *int32                  `json:"timeout,omitempty"`
+	Transform *RouteTransformSettings `json:"transform,omitempty"`
+	// Snowflake user that Notehub authenticates as, using key-pair JWT. Required.
+	UserName *string `json:"user_name,omitempty"`
 }
 
 // NewSnowflakeRoute instantiates a new SnowflakeRoute object

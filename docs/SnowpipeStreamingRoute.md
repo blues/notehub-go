@@ -2,20 +2,20 @@
 
 ## Properties
 
-| Name                 | Type                                                               | Description | Notes      |
-| -------------------- | ------------------------------------------------------------------ | ----------- | ---------- |
-| **AccountName**      | Pointer to **string**                                              |             | [optional] |
-| **DatabaseName**     | Pointer to **string**                                              |             | [optional] |
-| **Filter**           | Pointer to [**Filter**](Filter.md)                                 |             | [optional] |
-| **Fleets**           | Pointer to **[]string**                                            |             | [optional] |
-| **OrganizationName** | Pointer to **string**                                              |             | [optional] |
-| **Pem**              | Pointer to **string**                                              |             | [optional] |
-| **PipeName**         | Pointer to **string**                                              |             | [optional] |
-| **PrivateKeyName**   | Pointer to **string**                                              |             | [optional] |
-| **SchemaName**       | Pointer to **string**                                              |             | [optional] |
-| **Timeout**          | Pointer to **int32**                                               |             | [optional] |
-| **Transform**        | Pointer to [**RouteTransformSettings**](RouteTransformSettings.md) |             | [optional] |
-| **UserName**         | Pointer to **string**                                              |             | [optional] |
+| Name                 | Type                                                               | Description                                                                                                                                                                   | Notes      |
+| -------------------- | ------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- |
+| **AccountName**      | Pointer to **string**                                              | Snowflake account name within the organization. Required.                                                                                                                     | [optional] |
+| **DatabaseName**     | Pointer to **string**                                              | Snowflake database that contains the pipe. Required.                                                                                                                          | [optional] |
+| **Filter**           | Pointer to [**Filter**](Filter.md)                                 |                                                                                                                                                                               | [optional] |
+| **Fleets**           | Pointer to **[]string**                                            | FleetUIDs to send events from. Omit for all fleets; on create, &#x60;[]&#x60; sends none. Unknown UIDs are dropped.                                                           | [optional] |
+| **OrganizationName** | Pointer to **string**                                              | Snowflake organization name; with &#x60;account_name&#x60; it forms &#x60;https://&lt;org&gt;-&lt;account&gt;.snowflakecomputing.com&#x60;. Required.                         | [optional] |
+| **Pem**              | Pointer to **string**                                              | The user&#39;s unencrypted PKCS#8 RSA private key, in PEM format. Required on create. Returned as &#x60;(omitted)&#x60;; send &#x60;(omitted)&#x60; to keep the stored value. | [optional] |
+| **PipeName**         | Pointer to **string**                                              | Snowpipe Streaming pipe that ingests the rows. Required.                                                                                                                      | [optional] |
+| **PrivateKeyName**   | Pointer to **string**                                              | Label for the private key, such as its file name. Display only.                                                                                                               | [optional] |
+| **SchemaName**       | Pointer to **string**                                              | Schema that contains the pipe. Required.                                                                                                                                      | [optional] |
+| **Timeout**          | Pointer to **int32**                                               | Seconds to wait for the destination to respond. &#x60;0&#x60; or omitted uses 15.                                                                                             | [optional] |
+| **Transform**        | Pointer to [**RouteTransformSettings**](RouteTransformSettings.md) |                                                                                                                                                                               | [optional] |
+| **UserName**         | Pointer to **string**                                              | Snowflake user that Notehub authenticates as, using key-pair JWT. Required.                                                                                                   | [optional] |
 
 ## Methods
 

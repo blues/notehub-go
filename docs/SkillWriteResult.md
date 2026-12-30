@@ -2,10 +2,10 @@
 
 ## Properties
 
-| Name        | Type                  | Description | Notes |
-| ----------- | --------------------- | ----------- | ----- |
-| **Outcome** | **string**            |             |
-| **Skill**   | [**Skill**](Skill.md) |             |
+| Name        | Type                  | Description                                                                                                                                                                                    | Notes |
+| ----------- | --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----- |
+| **Outcome** | **string**            | What the write did. - &#x60;created&#x60;: a new skill was created - &#x60;updated&#x60;: an existing skill was replaced - &#x60;unchanged&#x60;: the skill already had this content and kinds |
+| **Skill**   | [**Skill**](Skill.md) |                                                                                                                                                                                                |
 
 ## Methods
 

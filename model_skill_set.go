@@ -22,11 +22,15 @@ var _ MappedNullable = &SkillSet{}
 // SkillSet Complete skill collection from one snapshot. Content is included only when requested.
 type SkillSet struct {
 	// Always true for a successful response; no silent truncation.
-	Complete             bool           `json:"complete"`
-	ProjectUid           string         `json:"project_uid"`
-	SetRevision          string         `json:"set_revision"`
-	Skills               []SkillSummary `json:"skills"`
-	Total                int64          `json:"total"`
+	Complete bool `json:"complete"`
+	// ProjectUID of the project the skills were read for.
+	ProjectUid string `json:"project_uid"`
+	// Opaque token for this set of skills; it changes when any skill changes.
+	SetRevision string `json:"set_revision"`
+	// The skills, with content only when `includeContent=true`.
+	Skills []SkillSummary `json:"skills"`
+	// Number of skills.
+	Total                int64 `json:"total"`
 	AdditionalProperties map[string]interface{}
 }
 

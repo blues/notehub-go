@@ -20,16 +20,24 @@ var _ MappedNullable = &SlackRoute{}
 
 // SlackRoute struct for SlackRoute
 type SlackRoute struct {
-	Bearer     *string                 `json:"bearer,omitempty"`
-	Blocks     *string                 `json:"blocks,omitempty"`
-	Channel    *string                 `json:"channel,omitempty"`
-	Filter     *Filter                 `json:"filter,omitempty"`
-	Fleets     []string                `json:"fleets,omitempty"`
-	Text       *string                 `json:"text,omitempty"`
-	ThrottleMs *int32                  `json:"throttle_ms,omitempty"`
-	Timeout    *int32                  `json:"timeout,omitempty"`
-	Transform  *RouteTransformSettings `json:"transform,omitempty"`
-	WebhookUrl *string                 `json:"webhook_url,omitempty"`
+	// Slack token used to call `chat.postMessage`. Required for `slack-bearer`. Returned as `(omitted)`; must be sent again on every update.
+	Bearer *string `json:"bearer,omitempty"`
+	// Block Kit JSON: a blocks array or Block Kit Builder's `{\"blocks\": [...]}` object, with placeholders filled in.
+	Blocks *string `json:"blocks,omitempty"`
+	// Slack channel to post to; placeholders are filled in per event. Required for `slack-bearer`; ignored by `slack-webhook`.
+	Channel *string `json:"channel,omitempty"`
+	Filter  *Filter `json:"filter,omitempty"`
+	// FleetUIDs to send events from. Omit for all fleets; on create, `[]` sends none. Unknown UIDs are dropped.
+	Fleets []string `json:"fleets,omitempty"`
+	// Message text; placeholders such as `[.body.temp]` are filled in per event. `text` or `blocks` is required.
+	Text *string `json:"text,omitempty"`
+	// Has no effect for this route type.
+	ThrottleMs *int32 `json:"throttle_ms,omitempty"`
+	// Seconds to wait for the destination to respond. `0` or omitted uses 15.
+	Timeout   *int32                  `json:"timeout,omitempty"`
+	Transform *RouteTransformSettings `json:"transform,omitempty"`
+	// Slack incoming webhook URL. Required for `slack-webhook`. Returned as `(omitted)`; must be sent again on every update.
+	WebhookUrl *string `json:"webhook_url,omitempty"`
 }
 
 // NewSlackRoute instantiates a new SlackRoute object
