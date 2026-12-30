@@ -17,7 +17,6 @@ import (
 	"io"
 	"net/http"
 	"net/url"
-	"os"
 	"reflect"
 	"strings"
 )
@@ -434,7 +433,7 @@ func (r ApiGetRouteLogsRequest) Compression(compression string) ApiGetRouteLogsR
 	return r
 }
 
-func (r ApiGetRouteLogsRequest) Execute() (*os.File, *http.Response, error) {
+func (r ApiGetRouteLogsRequest) Execute() ([]RouteLog, *http.Response, error) {
 	return r.ApiService.GetRouteLogsExecute(r)
 }
 
@@ -463,13 +462,13 @@ func (a *RouteAPIService) GetRouteLogs(ctx context.Context, projectOrProductUID 
 
 // Execute executes the request
 //
-//	@return *os.File
-func (a *RouteAPIService) GetRouteLogsExecute(r ApiGetRouteLogsRequest) (*os.File, *http.Response, error) {
+//	@return []RouteLog
+func (a *RouteAPIService) GetRouteLogsExecute(r ApiGetRouteLogsRequest) ([]RouteLog, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodGet
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *os.File
+		localVarReturnValue []RouteLog
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "RouteAPIService.GetRouteLogs")
@@ -531,7 +530,7 @@ func (a *RouteAPIService) GetRouteLogsExecute(r ApiGetRouteLogsRequest) (*os.Fil
 	}
 
 	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"application/gzip", "application/json", "application/x-ndjson", "text/csv"}
+	localVarHTTPHeaderAccepts := []string{"application/json", "application/gzip", "application/x-ndjson", "text/csv"}
 
 	// set Accept header
 	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)

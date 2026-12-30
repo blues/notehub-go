@@ -17,7 +17,6 @@ import (
 	"io"
 	"net/http"
 	"net/url"
-	"os"
 	"reflect"
 	"strings"
 )
@@ -164,7 +163,7 @@ func (r ApiGetEventsRequest) Compression(compression string) ApiGetEventsRequest
 	return r
 }
 
-func (r ApiGetEventsRequest) Execute() (*os.File, *http.Response, error) {
+func (r ApiGetEventsRequest) Execute() (*GetEvents200Response, *http.Response, error) {
 	return r.ApiService.GetEventsExecute(r)
 }
 
@@ -192,13 +191,13 @@ func (a *EventAPIService) GetEvents(ctx context.Context, projectOrProductUID str
 
 // Execute executes the request
 //
-//	@return *os.File
-func (a *EventAPIService) GetEventsExecute(r ApiGetEventsRequest) (*os.File, *http.Response, error) {
+//	@return GetEvents200Response
+func (a *EventAPIService) GetEventsExecute(r ApiGetEventsRequest) (*GetEvents200Response, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodGet
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *os.File
+		localVarReturnValue *GetEvents200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "EventAPIService.GetEvents")
@@ -352,7 +351,7 @@ func (a *EventAPIService) GetEventsExecute(r ApiGetEventsRequest) (*os.File, *ht
 	}
 
 	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"application/gzip", "application/json", "application/x-ndjson", "text/csv"}
+	localVarHTTPHeaderAccepts := []string{"application/json", "application/gzip", "application/x-ndjson", "text/csv"}
 
 	// set Accept header
 	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
@@ -537,7 +536,7 @@ func (r ApiGetFleetEventsRequest) Compression(compression string) ApiGetFleetEve
 	return r
 }
 
-func (r ApiGetFleetEventsRequest) Execute() (*os.File, *http.Response, error) {
+func (r ApiGetFleetEventsRequest) Execute() (*GetEvents200Response, *http.Response, error) {
 	return r.ApiService.GetFleetEventsExecute(r)
 }
 
@@ -566,13 +565,13 @@ func (a *EventAPIService) GetFleetEvents(ctx context.Context, projectOrProductUI
 
 // Execute executes the request
 //
-//	@return *os.File
-func (a *EventAPIService) GetFleetEventsExecute(r ApiGetFleetEventsRequest) (*os.File, *http.Response, error) {
+//	@return GetEvents200Response
+func (a *EventAPIService) GetFleetEventsExecute(r ApiGetFleetEventsRequest) (*GetEvents200Response, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodGet
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *os.File
+		localVarReturnValue *GetEvents200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "EventAPIService.GetFleetEvents")
@@ -716,7 +715,7 @@ func (a *EventAPIService) GetFleetEventsExecute(r ApiGetFleetEventsRequest) (*os
 	}
 
 	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"application/gzip", "application/json", "application/x-ndjson", "text/csv"}
+	localVarHTTPHeaderAccepts := []string{"application/json", "application/gzip", "application/x-ndjson", "text/csv"}
 
 	// set Accept header
 	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)

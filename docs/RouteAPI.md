@@ -211,7 +211,7 @@ Other parameters are passed through a pointer to a apiGetRouteRequest struct via
 
 ## GetRouteLogs
 
-> *os.File GetRouteLogs(ctx, projectOrProductUID).PageSize(pageSize).PageNum(pageNum).Cursor(cursor).RouteUID(routeUID).DeviceUID(deviceUID).SelectFields(selectFields).Compression(compression).Execute()
+> []RouteLog GetRouteLogs(ctx, projectOrProductUID).PageSize(pageSize).PageNum(pageNum).Cursor(cursor).RouteUID(routeUID).DeviceUID(deviceUID).SelectFields(selectFields).Compression(compression).Execute()
 
 List a project's route logs
 
@@ -244,7 +244,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `RouteAPI.GetRouteLogs``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetRouteLogs`: *os.File
+	// response from `GetRouteLogs`: []RouteLog
 	fmt.Fprintf(os.Stdout, "Response from `RouteAPI.GetRouteLogs`: %v\n", resp)
 }
 ```
@@ -273,7 +273,7 @@ Other parameters are passed through a pointer to a apiGetRouteLogsRequest struct
 
 ### Return type
 
-[***os.File**](*os.File.md)
+[**[]RouteLog**](RouteLog.md)
 
 ### Authorization
 
@@ -282,7 +282,7 @@ Other parameters are passed through a pointer to a apiGetRouteLogsRequest struct
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: application/gzip, application/json, application/x-ndjson, text/csv
+- **Accept**: application/json, application/gzip, application/x-ndjson, text/csv
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
 [[Back to Model list]](../README.md#documentation-for-models)

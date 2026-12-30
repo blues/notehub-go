@@ -17,7 +17,6 @@ import (
 	"io"
 	"net/http"
 	"net/url"
-	"os"
 	"reflect"
 	"strings"
 )
@@ -2715,7 +2714,7 @@ func (r ApiGetDeviceSessionsRequest) Compression(compression string) ApiGetDevic
 	return r
 }
 
-func (r ApiGetDeviceSessionsRequest) Execute() (*os.File, *http.Response, error) {
+func (r ApiGetDeviceSessionsRequest) Execute() (*GetDeviceSessions200Response, *http.Response, error) {
 	return r.ApiService.GetDeviceSessionsExecute(r)
 }
 
@@ -2744,13 +2743,13 @@ func (a *DeviceAPIService) GetDeviceSessions(ctx context.Context, projectOrProdu
 
 // Execute executes the request
 //
-//	@return *os.File
-func (a *DeviceAPIService) GetDeviceSessionsExecute(r ApiGetDeviceSessionsRequest) (*os.File, *http.Response, error) {
+//	@return GetDeviceSessions200Response
+func (a *DeviceAPIService) GetDeviceSessionsExecute(r ApiGetDeviceSessionsRequest) (*GetDeviceSessions200Response, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodGet
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *os.File
+		localVarReturnValue *GetDeviceSessions200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "DeviceAPIService.GetDeviceSessions")
@@ -2812,7 +2811,7 @@ func (a *DeviceAPIService) GetDeviceSessionsExecute(r ApiGetDeviceSessionsReques
 	}
 
 	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"application/gzip", "application/json", "application/x-ndjson", "text/csv"}
+	localVarHTTPHeaderAccepts := []string{"application/json", "application/gzip", "application/x-ndjson", "text/csv"}
 
 	// set Accept header
 	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
@@ -2968,7 +2967,7 @@ func (r ApiGetDevicesRequest) Compression(compression string) ApiGetDevicesReque
 	return r
 }
 
-func (r ApiGetDevicesRequest) Execute() (*os.File, *http.Response, error) {
+func (r ApiGetDevicesRequest) Execute() (*GetDevices200Response, *http.Response, error) {
 	return r.ApiService.GetDevicesExecute(r)
 }
 
@@ -2994,13 +2993,13 @@ func (a *DeviceAPIService) GetDevices(ctx context.Context, projectOrProductUID s
 
 // Execute executes the request
 //
-//	@return *os.File
-func (a *DeviceAPIService) GetDevicesExecute(r ApiGetDevicesRequest) (*os.File, *http.Response, error) {
+//	@return GetDevices200Response
+func (a *DeviceAPIService) GetDevicesExecute(r ApiGetDevicesRequest) (*GetDevices200Response, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodGet
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *os.File
+		localVarReturnValue *GetDevices200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "DeviceAPIService.GetDevices")
@@ -3147,7 +3146,7 @@ func (a *DeviceAPIService) GetDevicesExecute(r ApiGetDevicesRequest) (*os.File, 
 	}
 
 	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"application/gzip", "application/json", "application/x-ndjson", "text/csv"}
+	localVarHTTPHeaderAccepts := []string{"application/json", "application/gzip", "application/x-ndjson", "text/csv"}
 
 	// set Accept header
 	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
@@ -3297,7 +3296,7 @@ func (r ApiGetFleetDevicesRequest) Compression(compression string) ApiGetFleetDe
 	return r
 }
 
-func (r ApiGetFleetDevicesRequest) Execute() (*os.File, *http.Response, error) {
+func (r ApiGetFleetDevicesRequest) Execute() (*GetDevices200Response, *http.Response, error) {
 	return r.ApiService.GetFleetDevicesExecute(r)
 }
 
@@ -3325,13 +3324,13 @@ func (a *DeviceAPIService) GetFleetDevices(ctx context.Context, projectOrProduct
 
 // Execute executes the request
 //
-//	@return *os.File
-func (a *DeviceAPIService) GetFleetDevicesExecute(r ApiGetFleetDevicesRequest) (*os.File, *http.Response, error) {
+//	@return GetDevices200Response
+func (a *DeviceAPIService) GetFleetDevicesExecute(r ApiGetFleetDevicesRequest) (*GetDevices200Response, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodGet
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *os.File
+		localVarReturnValue *GetDevices200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "DeviceAPIService.GetFleetDevices")
@@ -3468,7 +3467,7 @@ func (a *DeviceAPIService) GetFleetDevicesExecute(r ApiGetFleetDevicesRequest) (
 	}
 
 	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"application/gzip", "application/json", "application/x-ndjson", "text/csv"}
+	localVarHTTPHeaderAccepts := []string{"application/json", "application/gzip", "application/x-ndjson", "text/csv"}
 
 	// set Accept header
 	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
@@ -3751,7 +3750,7 @@ func (r ApiGetSessionsRequest) Compression(compression string) ApiGetSessionsReq
 	return r
 }
 
-func (r ApiGetSessionsRequest) Execute() (*os.File, *http.Response, error) {
+func (r ApiGetSessionsRequest) Execute() (*GetDeviceSessions200Response, *http.Response, error) {
 	return r.ApiService.GetSessionsExecute(r)
 }
 
@@ -3778,13 +3777,13 @@ func (a *DeviceAPIService) GetSessions(ctx context.Context, projectOrProductUID 
 
 // Execute executes the request
 //
-//	@return *os.File
-func (a *DeviceAPIService) GetSessionsExecute(r ApiGetSessionsRequest) (*os.File, *http.Response, error) {
+//	@return GetDeviceSessions200Response
+func (a *DeviceAPIService) GetSessionsExecute(r ApiGetSessionsRequest) (*GetDeviceSessions200Response, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodGet
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *os.File
+		localVarReturnValue *GetDeviceSessions200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "DeviceAPIService.GetSessions")
@@ -3867,7 +3866,7 @@ func (a *DeviceAPIService) GetSessionsExecute(r ApiGetSessionsRequest) (*os.File
 	}
 
 	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"application/gzip", "application/json", "application/x-ndjson", "text/csv"}
+	localVarHTTPHeaderAccepts := []string{"application/json", "application/gzip", "application/x-ndjson", "text/csv"}
 
 	// set Accept header
 	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)

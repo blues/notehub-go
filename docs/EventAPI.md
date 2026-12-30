@@ -10,7 +10,7 @@ All URIs are relative to *https://api.notefile.net*
 
 ## GetEvents
 
-> *os.File GetEvents(ctx, projectOrProductUID).PageSize(pageSize).PageNum(pageNum).Cursor(cursor).DeviceUID(deviceUID).SensorUID(sensorUID).SortBy(sortBy).SortOrder(sortOrder).StartDate(startDate).EndDate(endDate).DateType(dateType).SystemFilesOnly(systemFilesOnly).Files(files).Format(format).SerialNumber(serialNumber).FleetUID(fleetUID).SessionUID(sessionUID).EventUID(eventUID).SelectFields(selectFields).Compression(compression).Execute()
+> GetEvents200Response GetEvents(ctx, projectOrProductUID).PageSize(pageSize).PageNum(pageNum).Cursor(cursor).DeviceUID(deviceUID).SensorUID(sensorUID).SortBy(sortBy).SortOrder(sortOrder).StartDate(startDate).EndDate(endDate).DateType(dateType).SystemFilesOnly(systemFilesOnly).Files(files).Format(format).SerialNumber(serialNumber).FleetUID(fleetUID).SessionUID(sessionUID).EventUID(eventUID).SelectFields(selectFields).Compression(compression).Execute()
 
 List events in a project
 
@@ -55,7 +55,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `EventAPI.GetEvents``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetEvents`: *os.File
+	// response from `GetEvents`: GetEvents200Response
 	fmt.Fprintf(os.Stdout, "Response from `EventAPI.GetEvents`: %v\n", resp)
 }
 ```
@@ -96,7 +96,7 @@ Other parameters are passed through a pointer to a apiGetEventsRequest struct vi
 
 ### Return type
 
-[***os.File**](*os.File.md)
+[**GetEvents200Response**](GetEvents200Response.md)
 
 ### Authorization
 
@@ -105,7 +105,7 @@ Other parameters are passed through a pointer to a apiGetEventsRequest struct vi
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: application/gzip, application/json, application/x-ndjson, text/csv
+- **Accept**: application/json, application/gzip, application/x-ndjson, text/csv
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
 [[Back to Model list]](../README.md#documentation-for-models)
@@ -113,7 +113,7 @@ Other parameters are passed through a pointer to a apiGetEventsRequest struct vi
 
 ## GetFleetEvents
 
-> *os.File GetFleetEvents(ctx, projectOrProductUID, fleetUID).PageSize(pageSize).PageNum(pageNum).Cursor(cursor).DeviceUID(deviceUID).SensorUID(sensorUID).SortBy(sortBy).SortOrder(sortOrder).StartDate(startDate).EndDate(endDate).DateType(dateType).SystemFilesOnly(systemFilesOnly).Files(files).Format(format).SerialNumber(serialNumber).SessionUID(sessionUID).EventUID(eventUID).SelectFields(selectFields).Compression(compression).Execute()
+> GetEvents200Response GetFleetEvents(ctx, projectOrProductUID, fleetUID).PageSize(pageSize).PageNum(pageNum).Cursor(cursor).DeviceUID(deviceUID).SensorUID(sensorUID).SortBy(sortBy).SortOrder(sortOrder).StartDate(startDate).EndDate(endDate).DateType(dateType).SystemFilesOnly(systemFilesOnly).Files(files).Format(format).SerialNumber(serialNumber).SessionUID(sessionUID).EventUID(eventUID).SelectFields(selectFields).Compression(compression).Execute()
 
 List events in a fleet
 
@@ -158,7 +158,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `EventAPI.GetFleetEvents``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetFleetEvents`: *os.File
+	// response from `GetFleetEvents`: GetEvents200Response
 	fmt.Fprintf(os.Stdout, "Response from `EventAPI.GetFleetEvents`: %v\n", resp)
 }
 ```
@@ -199,7 +199,7 @@ Other parameters are passed through a pointer to a apiGetFleetEventsRequest stru
 
 ### Return type
 
-[***os.File**](*os.File.md)
+[**GetEvents200Response**](GetEvents200Response.md)
 
 ### Authorization
 
@@ -208,7 +208,7 @@ Other parameters are passed through a pointer to a apiGetFleetEventsRequest stru
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: application/gzip, application/json, application/x-ndjson, text/csv
+- **Accept**: application/json, application/gzip, application/x-ndjson, text/csv
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
 [[Back to Model list]](../README.md#documentation-for-models)

@@ -1468,7 +1468,7 @@ Other parameters are passed through a pointer to a apiGetDevicePublicKeysRequest
 
 ## GetDeviceSessions
 
-> *os.File GetDeviceSessions(ctx, projectOrProductUID, deviceUID).PageSize(pageSize).PageNum(pageNum).Cursor(cursor).StartDate(startDate).EndDate(endDate).FirstSync(firstSync).SelectFields(selectFields).Compression(compression).Execute()
+> GetDeviceSessions200Response GetDeviceSessions(ctx, projectOrProductUID, deviceUID).PageSize(pageSize).PageNum(pageNum).Cursor(cursor).StartDate(startDate).EndDate(endDate).FirstSync(firstSync).SelectFields(selectFields).Compression(compression).Execute()
 
 List a device's sessions
 
@@ -1503,7 +1503,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `DeviceAPI.GetDeviceSessions``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetDeviceSessions`: *os.File
+	// response from `GetDeviceSessions`: GetDeviceSessions200Response
 	fmt.Fprintf(os.Stdout, "Response from `DeviceAPI.GetDeviceSessions`: %v\n", resp)
 }
 ```
@@ -1534,7 +1534,7 @@ Other parameters are passed through a pointer to a apiGetDeviceSessionsRequest s
 
 ### Return type
 
-[***os.File**](*os.File.md)
+[**GetDeviceSessions200Response**](GetDeviceSessions200Response.md)
 
 ### Authorization
 
@@ -1543,7 +1543,7 @@ Other parameters are passed through a pointer to a apiGetDeviceSessionsRequest s
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: application/gzip, application/json, application/x-ndjson, text/csv
+- **Accept**: application/json, application/gzip, application/x-ndjson, text/csv
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
 [[Back to Model list]](../README.md#documentation-for-models)
@@ -1551,7 +1551,7 @@ Other parameters are passed through a pointer to a apiGetDeviceSessionsRequest s
 
 ## GetDevices
 
-> *os.File GetDevices(ctx, projectOrProductUID).PageSize(pageSize).PageNum(pageNum).Cursor(cursor).DeviceUID(deviceUID).Tag(tag).SerialNumber(serialNumber).FleetUID(fleetUID).NotecardFirmware(notecardFirmware).Location(location).HostFirmware(hostFirmware).ProductUID(productUID).Sku(sku).SelectFields(selectFields).Compression(compression).Execute()
+> GetDevices200Response GetDevices(ctx, projectOrProductUID).PageSize(pageSize).PageNum(pageNum).Cursor(cursor).DeviceUID(deviceUID).Tag(tag).SerialNumber(serialNumber).FleetUID(fleetUID).NotecardFirmware(notecardFirmware).Location(location).HostFirmware(hostFirmware).ProductUID(productUID).Sku(sku).SelectFields(selectFields).Compression(compression).Execute()
 
 List devices in a project
 
@@ -1591,7 +1591,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `DeviceAPI.GetDevices``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetDevices`: *os.File
+	// response from `GetDevices`: GetDevices200Response
 	fmt.Fprintf(os.Stdout, "Response from `DeviceAPI.GetDevices`: %v\n", resp)
 }
 ```
@@ -1627,7 +1627,7 @@ Other parameters are passed through a pointer to a apiGetDevicesRequest struct v
 
 ### Return type
 
-[***os.File**](*os.File.md)
+[**GetDevices200Response**](GetDevices200Response.md)
 
 ### Authorization
 
@@ -1636,7 +1636,7 @@ Other parameters are passed through a pointer to a apiGetDevicesRequest struct v
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: application/gzip, application/json, application/x-ndjson, text/csv
+- **Accept**: application/json, application/gzip, application/x-ndjson, text/csv
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
 [[Back to Model list]](../README.md#documentation-for-models)
@@ -1644,7 +1644,7 @@ Other parameters are passed through a pointer to a apiGetDevicesRequest struct v
 
 ## GetFleetDevices
 
-> *os.File GetFleetDevices(ctx, projectOrProductUID, fleetUID).PageSize(pageSize).PageNum(pageNum).Cursor(cursor).DeviceUID(deviceUID).Tag(tag).SerialNumber(serialNumber).NotecardFirmware(notecardFirmware).Location(location).HostFirmware(hostFirmware).ProductUID(productUID).Sku(sku).SelectFields(selectFields).Compression(compression).Execute()
+> GetDevices200Response GetFleetDevices(ctx, projectOrProductUID, fleetUID).PageSize(pageSize).PageNum(pageNum).Cursor(cursor).DeviceUID(deviceUID).Tag(tag).SerialNumber(serialNumber).NotecardFirmware(notecardFirmware).Location(location).HostFirmware(hostFirmware).ProductUID(productUID).Sku(sku).SelectFields(selectFields).Compression(compression).Execute()
 
 List devices in a fleet
 
@@ -1684,7 +1684,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `DeviceAPI.GetFleetDevices``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetFleetDevices`: *os.File
+	// response from `GetFleetDevices`: GetDevices200Response
 	fmt.Fprintf(os.Stdout, "Response from `DeviceAPI.GetFleetDevices`: %v\n", resp)
 }
 ```
@@ -1720,7 +1720,7 @@ Other parameters are passed through a pointer to a apiGetFleetDevicesRequest str
 
 ### Return type
 
-[***os.File**](*os.File.md)
+[**GetDevices200Response**](GetDevices200Response.md)
 
 ### Authorization
 
@@ -1729,7 +1729,7 @@ Other parameters are passed through a pointer to a apiGetFleetDevicesRequest str
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: application/gzip, application/json, application/x-ndjson, text/csv
+- **Accept**: application/json, application/gzip, application/x-ndjson, text/csv
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
 [[Back to Model list]](../README.md#documentation-for-models)
@@ -1812,7 +1812,7 @@ Other parameters are passed through a pointer to a apiGetNotefileRequest struct 
 
 ## GetSessions
 
-> *os.File GetSessions(ctx, projectOrProductUID).PageSize(pageSize).PageNum(pageNum).Cursor(cursor).StartDate(startDate).EndDate(endDate).FirstSync(firstSync).DeviceUID(deviceUID).FleetUID(fleetUID).SelectFields(selectFields).Compression(compression).Execute()
+> GetDeviceSessions200Response GetSessions(ctx, projectOrProductUID).PageSize(pageSize).PageNum(pageNum).Cursor(cursor).StartDate(startDate).EndDate(endDate).FirstSync(firstSync).DeviceUID(deviceUID).FleetUID(fleetUID).SelectFields(selectFields).Compression(compression).Execute()
 
 List sessions in a project
 
@@ -1848,7 +1848,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `DeviceAPI.GetSessions``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetSessions`: *os.File
+	// response from `GetSessions`: GetDeviceSessions200Response
 	fmt.Fprintf(os.Stdout, "Response from `DeviceAPI.GetSessions`: %v\n", resp)
 }
 ```
@@ -1880,7 +1880,7 @@ Other parameters are passed through a pointer to a apiGetSessionsRequest struct 
 
 ### Return type
 
-[***os.File**](*os.File.md)
+[**GetDeviceSessions200Response**](GetDeviceSessions200Response.md)
 
 ### Authorization
 
@@ -1889,7 +1889,7 @@ Other parameters are passed through a pointer to a apiGetSessionsRequest struct 
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: application/gzip, application/json, application/x-ndjson, text/csv
+- **Accept**: application/json, application/gzip, application/x-ndjson, text/csv
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
 [[Back to Model list]](../README.md#documentation-for-models)
